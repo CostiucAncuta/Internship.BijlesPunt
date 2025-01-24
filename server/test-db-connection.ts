@@ -1,4 +1,7 @@
+import dotenv from "dotenv";
 import { pool } from "./lib/db";
+
+dotenv.config({ path: "../.env" });
 
 async function testConnection() {
   try {
