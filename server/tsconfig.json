@@ -3,7 +3,7 @@
     /* Language and Environment */
     "target": "es2020" /* Updated for modern JavaScript features. */,
     "module": "commonjs",
-    "rootDir": "./src",
+    "rootDir": "./",
     "outDir": "./dist",
     "baseUrl": "./",
     "paths": {
