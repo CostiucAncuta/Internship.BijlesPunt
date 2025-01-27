@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { pool } from "@/lib/db";
-import { encrypt } from "@/lib/encription";
+import { pool } from "../../../lib/db";
+import { encrypt } from "../../../lib/encryption";
 
 export async function POST(req: Request) {
   try {
@@ -9,7 +9,7 @@ export async function POST(req: Request) {
     // Encrypt sensitive data
     const encryptedData = {
       firstName: encrypt(data.firstName),
-      lastName: encrypt(data.laststName),
+      lastName: encrypt(data.lastName),
       dateOfBirth: encrypt(data.dateOfBirth),
       streetName: encrypt(data.streetName),
       streetNumber: encrypt(data.streetNumber),
