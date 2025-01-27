@@ -11,19 +11,19 @@ const PhoneNumberInput = ({ phoneNumber, setPhoneNumber }) => {
     <div className={styles["registration-form__field"]}>
       <label
         className={styles["registration-form__label"]}
-        htmlFor="phone-number"
+        htmlFor="telefoonnummer"
       >
-        Phone number
+        Telefoonnummer
       </label>
       <PhoneInput
-        country={"be"} // Початковий код країни
+        country={"be"}
         value={phoneNumber}
         onChange={(value) => setPhoneNumber(value)}
         inputProps={{
           name: "phone",
           required: true,
         }}
-        placeholder="Enter your phone number"
+        placeholder="Voer uw telefoonnummer in"
       />
     </div>
   );

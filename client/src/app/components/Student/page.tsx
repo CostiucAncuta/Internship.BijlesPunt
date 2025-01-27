@@ -16,7 +16,7 @@ export default function Student() {
     return (
         <div className={styles.page}>
             <form className={styles["contact-person-form"]} onSubmit={handleSubmit}>
-                <PhoneNumberInput phoneNumber={phoneNumber} setPhoneNumber={setPhoneNumber} />
+                <PhoneNumberInput phoneNumber={phoneNumber} setPhoneNumber={setPhoneNumber}/>
             </form>
         </div>
     );

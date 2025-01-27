@@ -17,49 +17,49 @@ export default function ContactPerson() {
         <div className={styles.page}>
             <form className={styles["contact-person-form"]} onSubmit={handleSubmit}>
                 <div>
-                    <h2>General Information</h2>
+                    <h2>Contactpersoongegevens</h2>
                     <div className={styles["registration-form__field"]}>
                         <label
                             className={styles["registration-form__label"]}
-                            htmlFor="first-name"
+                            htmlFor="voornaam"
                         >
-                            First Name
+                            Voornaam
                         </label>
                         <input
                             className={styles["registration-form__input"]}
-                            id="first-name"
+                            id="voornaam"
                             type="text"
-                            placeholder="First Name"
+                            placeholder="Voornaam van de contactpersoon"
                             required
                         />
                     </div>
                     <div className={styles["registration-form__field"]}>
                         <label
                             className={styles["registration-form__label"]}
-                            htmlFor="last-name"
+                            htmlFor="naam"
                         >
-                            Last Name
+                            Naam
                         </label>
                         <input
                             className={styles["registration-form__input"]}
-                            id="last-name"
+                            id="naam"
                             type="text"
-                            placeholder="Last Name"
+                            placeholder="Naam van de contactpersoon"
                             required
                         />
                     </div>
                     <div className={styles["registration-form__field"]}>
                         <label
                             className={styles["registration-form__label"]}
-                            htmlFor="email"
+                            htmlFor="email-contactpersoon"
                         >
-                            Email
+                            E-mailadres contactpersoon
                         </label>
                         <input
                             className={styles["registration-form__input"]}
-                            id="email"
+                            id="email-contactpersoon"
                             type="email"
-                            placeholder="Your email"
+                            placeholder="Vul het e-mailadres van de contactpersoon in"
                             required
                         />
                     </div>

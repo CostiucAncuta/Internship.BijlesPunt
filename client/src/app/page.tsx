@@ -24,47 +24,47 @@ export default function Home() {
     <div className={styles.page}>
       <form className={styles["registration-form"]}>
         <div>
-          <h2>General Information</h2>
+          <h2>Persoonlijke gegevens</h2>
           <div className={styles["registration-form__field"]}>
             <label
               className={styles["registration-form__label"]}
-              htmlFor="first-name"
+              htmlFor="voornaam"
             >
-              First Name
+              Voornaam
             </label>
             <input
               className={styles["registration-form__input"]}
-              id="first-name"
+              id="voornaam"
               type="text"
-              placeholder="First Name"
+              placeholder="Voornaam van de student"
               required
             />
           </div>
           <div className={styles["registration-form__field"]}>
             <label
               className={styles["registration-form__label"]}
-              htmlFor="last-name"
+              htmlFor="naam"
             >
-              Last Name
+              Naam
               </label>
               <input
                 className={styles["registration-form__input"]}
-                id="last-name"
+                id="naam"
                 type="text"
-                placeholder="Last Name"
+                placeholder="Naam van de student"
                 required
               />
           </div>
           <div className={styles["create-event__field"]}>
             <label
               className={styles["create-event__label"]}
-              htmlFor="birthdate"
+              htmlFor="geboortedatum"
               >
-              Date of Birth
+              Geboortedatum
             </label>
             <input
               className={styles["create-event__input"]}
-              id="birthdate"
+              id="geboortedatum"
               type="date"
               ref={birthdateRef}
               required
@@ -81,60 +81,59 @@ export default function Home() {
                 className={styles["registration-form__input"]}
                 id="school"
                 type="text"
-                placeholder="School"
+                placeholder="School van de student"
                 required
               />
           </div>
-          <div className={styles["create-event__field"]}>
+          <div className={styles["registration-form__field"]}>
             <label
-              className={styles["create-event__label"]}
-              htmlFor="study-year"
+              className={styles["registration-form__label"]}
+              htmlFor="studiejaar"
               >
-              Year of study
+              Studiejaar
             </label>
             <input
-              className={styles["create-event__input"]}
-              id="study-year"
-              type="number"
-              min="2022"
-              placeholder="Year of study"
+              className={styles["registration-form__input"]}
+              id="studiejaar"
+              type="text"
+              placeholder="Studiejaar van de student"
               required
             />
           </div>
           <div className={styles["registration-form__field"]}>
             <label
               className={styles["registration-form__label"]}
-              htmlFor="study-field"
+              htmlFor="studiegebied"
             >
-              Field of Study
+              Studiegebied
               </label>
               <input
                 className={styles["registration-form__input"]}
-                id="study-field"
+                id="studiegebied"
                 type="text"
-                placeholder="Field of Study"
+                placeholder="Studiegebied van de student"
                 required
               />
           </div>
-          <div className={styles["create-event__field"]}>
+          <div className={styles["registration-form__field"]}>
             <label
-              className={styles["create-event__label"]}
-              htmlFor="event-info"
+              className={styles["registration-form__label"]}
+              htmlFor="notities"
             >
-              Information
+              Notities
             </label>
             <textarea
-              className={styles["create-event__textarea"]}
-              id="event-info"
-              placeholder="If you have something to add..."
+              className={styles["registration-form__input"]}
+              id="notities"
+              placeholder="Als u nog iets wilt toevoegen..."
             ></textarea>
           </div>
         </div>
         <div>
           <div>
-            <h2>Contact Details</h2>
+            <h2>Contactgegevens</h2>
             <div>
-              <p>Contact the school via:</p>
+              <p>Neem contact op met de school via:</p>
               <input
                 className={styles["registration-form__input"]}
                 id="contact-choice-student"
@@ -163,8 +162,22 @@ export default function Home() {
                 className={styles["registration-form__label"]}
                 htmlFor="contact-choice-contact-person"
               >
-                Contact Person
+                Contactpersoon
               </label>
+            </div>
+            <div className={styles["registration-form__field"]}>
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="email"
+              >
+                E-mailadres van de student
+              </label>
+              <input
+                className={styles["registration-form__input"]}
+                id="email"
+                type="email"
+                placeholder="Uw email"
+              />
             </div>
             {selectedRole === "Student" ? <Student /> : <ContactPerson />}
           </div>
@@ -172,84 +185,70 @@ export default function Home() {
           <div className={styles["registration-form__field"]}>
             <label
               className={styles["registration-form__label"]}
-              htmlFor="postal-code"
+              htmlFor="postcode"
             >
-              Postal Code
+              Postcode
             </label>
             <input
               className={styles["registration-form__input"]}
               id="postal-code"
               type="text"
-              placeholder="Postal Code"
+              placeholder="Postcode"
               required
             />
           </div>
           <div className={styles["registration-form__field"]}>
             <label
               className={styles["registration-form__label"]}
-              htmlFor="region"
+              htmlFor="stad"
             >
-              Region
+              Stad
             </label>
             <input
               className={styles["registration-form__input"]}
-              id="region"
+              id="stad"
               type="text"
-              placeholder="Region"
+              placeholder="bijv. Brussel"
               required
             />
           </div>
           <div className={styles["registration-form__field"]}>
             <label
               className={styles["registration-form__label"]}
-              htmlFor="city"
+              htmlFor="straat"
             >
-              City
+              Straat
             </label>
             <input
               className={styles["registration-form__input"]}
-              id="city"
+              id="straat"
               type="text"
-              placeholder="City"
+              placeholder="bijv. Grotestraat"
               required
             />
           </div>
           <div className={styles["registration-form__field"]}>
             <label
               className={styles["registration-form__label"]}
-              htmlFor="street"
+              htmlFor="huisnummer"
             >
-              Street
+              Huisnummer
             </label>
             <input
               className={styles["registration-form__input"]}
-              id="street"
+              id="huisnummer"
               type="text"
-              placeholder="Street"
+              placeholder="bijv. 31"
               required
-            />
-          </div>
-          <div className={styles["registration-form__field"]}>
-            <label
-              className={styles["registration-form__label"]}
-              htmlFor="email"
-            >
-              Email
-            </label>
-            <input
-              className={styles["registration-form__input"]}
-              id="email"
-              type="email"
-              placeholder="Your email"
             />
           </div>
         </div>
-        <div className={styles["create-event__button-wrapper"]}>
+        <div className={styles["registration-form__button-wrapper"]}>
           <button
             className={styles["registration-form__button"]}
             type="submit"
           >
-            Add Event
+            Registreren
           </button>
         </div>
       </form>
