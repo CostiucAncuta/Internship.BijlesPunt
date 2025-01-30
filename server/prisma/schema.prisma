@@ -21,7 +21,7 @@ model students {
   street_name     String
   street_number   String
   city_name       String
-  postal_code     String   // Changed to String to preserve leading zeros
+  postal_code     String   // String to preserve leading zeros
   email           String?  // Optional field
   phone           String?  // Optional field
   school          String
@@ -29,7 +29,7 @@ model students {
   field_of_study  String
   notes           String?  // Optional field
 
-  contact_person_id String?   @unique
+  contact_person_id String?   
   contact_person    contact_persons? @relation(fields: [contact_person_id], references: [id]) 
 
   created_at      DateTime  @default(now())
@@ -43,7 +43,7 @@ model contact_persons {
   street_name   String
   street_number String
   city_name     String
-  postal_code   String   // Changed to String for consistency with students
+  postal_code   String  
   email         String
   phone         String
 

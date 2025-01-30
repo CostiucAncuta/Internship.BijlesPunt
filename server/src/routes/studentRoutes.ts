@@ -1,7 +1,6 @@
-import express from "express";
+import express, { Request, Response } from "express";
 import prisma from "../db";
 import { body, validationResult } from "express-validator";
-import { Request, Response } from "express";
 
 const router = express.Router();
 
@@ -17,7 +16,7 @@ const validateStudent = [
   body("street_number").notEmpty().withMessage("Street number is required"),
   body("postal_code").notEmpty().withMessage("Postal code is required"),
   body("city_name").notEmpty().withMessage("City name is required"),
-  body("school").notEmpty().withMessage("School is required"),
+  body("school").notEmpty().withMessage("School name is required"),
   body("year_of_study").notEmpty().withMessage("Year of study is required"),
   body("field_of_study").notEmpty().withMessage("Field of study is required"),
 ];
