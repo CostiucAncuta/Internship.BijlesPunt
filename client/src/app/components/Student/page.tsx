@@ -6,11 +6,65 @@ import "@/app/globals.scss";
 
 export default function Student() {
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    birthDate: "",
+    school: "",
+    studyYear: "",
+    studyField: "",
+    notes: "",
+    role: "Student",
+    email: "",
+    postalCode: "",
+    city: "",
+    street: "",
+    houseNumber: "",
+    phoneNumber: "",
+  });
 
-  const handleSubmit = (e) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Phone Number:", phoneNumber);
-    alert(`Submitted phone number: ${phoneNumber}`);
+
+    try {
+      const response = await fetch("http://localhost:3001/students", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, phoneNumber }),
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        alert("User registered successfully!");
+        setFormData({
+          firstName: "",
+          lastName: "",
+          birthDate: "",
+          school: "",
+          studyYear: "",
+          studyField: "",
+          notes: "",
+          role: "Student",
+          email: "",
+          postalCode: "",
+          city: "",
+          street: "",
+          houseNumber: "",
+          phoneNumber: "",
+        });
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Something went wrong.");
+    }
   };
 
   return (

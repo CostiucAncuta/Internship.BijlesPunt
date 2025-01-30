@@ -14,34 +14,13 @@ router.post("/", async (req: Request, res: Response) => {
   }
 });
 
-// Fetch all students
+// Fetch all students (including their contact persons)
 router.get("/", async (_req: Request, res: Response) => {
   try {
     const students = await prisma.students.findMany({
       include: { contact_person: true },
     });
     res.json(students);
-  } catch (error) {
-    res.status(500).json({ error: (error as Error).message });
-  }
-});
-
-router.post("/", async (req: Request, res: Response) => {
-  try {
-    const contactPerson = await prisma.contact_persons.create({
-      data: req.body,
-    });
-    res.status(201).json(contactPerson);
-  } catch (error) {
-    res.status(500).json({ error: (error as Error).message });
-  }
-});
-
-// Fetch all contact persons
-router.get("/", async (_req: Request, res: Response) => {
-  try {
-    const contactPersons = await prisma.contact_persons.findMany();
-    res.json(contactPersons);
   } catch (error) {
     res.status(500).json({ error: (error as Error).message });
   }
