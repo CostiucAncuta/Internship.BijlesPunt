@@ -2,15 +2,55 @@
 
 import { useState } from "react";
 import PhoneInput from "../PhoneInput/page";
-import "@/app/globals.scss"; // імпорт глобальних стилів
+import "@/app/globals.scss";
 
 export default function ContactPerson() {
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    street: "",
+    houseNumber: "",
+    city: "",
+    postalCode: "",
+    email: "",
+  });
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Phone Number:", phoneNumber);
-    alert(`Submitted phone number: ${phoneNumber}`);
+
+    try {
+      const response = await fetch("http://localhost:3001/contact_persons", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, phoneNumber }),
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        alert("Contact Person registered successfully!");
+        setFormData({
+          firstName: "",
+          lastName: "",
+          street: "",
+          houseNumber: "",
+          city: "",
+          postalCode: "",
+          email: "",
+        });
+        setPhoneNumber(""); // Reset phone number field
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Something went wrong.");
+    }
   };
 
   return (

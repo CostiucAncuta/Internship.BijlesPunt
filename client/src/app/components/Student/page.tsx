@@ -20,7 +20,6 @@ export default function Student() {
     city: "",
     street: "",
     houseNumber: "",
-    phoneNumber: "",
   });
 
   const handleChange = (
@@ -41,7 +40,7 @@ export default function Student() {
 
       const data = await response.json();
       if (response.ok) {
-        alert("User registered successfully!");
+        alert("Student registered successfully!");
         setFormData({
           firstName: "",
           lastName: "",
@@ -56,8 +55,8 @@ export default function Student() {
           city: "",
           street: "",
           houseNumber: "",
-          phoneNumber: "",
         });
+        setPhoneNumber(""); // Reset phone number field
       } else {
         alert("Error: " + data.error);
       }
