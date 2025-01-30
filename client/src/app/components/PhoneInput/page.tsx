@@ -1,6 +1,10 @@
 import "@/app/globals.scss";
 
-export default function PhoneInput() {
+type PhoneInputProps = {
+  onChange: (value: string) => void;
+};
+
+export default function PhoneInput({ onChange }: PhoneInputProps) {
   return (
     <div className="registration-form__field">
       <label htmlFor="phone" className="registration-form__label">
@@ -11,8 +15,9 @@ export default function PhoneInput() {
         type="tel"
         id="phone"
         name="phone"
-        placeholder="+32 XXX XXX XXX"
+        placeholder="+(landcode) XXX XXX XXX"
         required
+        onChange={(e) => onChange(e.target.value)}
       />
     </div>
   );
