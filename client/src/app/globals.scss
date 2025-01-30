@@ -1,7 +1,7 @@
 @import "@/app/styles/variables.scss";
 
 .body {
-  background-color: #ffffff;
+  background-image: url(https://www.prints-online.com/t/164/repeating-pattern-sailing-ships-13879144.jpg.webp);
   font-family: "Cuprum", sans-serif;
   color: $text-color;
   margin: 0;
@@ -39,6 +39,7 @@
               font-family: "Cuprum", sans-serif;
               height: 35px;
               font-size: 18px;
+              color: #f9f9f9;
               background-color: $blue-color;
               border: none;
               border-bottom: 1px solid #f9f9f9;
@@ -53,6 +54,44 @@
   
             .registration-form__input:focus {
               border-bottom: 2px solid $orange-color;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .body {
+    .page {
+      .registration-form {
+        .registration-form__right-content {
+          .registration-form__contacts {
+            .registration-form__field {
+              width: 300px;
+              .registration-form__input {
+                width: 100%;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .body {
+    .page {
+      .registration-form {
+        .registration-form__right-content {
+          .registration-form__contacts {
+            .registration-form__field {
+              width: 330px;
+              .registration-form__input {
+                width: 100%;
+              }
             }
           }
         }
