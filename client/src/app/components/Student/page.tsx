@@ -1,23 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./page.module.scss";
-import PhoneNumberInput from "../PhoneNumberInput/page";
+import PhoneInput from "../PhoneInput/page";
+import "@/app/globals.scss";
 
 export default function Student() {
-    const [phoneNumber, setPhoneNumber] = useState("");
-  
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log("Phone Number:", phoneNumber);
-        alert(`Submitted phone number: ${phoneNumber}`);
-    };
+  const [phoneNumber, setPhoneNumber] = useState("");
 
-    return (
-        <div className={styles.page}>
-            <form className={styles["contact-person-form"]} onSubmit={handleSubmit}>
-                <PhoneNumberInput phoneNumber={phoneNumber} setPhoneNumber={setPhoneNumber}/>
-            </form>
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log("Phone Number:", phoneNumber);
+    alert(`Submitted phone number: ${phoneNumber}`);
+  };
+
+  return (
+    <div className="page">
+      <form className="registration-form" onSubmit={handleSubmit}>
+        <div className="registration-form__right-content">
+          <h2 className="registration-form__heading-contact"></h2>
+          <div className="registration-form__contacts">
+            <PhoneInput onChange={(value) => setPhoneNumber(value)} />
+          </div>
         </div>
-    );
+      </form>
+    </div>
+  );
 }
