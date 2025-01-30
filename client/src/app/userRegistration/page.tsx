@@ -8,9 +8,67 @@ import ContactPerson from "../components/ContactPerson/page";
 export default function UserRegistration() {
   const [selectedRole, setSelectedRole] = useState("Student");
   const birthdateRef = useRef(null);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    birthDate: "",
+    school: "",
+    studyYear: "",
+    studyField: "",
+    notes: "",
+    role: "Student",
+    email: "",
+    postalCode: "",
+    city: "",
+    street: "",
+    houseNumber: "",
+  });
 
-  const handleRoleChange = (e) => {
+  const handleRoleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRole(e.target.value);
+    setFormData({ ...formData, role: e.target.value });
+  };
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    try {
+      const response = await fetch("http://localhost:3001/students/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        alert("User registered successfully!");
+        setFormData({
+          firstName: "",
+          lastName: "",
+          birthDate: "",
+          school: "",
+          studyYear: "",
+          studyField: "",
+          notes: "",
+          role: "Student",
+          email: "",
+          postalCode: "",
+          city: "",
+          street: "",
+          houseNumber: "",
+        });
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Something went wrong.");
+    }
   };
 
   useEffect(() => {
