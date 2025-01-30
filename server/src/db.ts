@@ -8,10 +8,10 @@ const prisma = new PrismaClient().$extends({
       async create({ args, query }) {
         // Encrypt sensitive fields before saving
         if (args.data.email) {
-          args.data.email = encrypt(args.data.email);
+          args.data.email = encrypt(args.data.email as string);
         }
         if (args.data.phone) {
-          args.data.phone = encrypt(args.data.phone);
+          args.data.phone = encrypt(args.data.phone as string);
         }
 
         return query(args);
@@ -21,10 +21,10 @@ const prisma = new PrismaClient().$extends({
         args.data.updated_at = new Date(); // Auto-update timestamp
 
         if (args.data.email) {
-          args.data.email = encrypt(args.data.email);
+          args.data.email = encrypt(args.data.email as string);
         }
         if (args.data.phone) {
-          args.data.phone = encrypt(args.data.phone);
+          args.data.phone = encrypt(args.data.phone as string);
         }
 
         return query(args);
@@ -34,10 +34,10 @@ const prisma = new PrismaClient().$extends({
     contact_persons: {
       async create({ args, query }) {
         if (args.data.email) {
-          args.data.email = encrypt(args.data.email);
+          args.data.email = encrypt(args.data.email as string);
         }
         if (args.data.phone) {
-          args.data.phone = encrypt(args.data.phone);
+          args.data.phone = encrypt(args.data.phone as string);
         }
 
         return query(args);
@@ -47,10 +47,10 @@ const prisma = new PrismaClient().$extends({
         args.data.updated_at = new Date();
 
         if (args.data.email) {
-          args.data.email = encrypt(args.data.email);
+          args.data.email = encrypt(args.data.email as string);
         }
         if (args.data.phone) {
-          args.data.phone = encrypt(args.data.phone);
+          args.data.phone = encrypt(args.data.phone as string);
         }
 
         return query(args);

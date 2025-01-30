@@ -30,7 +30,6 @@
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
-    "@types/express-validator": "^2.20.33",
     "nodemon": "^3.1.9"
   }
 }
