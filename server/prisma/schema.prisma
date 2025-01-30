@@ -24,3 +24,57 @@ model students {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model students {
+  id              String    @id @default(uuid())
+  first_name      String
+  last_name       String
+  date_of_birth   DateTime
+  street_name     String
+  street_number   String
+  city_name       String
+  postal_code     String   // Changed to String to preserve leading zeros
+  email           String?  // Optional field
+  phone           String?  // Optional field
+  school          String
+  year_of_study   String
+  field_of_study  String
+  notes           String?  // Optional field
+
+  contact_person_id String?   @unique
+  contact_person    contact_persons? @relation(fields: [contact_person_id], references: [id]) 
+
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+}
+
+model contact_persons {
+  id            String  @id @default(uuid())
+  first_name    String
+  last_name     String
+  street_name   String
+  street_number String
+  city_name     String
+  postal_code   String   // Changed to String for consistency with students
+  email         String
+  phone         String
+
+  students      students[] // Defines the one-to-many relationship with students
+
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+}
