@@ -20,9 +20,6 @@
     "moduleResolution": "node" /* Ensure compatibility with Node.js. */,
     "resolveJsonModule": true /* Enable importing JSON files. */
   },
-  "include": [
-    "src/**/*",
-    "test-db-connection.ts"
-  ] /* Specify included files. */,
+  "include": ["src/**/*"] /* Specify included files. */,
   "exclude": ["node_modules", "dist"] /* Specify excluded files. */
 }
