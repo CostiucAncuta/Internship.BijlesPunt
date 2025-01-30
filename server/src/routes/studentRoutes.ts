@@ -1,6 +1,7 @@
 import express from "express";
 import prisma from "../db";
 import { body, validationResult } from "express-validator";
+import adminAuth from "../middleware/adminAuth";
 
 const router = express.Router();
 
@@ -59,7 +60,9 @@ const validateContactPerson = [
 // Route to register student (with optional contact person)
 router.post(
   "/",
-  [...validateStudent, ...validateContactPerson],
+  adminAuth,
+  validateStudent,
+  validateContactPerson,
   async (req, res) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {

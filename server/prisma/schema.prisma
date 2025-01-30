@@ -29,7 +29,7 @@ model students {
   field_of_study  String
   notes           String?  // Optional field
 
-  contact_person_id String?   
+  contact_person_id String?   @unique
   contact_person    contact_persons? @relation(fields: [contact_person_id], references: [id]) 
 
   created_at      DateTime  @default(now())
