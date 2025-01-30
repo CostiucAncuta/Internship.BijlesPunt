@@ -1,32 +1,17 @@
-import express, { Express, Request, Response } from "express";
-import pool from "./config/db";
+import express from "express";
+import studentsRouter from "./routes/students.routes";
+import contactPersonsRouter from "./routes/contact_persons.routes";
+import dotenv from "dotenv";
 
-const port = 3001;
+dotenv.config();
 
-const app: Express = express();
+const app = express();
+const port = process.env.PORT || 3000;
 
-(async () => {
-    try {
-      // Prueba una consulta simple para obtener la hora actual del servidor
-      const result = await pool.query('SELECT NOW()');
-      console.log('Database connected successfully!');
-      console.log('Server time:', result.rows[0].now);
-    } catch (error: unknown) {
-      if (error instanceof Error) {
-        console.error('Error connecting to the database:', error.message);
-      } else {
-        console.error('An unknown error occurred');
-      }
-    } finally {
-      // Cierra la conexión al pool
-      await pool.end();
-    }
-  })();
-  
-app.get("/", (req: Request, res: Response) => {
-    res.send("Hello from Express + TS!, you are good to go");
-});
+app.use(express.json());
+app.use("/students", studentsRouter);
+app.use("/contact-persons", contactPersonsRouter);
 
 app.listen(port, () => {
-    console.log(`listening on port ${port}`)
-})
+  console.log(`Server running on port ${port}`);
+});
