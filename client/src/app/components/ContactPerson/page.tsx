@@ -69,8 +69,11 @@ export default function ContactPerson() {
                 className="registration-form__input"
                 id="voornaam"
                 type="text"
+                name="firstName"
                 placeholder="Voornaam van de contactpersoon"
                 required
+                value={formData.firstName}
+                onChange={handleChange}
               />
             </div>
             <div className="registration-form__field">
@@ -81,8 +84,11 @@ export default function ContactPerson() {
                 className="registration-form__input"
                 id="naam"
                 type="text"
+                name="latstName"
                 placeholder="Naam van de contactpersoon"
                 required
+                value={formData.lastName}
+                onChange={handleChange}
               />
             </div>
             <div className="registration-form__field">
@@ -96,8 +102,11 @@ export default function ContactPerson() {
                 className="registration-form__input"
                 id="email-contactpersoon"
                 type="email"
+                name="email"
                 placeholder="Vul het e-mailadres van de contactpersoon in"
                 required
+                value={formData.email}
+                onChange={handleChange}
               />
             </div>
             <PhoneInput onChange={(value) => setPhoneNumber(value)} />
