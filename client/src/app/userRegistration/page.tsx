@@ -232,9 +232,17 @@ export default function UserRegistration() {
               />
             </div>
             {selectedRole === "Student" ? (
-              <Student formData={formData} handleChange={handleChange} />
+              <Student
+                formData={formData}
+                handleChange={handleChange}
+                handleSubmit={handleSubmit}
+              />
             ) : (
-              <ContactPerson formData={formData} handleChange={handleChange} />
+              <ContactPerson
+                formData={formData}
+                handleChange={handleChange}
+                handleSubmit={handleSubmit}
+              />
             )}
             <h3 className={styles["registration-form__subheading"]}>Address</h3>
             <div className={styles["registration-form__address"]}>
