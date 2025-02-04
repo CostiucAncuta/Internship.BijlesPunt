@@ -2,13 +2,12 @@
 
 import { useState, useRef, useEffect } from "react";
 import styles from "./page.module.scss";
-import Student from "../components/Student/page";
-import ContactPerson from "../components/ContactPerson/page";
 
+// This component collects all data and sends it to the backend.
 export default function UserRegistration() {
-  const [selectedRole, setSelectedRole] = useState("Student");
-  const birthdateRef = useRef(null);
+  // State to hold the complete form data.
   const [formData, setFormData] = useState({
+    // Personal data:
     firstName: "",
     lastName: "",
     birthDate: "",
@@ -16,26 +15,32 @@ export default function UserRegistration() {
     studyYear: "",
     studyField: "",
     notes: "",
-    role: "Student",
+    // Student contact data:
     email: "",
-    postalCode: "",
-    city: "",
+    phoneNumber: "",
     street: "",
     houseNumber: "",
-    phoneNumber: "",
+    bus: "", // optional
+    postalCode: "",
+    city: "",
+    // Contact Person data:
+    addContactPerson: false, // Checkbox: add a contact person?
+    useStudentAddress: false, // Checkbox: use student’s address for contact person?
+    cpFirstName: "",
+    cpLastName: "",
+    cpEmail: "",
+    cpPhoneNumber: "",
+    cpStreet: "",
+    cpHouseNumber: "",
+    cpBus: "",
+    cpPostalCode: "",
+    cpCity: "",
   });
 
-  const handleRoleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newRole = e.target.value;
-    setSelectedRole(newRole);
-    setFormData({ ...formData, role: newRole });
-  };
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  // For the birth date input: we use a ref to set a maximum value.
+  const birthdateRef = useRef<HTMLInputElement>(null);
 
+  // Set the maximum birth date to today (prevent future dates).
   useEffect(() => {
     if (birthdateRef.current) {
       const today = new Date().toISOString().split("T")[0];
@@ -43,9 +48,127 @@ export default function UserRegistration() {
     }
   }, []);
 
+  // Generic change handler for text inputs and textareas.
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value, type, checked } = e.target;
+    // For checkboxes, use the checked property.
+    setFormData({
+      ...formData,
+      [name]: type === "checkbox" ? checked : value,
+    });
+  };
+
+  // When the "add contact person" checkbox changes, we update formData.
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, checked } = e.target;
+    setFormData({ ...formData, [name]: checked });
+  };
+
+  // Optionally, if "use student address" is checked for the contact person,
+  // you could copy student address fields into contact person fields.
+  useEffect(() => {
+    if (formData.useStudentAddress) {
+      setFormData((prev) => ({
+        ...prev,
+        cpStreet: prev.street,
+        cpHouseNumber: prev.houseNumber,
+        cpBus: prev.bus,
+        cpPostalCode: prev.postalCode,
+        cpCity: prev.city,
+      }));
+    }
+  }, [
+    formData.useStudentAddress,
+    formData.street,
+    formData.houseNumber,
+    formData.bus,
+    formData.postalCode,
+    formData.city,
+  ]);
+
+  // When the form is submitted, send the data to the backend.
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    // Check if the contact person checkbox is checked
+    const isContactPerson = contactCheckbox.checked;
+    // Determine the endpoint based on whether contact person is added.
+
+    let endpoint = "";
+
+    if (isContactPerson) {
+      endpoint = "http://localhost:3001/contact-persons/userRegistration";
+    } else {
+      endpoint = "http://localhost:3001/students/userRegistration";
+    }
+
+    // Send the data
+    fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    })
+      .then((response) => response.json())
+      .then((data) => console.log("Data submitted successfully:", data))
+      .catch((error) => console.error("Error:", error));
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+      if (response.ok) {
+        alert("User registered successfully!");
+        // Reset the form.
+        setFormData({
+          firstName: "",
+          lastName: "",
+          birthDate: "",
+          school: "",
+          studyYear: "",
+          studyField: "",
+          notes: "",
+          email: "",
+          phoneNumber: "",
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+          addContactPerson: false,
+          useStudentAddress: false,
+          cpFirstName: "",
+          cpLastName: "",
+          cpEmail: "",
+          cpPhoneNumber: "",
+          cpStreet: "",
+          cpHouseNumber: "",
+          cpBus: "",
+          cpPostalCode: "",
+          cpCity: "",
+        });
+      } else {
+        alert("Error: " + data.error);
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Something went wrong.");
+    }
+  };
+
   return (
     <div className={styles.page}>
-      <form className={styles["registration-form"]}>
+      <form
+        className={styles["registration-form"]}
+        onSubmit={handleSubmit}
+        method="POST"
+      >
+        {/* LEFT SIDE: Personal Data */}
         <div className={styles["registration-form__left-side"]}>
           <h2 className={styles["registration-form__heading"]}>
             Persoonlijke gegevens
@@ -53,14 +176,14 @@ export default function UserRegistration() {
           <div className={styles["registration-form__left-content"]}>
             <div className={styles["registration-form__field"]}>
               <label
+                htmlFor="firstName"
                 className={styles["registration-form__label"]}
-                htmlFor="voornaam"
               >
-                Voornaam
+                Voornaam*
               </label>
               <input
                 className={styles["registration-form__input"]}
-                id="voornaam"
+                id="firstName"
                 type="text"
                 name="firstName"
                 placeholder="Voornaam van de student"
@@ -71,14 +194,14 @@ export default function UserRegistration() {
             </div>
             <div className={styles["registration-form__field"]}>
               <label
+                htmlFor="lastName"
                 className={styles["registration-form__label"]}
-                htmlFor="naam"
               >
-                Naam
+                Naam*
               </label>
               <input
                 className={styles["registration-form__input"]}
-                id="naam"
+                id="lastName"
                 type="text"
                 name="lastName"
                 placeholder="Naam van de student"
@@ -89,14 +212,14 @@ export default function UserRegistration() {
             </div>
             <div className={styles["registration-form__field"]}>
               <label
+                htmlFor="birthDate"
                 className={styles["registration-form__label"]}
-                htmlFor="geboortedatum"
               >
-                Geboortedatum
+                Geboortedatum*
               </label>
               <input
                 className={styles["registration-form__input"]}
-                id="geboortedatum"
+                id="birthDate"
                 type="date"
                 name="birthDate"
                 ref={birthdateRef}
@@ -107,10 +230,10 @@ export default function UserRegistration() {
             </div>
             <div className={styles["registration-form__field"]}>
               <label
-                className={styles["registration-form__label"]}
                 htmlFor="school"
+                className={styles["registration-form__label"]}
               >
-                School
+                School*
               </label>
               <input
                 className={styles["registration-form__input"]}
@@ -125,14 +248,14 @@ export default function UserRegistration() {
             </div>
             <div className={styles["registration-form__field"]}>
               <label
+                htmlFor="studyYear"
                 className={styles["registration-form__label"]}
-                htmlFor="studiejaar"
               >
-                Studiejaar
+                Studiejaar*
               </label>
               <input
                 className={styles["registration-form__input"]}
-                id="studiejaar"
+                id="studyYear"
                 type="text"
                 name="studyYear"
                 placeholder="Studiejaar van de student"
@@ -143,14 +266,14 @@ export default function UserRegistration() {
             </div>
             <div className={styles["registration-form__field"]}>
               <label
+                htmlFor="studyField"
                 className={styles["registration-form__label"]}
-                htmlFor="studiegebied"
               >
-                Studiegebied
+                Studiegebied*
               </label>
               <input
                 className={styles["registration-form__input"]}
-                id="studiegebied"
+                id="studyField"
                 type="text"
                 name="studyField"
                 placeholder="Studiegebied van de student"
@@ -161,14 +284,14 @@ export default function UserRegistration() {
             </div>
             <div className={styles["registration-form__field"]}>
               <label
+                htmlFor="notes"
                 className={styles["registration-form__label"]}
-                htmlFor="notities"
               >
                 Notities
               </label>
               <textarea
                 className={styles["registration-form__input"]}
-                id="notities"
+                id="notes"
                 name="notes"
                 placeholder="Als u nog iets wilt toevoegen..."
                 value={formData.notes}
@@ -177,125 +300,341 @@ export default function UserRegistration() {
             </div>
           </div>
         </div>
+
+        {/* RIGHT SIDE: Student Contact Data and Address */}
         <div className={styles["registration-form__right-side"]}>
           <div className={styles["registration-form__right-content"]}>
             <h2 className={styles["registration-form__heading"]}>
-              Contactgegevens
+              Contactgegevens Student
             </h2>
-            <div className={styles["registration-form__choice"]}>
-              <p>Neem contact op met de school via:</p>
-              <input
-                className={styles["registration-form__input"]}
-                id="contact-choice-student"
-                type="radio"
-                name="contact-choice"
-                value="Student"
-                checked={selectedRole === "Student"}
-                onChange={handleRoleChange}
-              />
-              <label
-                className={styles["registration-form__label"]}
-                htmlFor="contact-choice-student"
-              >
-                Student
-              </label>
-              <input
-                className={styles["registration-form__input"]}
-                id="contact-choice-contact-person"
-                type="radio"
-                name="contact-choice"
-                value="Contact Person"
-                checked={selectedRole === "Contact Person"}
-                onChange={handleRoleChange}
-              />
-              <label
-                className={styles["registration-form__label"]}
-                htmlFor="contact-choice-contact-person"
-              >
-                Contactpersoon
-              </label>
-            </div>
             <div className={styles["registration-form__field"]}>
               <label
-                className={styles["registration-form__label"]}
                 htmlFor="email"
+                className={styles["registration-form__label"]}
               >
-                E-mailadres van de student
+                E-mailadres*
               </label>
               <input
                 className={styles["registration-form__input"]}
                 id="email"
                 type="email"
                 name="email"
-                placeholder="Uw email"
+                placeholder="E-mailadres van de student"
+                required
                 value={formData.email}
                 onChange={handleChange}
               />
             </div>
-            {selectedRole === "Student" ? <Student /> : <ContactPerson />}
-            <h3 className={styles["registration-form__subheading"]}>Address</h3>
+            <div className={styles["registration-form__field"]}>
+              <label
+                htmlFor="phoneNumber"
+                className={styles["registration-form__label"]}
+              >
+                Telefoonnummer*
+              </label>
+              <input
+                className={styles["registration-form__input"]}
+                id="phoneNumber"
+                type="tel"
+                name="phoneNumber"
+                placeholder="+(landcode) 123 456 789"
+                required
+                value={formData.phoneNumber}
+                onChange={handleChange}
+              />
+            </div>
+            <h3 className={styles["registration-form__subheading"]}>
+              Adres Student
+            </h3>
             <div className={styles["registration-form__address"]}>
               <div className={styles["registration-form__field"]}>
                 <label
+                  htmlFor="street"
                   className={styles["registration-form__label"]}
-                  htmlFor="postcode"
                 >
-                  Postcode
+                  Straat*
                 </label>
                 <input
                   className={styles["registration-form__input"]}
-                  id="postal-code"
+                  id="street"
                   type="text"
-                  placeholder="Postcode"
+                  name="street"
+                  placeholder="Bijv. Grotestraat"
                   required
+                  value={formData.street}
+                  onChange={handleChange}
                 />
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
+                  htmlFor="houseNumber"
                   className={styles["registration-form__label"]}
-                  htmlFor="stad"
                 >
-                  Stad
+                  Huisnummer*
                 </label>
                 <input
                   className={styles["registration-form__input"]}
-                  id="stad"
+                  id="houseNumber"
                   type="text"
-                  placeholder="bijv. Brussel"
+                  name="houseNumber"
+                  placeholder="Bijv. 31"
                   required
+                  value={formData.houseNumber}
+                  onChange={handleChange}
                 />
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
+                  htmlFor="bus"
                   className={styles["registration-form__label"]}
-                  htmlFor="straat"
                 >
-                  Straat
+                  Bus
                 </label>
                 <input
                   className={styles["registration-form__input"]}
-                  id="straat"
+                  id="bus"
                   type="text"
-                  placeholder="bijv. Grotestraat"
-                  required
+                  name="bus"
+                  placeholder="Bijv. C12"
+                  value={formData.bus}
+                  onChange={handleChange}
                 />
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
+                  htmlFor="postalCode"
                   className={styles["registration-form__label"]}
-                  htmlFor="huisnummer"
                 >
-                  Huisnummer
+                  Postcode*
                 </label>
                 <input
                   className={styles["registration-form__input"]}
-                  id="huisnummer"
+                  id="postalCode"
                   type="text"
-                  placeholder="bijv. 31"
+                  name="postalCode"
+                  placeholder="Bijv. 1000"
                   required
+                  value={formData.postalCode}
+                  onChange={handleChange}
+                />
+              </div>
+              <div className={styles["registration-form__field"]}>
+                <label
+                  htmlFor="city"
+                  className={styles["registration-form__label"]}
+                >
+                  Gemeente*
+                </label>
+                <input
+                  className={styles["registration-form__input"]}
+                  id="city"
+                  type="text"
+                  name="city"
+                  placeholder="Bijv. Brussel"
+                  required
+                  value={formData.city}
+                  onChange={handleChange}
                 />
               </div>
             </div>
+
+            {/* CONTACT PERSON SECTION */}
+            <div className={styles["registration-form__field"]}>
+              <label className={styles["registration-form__label"]}>
+                Contactpersoon toevoegen
+              </label>
+              <input
+                type="checkbox"
+                name="addContactPerson"
+                checked={formData.addContactPerson}
+                onChange={handleCheckboxChange}
+              />
+            </div>
+            {formData.addContactPerson && (
+              <>
+                <h3 className={styles["registration-form__subheading"]}>
+                  Contactpersoongegevens
+                </h3>
+                <div className={styles["registration-form__contacts"]}>
+                  <div className={styles["registration-form__field"]}>
+                    <label
+                      htmlFor="cpFirstName"
+                      className={styles["registration-form__label"]}
+                    >
+                      Voornaam*
+                    </label>
+                    <input
+                      className={styles["registration-form__input"]}
+                      id="cpFirstName"
+                      type="text"
+                      name="cpFirstName"
+                      placeholder="Voornaam van de contactpersoon"
+                      required
+                      value={formData.cpFirstName}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className={styles["registration-form__field"]}>
+                    <label
+                      htmlFor="cpLastName"
+                      className={styles["registration-form__label"]}
+                    >
+                      Naam*
+                    </label>
+                    <input
+                      className={styles["registration-form__input"]}
+                      id="cpLastName"
+                      type="text"
+                      name="cpLastName"
+                      placeholder="Naam van de contactpersoon"
+                      required
+                      value={formData.cpLastName}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className={styles["registration-form__field"]}>
+                    <label
+                      htmlFor="cpEmail"
+                      className={styles["registration-form__label"]}
+                    >
+                      E-mail*
+                    </label>
+                    <input
+                      className={styles["registration-form__input"]}
+                      id="cpEmail"
+                      type="email"
+                      name="cpEmail"
+                      placeholder="E-mailadres van de contactpersoon"
+                      required
+                      value={formData.cpEmail}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className={styles["registration-form__field"]}>
+                    <label
+                      htmlFor="cpPhoneNumber"
+                      className={styles["registration-form__label"]}
+                    >
+                      Telefoonnummer*
+                    </label>
+                    <input
+                      className={styles["registration-form__input"]}
+                      id="cpPhoneNumber"
+                      type="tel"
+                      name="cpPhoneNumber"
+                      placeholder="+(landcode) 123 456 789"
+                      required
+                      value={formData.cpPhoneNumber}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className={styles["registration-form__field"]}>
+                    <label className={styles["registration-form__label"]}>
+                      Adres van de student gebruiken
+                    </label>
+                    <input
+                      type="checkbox"
+                      name="useStudentAddress"
+                      checked={formData.useStudentAddress}
+                      onChange={handleCheckboxChange}
+                    />
+                  </div>
+                  {!formData.useStudentAddress && (
+                    <>
+                      <div className={styles["registration-form__field"]}>
+                        <label
+                          htmlFor="cpStreet"
+                          className={styles["registration-form__label"]}
+                        >
+                          Straat*
+                        </label>
+                        <input
+                          className={styles["registration-form__input"]}
+                          id="cpStreet"
+                          type="text"
+                          name="cpStreet"
+                          placeholder="Straat van de contactpersoon"
+                          required
+                          value={formData.cpStreet}
+                          onChange={handleChange}
+                        />
+                      </div>
+                      <div className={styles["registration-form__field"]}>
+                        <label
+                          htmlFor="cpHouseNumber"
+                          className={styles["registration-form__label"]}
+                        >
+                          Huisnummer*
+                        </label>
+                        <input
+                          className={styles["registration-form__input"]}
+                          id="cpHouseNumber"
+                          type="text"
+                          name="cpHouseNumber"
+                          placeholder="Huisnummer van de contactpersoon"
+                          required
+                          value={formData.cpHouseNumber}
+                          onChange={handleChange}
+                        />
+                      </div>
+                      <div className={styles["registration-form__field"]}>
+                        <label
+                          htmlFor="cpBus"
+                          className={styles["registration-form__label"]}
+                        >
+                          Bus
+                        </label>
+                        <input
+                          className={styles["registration-form__input"]}
+                          id="cpBus"
+                          type="text"
+                          name="cpBus"
+                          placeholder="Bus van de contactpersoon (optioneel)"
+                          value={formData.cpBus}
+                          onChange={handleChange}
+                        />
+                      </div>
+                      <div className={styles["registration-form__field"]}>
+                        <label
+                          htmlFor="cpPostalCode"
+                          className={styles["registration-form__label"]}
+                        >
+                          Postcode*
+                        </label>
+                        <input
+                          className={styles["registration-form__input"]}
+                          id="cpPostalCode"
+                          type="text"
+                          name="cpPostalCode"
+                          placeholder="Postcode van de contactpersoon"
+                          required
+                          value={formData.cpPostalCode}
+                          onChange={handleChange}
+                        />
+                      </div>
+                      <div className={styles["registration-form__field"]}>
+                        <label
+                          htmlFor="cpCity"
+                          className={styles["registration-form__label"]}
+                        >
+                          Gemeente*
+                        </label>
+                        <input
+                          className={styles["registration-form__input"]}
+                          id="cpCity"
+                          type="text"
+                          name="cpCity"
+                          placeholder="Gemeente van de contactpersoon"
+                          required
+                          value={formData.cpCity}
+                          onChange={handleChange}
+                        />
+                      </div>
+                    </>
+                  )}
+                </div>
+              </>
+            )}
           </div>
           <div className={styles["registration-form__button-wrapper"]}>
             <button

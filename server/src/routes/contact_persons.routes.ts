@@ -5,10 +5,22 @@ const prisma = new PrismaClient();
 const router = Router();
 
 // Create a new contact person
-router.post("/", async (req: Request, res: Response) => {
+router.post("/userRegistration", async (req: Request, res: Response) => {
   try {
+    const cpData = {
+      first_name: req.body.cpFirstName,
+      last_name: req.body.cpLastName,
+      email: req.body.cpEmail,
+      phone: req.body.cpPhoneNumber,
+      street_name: req.body.cpStreet,
+      street_number: req.body.cpHouseNumber, // Optionally include cpBus if desired
+      city_name: req.body.cpCity,
+      postal_code: req.body.cpPostalCode,
+    };
+
+    console.log("Inserting contact person:", cpData);
     const contactPerson = await prisma.contact_persons.create({
-      data: req.body,
+      data: cpData,
     });
     res.status(201).json(contactPerson);
   } catch (error) {
@@ -17,7 +29,7 @@ router.post("/", async (req: Request, res: Response) => {
 });
 
 // Fetch all contact persons
-router.get("/", async (_req: Request, res: Response) => {
+router.get("/userRegistration", async (_req: Request, res: Response) => {
   try {
     const contactPersons = await prisma.contact_persons.findMany();
     res.json(contactPersons);

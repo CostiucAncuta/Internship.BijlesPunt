@@ -20,6 +20,7 @@ model students {
   date_of_birth   DateTime
   street_name     String
   street_number   String
+  bus             String
   city_name       String
   postal_code     String   // Changed to String to preserve leading zeros
   email           String?  // Optional field
@@ -42,6 +43,7 @@ model contact_persons {
   last_name     String
   street_name   String
   street_number String
+  bus           String
   city_name     String
   postal_code   String   // Changed to String for consistency with students
   email         String
