@@ -14,7 +14,7 @@ export default function Student() {
   };
   return (
     <div className="page">
-      <form className="registration-form" onSubmit={handleSubmit}>
+      <form className="registration-form" onSubmit={handleSubmit} method="POST">
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact"></h2>
           <div className="registration-form__contacts">

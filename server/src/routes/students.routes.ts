@@ -5,7 +5,9 @@ const prisma = new PrismaClient();
 const router = Router();
 
 // Create a new student
-router.post("/", async (req: Request, res: Response) => {
+router.post("/userRegistration", async (req: Request, res: Response) => {
+  const data = req.body;
+  console.log(data);
   try {
     const student = await prisma.students.create({ data: req.body });
     res.status(201).json(student);

@@ -22,6 +22,7 @@ export default function UserRegistration() {
     city: "",
     street: "",
     houseNumber: "",
+    phoneNumber: "",
   });
 
   const handleRoleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -231,19 +232,7 @@ export default function UserRegistration() {
                 onChange={handleChange}
               />
             </div>
-            {selectedRole === "Student" ? (
-              <Student
-                formData={formData}
-                handleChange={handleChange}
-                handleSubmit={handleSubmit}
-              />
-            ) : (
-              <ContactPerson
-                formData={formData}
-                handleChange={handleChange}
-                handleSubmit={handleSubmit}
-              />
-            )}
+            {selectedRole === "Student" ? <Student /> : <ContactPerson />}
             <h3 className={styles["registration-form__subheading"]}>Address</h3>
             <div className={styles["registration-form__address"]}>
               <div className={styles["registration-form__field"]}>
@@ -257,11 +246,8 @@ export default function UserRegistration() {
                   className={styles["registration-form__input"]}
                   id="postal-code"
                   type="text"
-                  name="postalCode"
                   placeholder="Postcode"
                   required
-                  value={formData.postalCode}
-                  onChange={handleChange}
                 />
               </div>
               <div className={styles["registration-form__field"]}>
@@ -275,11 +261,8 @@ export default function UserRegistration() {
                   className={styles["registration-form__input"]}
                   id="stad"
                   type="text"
-                  name="city"
                   placeholder="bijv. Brussel"
                   required
-                  value={formData.city}
-                  onChange={handleChange}
                 />
               </div>
               <div className={styles["registration-form__field"]}>
@@ -293,11 +276,8 @@ export default function UserRegistration() {
                   className={styles["registration-form__input"]}
                   id="straat"
                   type="text"
-                  name="street"
                   placeholder="bijv. Grotestraat"
                   required
-                  value={formData.street}
-                  onChange={handleChange}
                 />
               </div>
               <div className={styles["registration-form__field"]}>
@@ -311,11 +291,8 @@ export default function UserRegistration() {
                   className={styles["registration-form__input"]}
                   id="huisnummer"
                   type="text"
-                  name="houseNumber"
                   placeholder="bijv. 31"
                   required
-                  value={formData.houseNumber}
-                  onChange={handleChange}
                 />
               </div>
             </div>
