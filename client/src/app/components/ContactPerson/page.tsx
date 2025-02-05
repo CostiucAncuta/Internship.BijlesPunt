@@ -1,21 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import PhoneInput from "../PhoneInput/page";
-import "@/app/globals.scss"; // імпорт глобальних стилів
+import "@/app/globals.scss";
 
 export default function ContactPerson() {
-  const [phoneNumber, setPhoneNumber] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log("Phone Number:", phoneNumber);
-    alert(`Submitted phone number: ${phoneNumber}`);
-  };
+  const [useStudentAddress, setUseStudentAddress] = useState(true);
 
   return (
     <div className="page">
-      <form className="registration-form" onSubmit={handleSubmit}>
+      <form className="registration-form">
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact">
             Contactpersoongegevens
@@ -60,8 +54,104 @@ export default function ContactPerson() {
                 required
               />
             </div>
-            <PhoneInput onChange={(value) => setPhoneNumber(value)} />
+            <div className="registration-form__field">
+              <label htmlFor="phone" className="registration-form__label">
+                Telefoonnummer:
+              </label>
+              <input
+                className="registration-form__input"
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+(landcode) XXX XXX XXX"
+                pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
+                title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
+                required
+              />
+            </div>
           </div>
+          <h3 className="registration-form__subheading">Address</h3>
+          <div className="registration-form__field">
+            <input
+              className="registration-form__input"
+              id="checkbox"
+              type="checkbox"
+              checked={useStudentAddress}
+              onChange={(e) => setUseStudentAddress(e.target.checked)}
+            />
+            <label className="registration-form__label" htmlFor="checkbox">
+              Studentenadres gebruiken
+            </label>
+          </div>
+          {!useStudentAddress && (
+            <div className="registration-form__address">
+              <div className="registration-form__field">
+                <label className="registration-form__label" htmlFor="postcode">
+                  Postcode
+                </label>
+                <input
+                  className="registration-form__input"
+                  id="postal-code"
+                  type="text"
+                  placeholder="Postcode"
+                  required
+                />
+              </div>
+              <div className="registration-form__field">
+                <label className="registration-form__label" htmlFor="stad">
+                  Stad
+                </label>
+                <input
+                  className="registration-form__input"
+                  id="stad"
+                  type="text"
+                  placeholder="bijv. Brussel"
+                  required
+                />
+              </div>
+              <div className="registration-form__field">
+                <label className="registration-form__label" htmlFor="straat">
+                  Straat
+                </label>
+                <input
+                  className="registration-form__input"
+                  id="straat"
+                  type="text"
+                  placeholder="bijv. Grotestraat"
+                  required
+                />
+              </div>
+              <div className="registration-form__house-flat">
+                <div className="registration-form__field">
+                  <label
+                    className="registration-form__label"
+                    htmlFor="huisnummer"
+                  >
+                    Huisnummer
+                  </label>
+                  <input
+                    className="registration-form__input"
+                    id="huisnummer"
+                    type="text"
+                    placeholder="bijv. 31"
+                    required
+                  />
+                </div>
+                <div className="registration-form__field">
+                  <label className="registration-form__label" htmlFor="bus">
+                    Bus
+                  </label>
+                  <input
+                    className="registration-form__input"
+                    id="bus"
+                    type="text"
+                    placeholder="bijv. C24"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </form>
     </div>
