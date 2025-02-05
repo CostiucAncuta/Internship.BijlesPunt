@@ -7,34 +7,43 @@ import styles from "./page.module.scss";
 export default function UserRegistration() {
   // State to hold the complete form data.
   const [formData, setFormData] = useState({
-    // Personal data:
-    firstName: "",
-    lastName: "",
-    birthDate: "",
-    school: "",
-    studyYear: "",
-    studyField: "",
-    notes: "",
-    // Student contact data:
-    email: "",
-    phoneNumber: "",
-    street: "",
-    houseNumber: "",
-    bus: "", // optional
-    postalCode: "",
-    city: "",
-    // Contact Person data:
-    addContactPerson: false, // Checkbox: add a contact person?
-    useStudentAddress: false, // Checkbox: use student’s address for contact person?
-    cpFirstName: "",
-    cpLastName: "",
-    cpEmail: "",
-    cpPhoneNumber: "",
-    cpStreet: "",
-    cpHouseNumber: "",
-    cpBus: "",
-    cpPostalCode: "",
-    cpCity: "",
+    personalData: {
+      firstName: "",
+      lastName: "",
+      birthDate: "",
+      school: "",
+      studyYear: "",
+      studyField: "",
+      notes: "",
+    },
+    studentContact: {
+      email: "",
+      phoneNumber: "",
+      address: {
+        street: "",
+        houseNumber: "",
+        bus: "", // optional
+        postalCode: "",
+        city: "",
+      },
+    },
+    contactPerson: {
+      addContactPerson: false, // Checkbox: add a contact person?
+      useStudentAddress: false, // Checkbox: use student’s address for contact person?
+      details: {
+        firstName: "",
+        lastName: "",
+        email: "",
+        phoneNumber: "",
+      },
+      address: {
+        street: "",
+        houseNumber: "",
+        bus: "", // optional
+        postalCode: "",
+        city: "",
+      },
+    },
   });
 
   // For the birth date input: we use a ref to set a maximum value.
@@ -53,10 +62,60 @@ export default function UserRegistration() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value, type, checked } = e.target;
-    // For checkboxes, use the checked property.
-    setFormData({
-      ...formData,
-      [name]: type === "checkbox" ? checked : value,
+    const updatedValue = type === "checkbox" ? checked : value;
+
+    setFormData((prevData) => {
+      // Personal data changes
+      if (name in prevData.personalData) {
+        return {
+          ...prevData,
+          personalData: {
+            ...prevData.personalData,
+            [name]: updatedValue,
+          },
+        };
+      }
+
+      // Student contact changes
+      if (name in prevData.studentContact) {
+        return {
+          ...prevData,
+          studentContact: {
+            ...prevData.studentContact,
+            [name]: updatedValue,
+          },
+        };
+      }
+
+      // Contact person details changes
+      if (name in prevData.contactPerson.details) {
+        return {
+          ...prevData,
+          contactPerson: {
+            ...prevData.contactPerson,
+            details: {
+              ...prevData.contactPerson.details,
+              [name]: updatedValue,
+            },
+          },
+        };
+      }
+
+      // Contact person address changes
+      if (name in prevData.contactPerson.address) {
+        return {
+          ...prevData,
+          contactPerson: {
+            ...prevData.contactPerson,
+            address: {
+              ...prevData.contactPerson.address,
+              [name]: updatedValue,
+            },
+          },
+        };
+      }
+
+      return prevData;
     });
   };
 
@@ -69,39 +128,73 @@ export default function UserRegistration() {
   // Optionally, if "use student address" is checked for the contact person,
   // you could copy student address fields into contact person fields.
   useEffect(() => {
-    if (formData.useStudentAddress) {
+    if (formData.contactPerson.useStudentAddress) {
       setFormData((prev) => ({
         ...prev,
-        cpStreet: prev.street,
-        cpHouseNumber: prev.houseNumber,
-        cpBus: prev.bus,
-        cpPostalCode: prev.postalCode,
-        cpCity: prev.city,
+        contactPerson: {
+          ...prev.contactPerson,
+          address: { ...prev.studentContact.address },
+        },
       }));
+      //reset the fields to blank if useStudentAddress is unchecked
     }
   }, [
-    formData.useStudentAddress,
-    formData.street,
-    formData.houseNumber,
-    formData.bus,
-    formData.postalCode,
-    formData.city,
+    formData.contactPerson.useStudentAddress,
+    formData.studentContact.address,
   ]);
 
   // When the form is submitted, send the data to the backend.
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    // Check if the contact person checkbox is checked
-    const isContactPerson = contactCheckbox.checked;
-    // Determine the endpoint based on whether contact person is added.
+    // Determine the appropriate endpoint
+    let endpoint;
+    const payload: any = { ...formData }; // Prepare payload
 
-    let endpoint = "";
-
-    if (isContactPerson) {
+    // Choose the correct endpoint and remove unnecessary fields if needed
+    if (formData.contactPerson.addContactPerson) {
       endpoint = "http://localhost:3001/contact-persons/userRegistration";
+
+      // Populate payload with contact person details
+      payload.contactPersonFirstName = formData.contactPerson.details.firstName;
+      payload.contactPersonLastName = formData.contactPerson.details.lastName;
+      payload.contactPersonEmail = formData.contactPerson.details.email;
+      payload.contactPersonPhoneNumber =
+        formData.contactPerson.details.phoneNumber;
+
+      if (formData.contactPerson.useStudentAddress) {
+        // Use student address for contact person
+        payload.contactPersonStreet = formData.studentContact.address.street;
+        payload.contactPersonHouseNumber =
+          formData.studentContact.address.houseNumber;
+        payload.contactPersonBus = formData.studentContact.address.bus;
+        payload.contactPersonPostalCode =
+          formData.studentContact.address.postalCode;
+        payload.contactPersonCity = formData.studentContact.address.city;
+      } else {
+        // Use contact person's custom address
+        payload.contactPersonStreet = formData.contactPerson.address.street;
+        payload.contactPersonHouseNumber =
+          formData.contactPerson.address.houseNumber;
+        payload.contactPersonBus = formData.contactPerson.address.bus;
+        payload.contactPersonPostalCode =
+          formData.contactPerson.address.postalCode;
+        payload.contactPersonCity = formData.contactPerson.address.city;
+      }
     } else {
       endpoint = "http://localhost:3001/students/userRegistration";
+
+      // Remove unnecessary contact person fields from the payload
+      delete payload.contactPersonFirstName;
+      delete payload.contactPersonLastName;
+      delete payload.contactPersonEmail;
+      delete payload.contactPersonPhoneNumber;
+      delete payload.contactPersonStreet;
+      delete payload.contactPersonHouseNumber;
+      delete payload.contactPersonBus;
+      delete payload.contactPersonPostalCode;
+      delete payload.contactPersonCity;
+      delete payload.useStudentAddress;
     }
 
     // Send the data
@@ -126,31 +219,43 @@ export default function UserRegistration() {
         alert("User registered successfully!");
         // Reset the form.
         setFormData({
-          firstName: "",
-          lastName: "",
-          birthDate: "",
-          school: "",
-          studyYear: "",
-          studyField: "",
-          notes: "",
-          email: "",
-          phoneNumber: "",
-          street: "",
-          houseNumber: "",
-          bus: "",
-          postalCode: "",
-          city: "",
-          addContactPerson: false,
-          useStudentAddress: false,
-          cpFirstName: "",
-          cpLastName: "",
-          cpEmail: "",
-          cpPhoneNumber: "",
-          cpStreet: "",
-          cpHouseNumber: "",
-          cpBus: "",
-          cpPostalCode: "",
-          cpCity: "",
+          personalData: {
+            firstName: "",
+            lastName: "",
+            birthDate: "",
+            school: "",
+            studyYear: "",
+            studyField: "",
+            notes: "",
+          },
+          studentContact: {
+            email: "",
+            phoneNumber: "",
+            address: {
+              street: "",
+              houseNumber: "",
+              bus: "", // optional
+              postalCode: "",
+              city: "",
+            },
+          },
+          contactPerson: {
+            addContactPerson: false, // Checkbox: add a contact person?
+            useStudentAddress: false, // Checkbox: use student’s address for contact person?
+            details: {
+              firstName: "",
+              lastName: "",
+              email: "",
+              phoneNumber: "",
+            },
+            address: {
+              street: "",
+              houseNumber: "",
+              bus: "",
+              postalCode: "",
+              city: "",
+            },
+          },
         });
       } else {
         alert("Error: " + data.error);
@@ -188,7 +293,7 @@ export default function UserRegistration() {
                 name="firstName"
                 placeholder="Voornaam van de student"
                 required
-                value={formData.firstName}
+                value={formData.personalData.firstName}
                 onChange={handleChange}
               />
             </div>
@@ -206,7 +311,7 @@ export default function UserRegistration() {
                 name="lastName"
                 placeholder="Naam van de student"
                 required
-                value={formData.lastName}
+                value={formData.personalData.lastName}
                 onChange={handleChange}
               />
             </div>
@@ -224,7 +329,7 @@ export default function UserRegistration() {
                 name="birthDate"
                 ref={birthdateRef}
                 required
-                value={formData.birthDate}
+                value={formData.personalData.birthDate}
                 onChange={handleChange}
               />
             </div>
@@ -242,7 +347,7 @@ export default function UserRegistration() {
                 name="school"
                 placeholder="School van de student"
                 required
-                value={formData.school}
+                value={formData.personalData.school}
                 onChange={handleChange}
               />
             </div>
@@ -260,7 +365,7 @@ export default function UserRegistration() {
                 name="studyYear"
                 placeholder="Studiejaar van de student"
                 required
-                value={formData.studyYear}
+                value={formData.personalData.studyYear}
                 onChange={handleChange}
               />
             </div>
@@ -278,7 +383,7 @@ export default function UserRegistration() {
                 name="studyField"
                 placeholder="Studiegebied van de student"
                 required
-                value={formData.studyField}
+                value={formData.personalData.studyField}
                 onChange={handleChange}
               />
             </div>
@@ -294,7 +399,7 @@ export default function UserRegistration() {
                 id="notes"
                 name="notes"
                 placeholder="Als u nog iets wilt toevoegen..."
-                value={formData.notes}
+                value={formData.personalData.notes}
                 onChange={handleChange}
               ></textarea>
             </div>
@@ -321,7 +426,7 @@ export default function UserRegistration() {
                 name="email"
                 placeholder="E-mailadres van de student"
                 required
-                value={formData.email}
+                value={formData.studentContact.email}
                 onChange={handleChange}
               />
             </div>
@@ -339,7 +444,7 @@ export default function UserRegistration() {
                 name="phoneNumber"
                 placeholder="+(landcode) 123 456 789"
                 required
-                value={formData.phoneNumber}
+                value={formData.studentContact.phoneNumber}
                 onChange={handleChange}
               />
             </div>
@@ -361,7 +466,7 @@ export default function UserRegistration() {
                   name="street"
                   placeholder="Bijv. Grotestraat"
                   required
-                  value={formData.street}
+                  value={formData.studentContact.address.street}
                   onChange={handleChange}
                 />
               </div>
@@ -379,7 +484,7 @@ export default function UserRegistration() {
                   name="houseNumber"
                   placeholder="Bijv. 31"
                   required
-                  value={formData.houseNumber}
+                  value={formData.studentContact.address.houseNumber}
                   onChange={handleChange}
                 />
               </div>
@@ -396,7 +501,7 @@ export default function UserRegistration() {
                   type="text"
                   name="bus"
                   placeholder="Bijv. C12"
-                  value={formData.bus}
+                  value={formData.studentContact.address.bus}
                   onChange={handleChange}
                 />
               </div>
@@ -414,7 +519,7 @@ export default function UserRegistration() {
                   name="postalCode"
                   placeholder="Bijv. 1000"
                   required
-                  value={formData.postalCode}
+                  value={formData.studentContact.address.postalCode}
                   onChange={handleChange}
                 />
               </div>
@@ -432,7 +537,7 @@ export default function UserRegistration() {
                   name="city"
                   placeholder="Bijv. Brussel"
                   required
-                  value={formData.city}
+                  value={formData.studentContact.address.city}
                   onChange={handleChange}
                 />
               </div>
@@ -446,11 +551,11 @@ export default function UserRegistration() {
               <input
                 type="checkbox"
                 name="addContactPerson"
-                checked={formData.addContactPerson}
+                checked={formData.contactPerson.addContactPerson}
                 onChange={handleCheckboxChange}
               />
             </div>
-            {formData.addContactPerson && (
+            {formData.contactPerson.addContactPerson && (
               <>
                 <h3 className={styles["registration-form__subheading"]}>
                   Contactpersoongegevens
@@ -458,76 +563,78 @@ export default function UserRegistration() {
                 <div className={styles["registration-form__contacts"]}>
                   <div className={styles["registration-form__field"]}>
                     <label
-                      htmlFor="cpFirstName"
+                      htmlFor="contactPersonFirstName"
                       className={styles["registration-form__label"]}
                     >
                       Voornaam*
                     </label>
                     <input
                       className={styles["registration-form__input"]}
-                      id="cpFirstName"
+                      id="contactPersonFirstName"
                       type="text"
-                      name="cpFirstName"
+                      name="firstName"
                       placeholder="Voornaam van de contactpersoon"
                       required
-                      value={formData.cpFirstName}
+                      value={formData.contactPerson.details.firstName}
                       onChange={handleChange}
                     />
                   </div>
                   <div className={styles["registration-form__field"]}>
                     <label
-                      htmlFor="cpLastName"
+                      htmlFor="contactPersonLastName"
                       className={styles["registration-form__label"]}
                     >
                       Naam*
                     </label>
                     <input
                       className={styles["registration-form__input"]}
-                      id="cpLastName"
+                      id="contactPersonLastName"
                       type="text"
-                      name="cpLastName"
+                      name="lastName"
                       placeholder="Naam van de contactpersoon"
                       required
-                      value={formData.cpLastName}
+                      value={formData.contactPerson.details.lastName}
                       onChange={handleChange}
                     />
                   </div>
                   <div className={styles["registration-form__field"]}>
                     <label
-                      htmlFor="cpEmail"
+                      htmlFor="contactPersonEmail"
                       className={styles["registration-form__label"]}
                     >
                       E-mail*
                     </label>
                     <input
                       className={styles["registration-form__input"]}
-                      id="cpEmail"
+                      id="contactPersonEmail"
                       type="email"
-                      name="cpEmail"
+                      name="email"
                       placeholder="E-mailadres van de contactpersoon"
                       required
-                      value={formData.cpEmail}
+                      value={formData.contactPerson.details.email}
                       onChange={handleChange}
                     />
                   </div>
                   <div className={styles["registration-form__field"]}>
                     <label
-                      htmlFor="cpPhoneNumber"
+                      htmlFor="contactPersonPhoneNumber"
                       className={styles["registration-form__label"]}
                     >
                       Telefoonnummer*
                     </label>
                     <input
                       className={styles["registration-form__input"]}
-                      id="cpPhoneNumber"
+                      id="contactPersonPhoneNumber"
                       type="tel"
-                      name="cpPhoneNumber"
+                      name="phoneNumber"
                       placeholder="+(landcode) 123 456 789"
                       required
-                      value={formData.cpPhoneNumber}
+                      value={formData.contactPerson.details.phoneNumber}
                       onChange={handleChange}
                     />
                   </div>
+
+                  {/* Use Student Address Checkbox */}
                   <div className={styles["registration-form__field"]}>
                     <label className={styles["registration-form__label"]}>
                       Adres van de student gebruiken
@@ -535,98 +642,99 @@ export default function UserRegistration() {
                     <input
                       type="checkbox"
                       name="useStudentAddress"
-                      checked={formData.useStudentAddress}
+                      checked={formData.contactPerson.useStudentAddress}
                       onChange={handleCheckboxChange}
                     />
                   </div>
-                  {!formData.useStudentAddress && (
+                  {/* Conditional Rendering for Custom Contact Address */}
+                  {!formData.contactPerson.useStudentAddress && (
                     <>
                       <div className={styles["registration-form__field"]}>
                         <label
-                          htmlFor="cpStreet"
+                          htmlFor="contactPersonAddressStreet"
                           className={styles["registration-form__label"]}
                         >
                           Straat*
                         </label>
                         <input
                           className={styles["registration-form__input"]}
-                          id="cpStreet"
+                          id="contactPersonAddressStreet"
                           type="text"
-                          name="cpStreet"
+                          name="contactPersonStreet"
                           placeholder="Straat van de contactpersoon"
                           required
-                          value={formData.cpStreet}
+                          value={formData.contactPerson.address.street}
                           onChange={handleChange}
                         />
                       </div>
                       <div className={styles["registration-form__field"]}>
                         <label
-                          htmlFor="cpHouseNumber"
+                          htmlFor="contactPersonAddressHouseNumber"
                           className={styles["registration-form__label"]}
                         >
-                          Huisnummer*
+                          Nummer*
                         </label>
                         <input
                           className={styles["registration-form__input"]}
-                          id="cpHouseNumber"
+                          id="contactPersonAddressStreetNumber"
                           type="text"
-                          name="cpHouseNumber"
-                          placeholder="Huisnummer van de contactpersoon"
+                          name="contactPersonStreetNumber"
+                          placeholder="Nummer ..."
                           required
-                          value={formData.cpHouseNumber}
+                          value={formData.contactPerson.address.houseNumber}
                           onChange={handleChange}
                         />
                       </div>
                       <div className={styles["registration-form__field"]}>
                         <label
-                          htmlFor="cpBus"
+                          htmlFor="contactPersonAddressBus"
                           className={styles["registration-form__label"]}
                         >
                           Bus
                         </label>
                         <input
                           className={styles["registration-form__input"]}
-                          id="cpBus"
+                          id="contactPersonAddressBus"
                           type="text"
-                          name="cpBus"
-                          placeholder="Bus van de contactpersoon (optioneel)"
-                          value={formData.cpBus}
+                          name="contactPersonBus"
+                          placeholder="Bus... (optioneel)"
+                          value={formData.contactPerson.address.bus}
                           onChange={handleChange}
                         />
                       </div>
                       <div className={styles["registration-form__field"]}>
                         <label
-                          htmlFor="cpPostalCode"
+                          htmlFor="contactPersonAddressPostalCode"
                           className={styles["registration-form__label"]}
                         >
                           Postcode*
                         </label>
                         <input
                           className={styles["registration-form__input"]}
-                          id="cpPostalCode"
+                          id="contactPersonAddressPostalCode"
                           type="text"
-                          name="cpPostalCode"
+                          name="contactPersonPostalCode"
                           placeholder="Postcode van de contactpersoon"
                           required
-                          value={formData.cpPostalCode}
+                          value={formData.contactPerson.address.postalCode}
                           onChange={handleChange}
                         />
                       </div>
                       <div className={styles["registration-form__field"]}>
                         <label
-                          htmlFor="cpCity"
+                          htmlFor="contactPersonAddressCity"
                           className={styles["registration-form__label"]}
                         >
                           Gemeente*
                         </label>
                         <input
                           className={styles["registration-form__input"]}
-                          id="cpCity"
+                          id="contactPersonAddressCity"
                           type="text"
-                          name="cpCity"
+                          name="contactPersonCity"
                           placeholder="Gemeente van de contactpersoon"
                           required
-                          value={formData.cpCity}
+                          value={formData.contactPerson.address.city}
                           onChange={handleChange}
                         />
                       </div>
