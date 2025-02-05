@@ -61,8 +61,8 @@ export default function UserRegistration() {
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
-    const { name, value, type, checked } = e.target;
-    const updatedValue = type === "checkbox" ? checked : value;
+    const { name, type, checked } = e.target;
+    const updatedValue = type === "checkbox" ? checked : checked;
 
     setFormData((prevData) => {
       // Personal data changes

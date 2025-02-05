@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,44 +7,61 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model students {
-  id              String    @id @default(uuid())
-  first_name      String
-  last_name       String
-  date_of_birth   DateTime
-  street_name     String
-  street_number   String
-  bus             String
-  city_name       String
-  postal_code     String   // Changed to String to preserve leading zeros
-  email           String?  // Optional field
-  phone           String?  // Optional field
-  school          String
-  year_of_study   String
-  field_of_study  String
-  notes           String?  // Optional field
+model Student {
+  id         Int      @id @default(autoincrement())
+  firstName  String
+  lastName   String
+  birthDate  DateTime
+  school     String
+  studyYear  String
+  studyField String
+  notes      String?
 
-  contact_person_id String?   @unique
-  contact_person    contact_persons? @relation(fields: [contact_person_id], references: [id]) 
+  studentContact   StudentContact @relation(fields: [studentContactId], references: [id])
+  studentContactId Int
 
-  created_at      DateTime  @default(now())
-  updated_at      DateTime  @updatedAt
+  contactPerson   ContactPerson? @relation(fields: [contactPersonId], references: [id])
+  contactPersonId Int?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
-model contact_persons {
-  id            String  @id @default(uuid())
-  first_name    String
-  last_name     String
-  street_name   String
-  street_number String
-  bus           String
-  city_name     String
-  postal_code   String   // Changed to String for consistency with students
-  email         String
-  phone         String
+model StudentContact {
+  id          Int       @id @default(autoincrement())
+  email       String
+  phoneNumber String
+  address     Address   @relation(fields: [addressId], references: [id])
+  addressId   Int
+  Student     Student[]
+}
 
-  students      students[] // Defines the one-to-many relationship with students
+model ContactPerson {
+  id                Int     @id @default(autoincrement())
+  firstName         String
+  lastName          String
+  email             String
+  phoneNumber       String
+  useStudentAddress Boolean @default(false)
+  address           Address @relation(fields: [addressId], references: [id])
+  addressId         Int
 
-  created_at    DateTime  @default(now())
-  updated_at    DateTime  @updatedAt
+  // Duplicated Address Fields
+  street      String
+  houseNumber String
+  bus         String? // Optional
+  postalCode  String
+  city        String
+  Student     Student[]
+}
+
+model Address {
+  id             Int              @id @default(autoincrement())
+  street         String
+  houseNumber    String
+  bus            String?
+  postalCode     String
+  city           String
+  StudentContact StudentContact[]
+  ContactPerson  ContactPerson[]
 }
