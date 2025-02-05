@@ -8,6 +8,10 @@ const router = Router();
 router.post("/contact-persons", async (req: Request, res: Response) => {
   const { contactPerson, studentContact } = req.body;
 
+  if (!contactPerson.addContactPerson) {
+    return res.status(400).json({ error: "Contact person not added." });
+  }
+
   try {
     const contactPersonEntry = await prisma.contactPerson.create({
       data: {
@@ -52,21 +56,3 @@ router.get("/contact-persons", async (_req: Request, res: Response) => {
 });
 
 export default router;
-
-// const contactPerson = await prisma.contactPerson.findUnique({
-//   where: { id: contactPersonId },
-//   include: {
-//     student: {
-//       include: {
-//         studentContact: {
-//           include: { address: true }
-//         }
-//       }
-//     },
-//     address: true
-//   }
-// });
-
-// const address = contactPerson.useStudentAddress
-//   ? contactPerson.student.studentContact.address
-//   : contactPerson.address;

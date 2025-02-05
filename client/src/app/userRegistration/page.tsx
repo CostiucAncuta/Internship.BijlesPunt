@@ -15,8 +15,6 @@ export default function UserRegistration() {
       studyYear: "",
       studyField: "",
       notes: "",
-    },
-    studentContact: {
       email: "",
       phoneNumber: "",
       address: {
@@ -76,17 +74,6 @@ export default function UserRegistration() {
         };
       }
 
-      // Student contact changes
-      if (name in prevData.studentContact) {
-        return {
-          ...prevData,
-          studentContact: {
-            ...prevData.studentContact,
-            [name]: updatedValue,
-          },
-        };
-      }
-
       // Contact person details changes
       if (name in prevData.contactPerson.details) {
         return {
@@ -133,15 +120,12 @@ export default function UserRegistration() {
         ...prev,
         contactPerson: {
           ...prev.contactPerson,
-          address: { ...prev.studentContact.address },
+          address: { ...prev.personalData.address },
         },
       }));
       //reset the fields to blank if useStudentAddress is unchecked
     }
-  }, [
-    formData.contactPerson.useStudentAddress,
-    formData.studentContact.address,
-  ]);
+  }, [formData.contactPerson.useStudentAddress, formData.personalData.address]);
 
   // When the form is submitted, send the data to the backend.
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -164,13 +148,13 @@ export default function UserRegistration() {
 
       if (formData.contactPerson.useStudentAddress) {
         // Use student address for contact person
-        payload.contactPersonStreet = formData.studentContact.address.street;
+        payload.contactPersonStreet = formData.personalData.address.street;
         payload.contactPersonHouseNumber =
-          formData.studentContact.address.houseNumber;
-        payload.contactPersonBus = formData.studentContact.address.bus;
+          formData.personalData.address.houseNumber;
+        payload.contactPersonBus = formData.personalData.address.bus;
         payload.contactPersonPostalCode =
-          formData.studentContact.address.postalCode;
-        payload.contactPersonCity = formData.studentContact.address.city;
+          formData.personalData.address.postalCode;
+        payload.contactPersonCity = formData.personalData.address.city;
       } else {
         // Use contact person's custom address
         payload.contactPersonStreet = formData.contactPerson.address.street;
@@ -227,8 +211,6 @@ export default function UserRegistration() {
             studyYear: "",
             studyField: "",
             notes: "",
-          },
-          studentContact: {
             email: "",
             phoneNumber: "",
             address: {
@@ -426,7 +408,7 @@ export default function UserRegistration() {
                 name="email"
                 placeholder="E-mailadres van de student"
                 required
-                value={formData.studentContact.email}
+                value={formData.personalData.email}
                 onChange={handleChange}
               />
             </div>
@@ -444,7 +426,7 @@ export default function UserRegistration() {
                 name="phoneNumber"
                 placeholder="+(landcode) 123 456 789"
                 required
-                value={formData.studentContact.phoneNumber}
+                value={formData.personalData.phoneNumber}
                 onChange={handleChange}
               />
             </div>
@@ -466,7 +448,7 @@ export default function UserRegistration() {
                   name="street"
                   placeholder="Bijv. Grotestraat"
                   required
-                  value={formData.studentContact.address.street}
+                  value={formData.personalData.address.street}
                   onChange={handleChange}
                 />
               </div>
@@ -484,7 +466,7 @@ export default function UserRegistration() {
                   name="houseNumber"
                   placeholder="Bijv. 31"
                   required
-                  value={formData.studentContact.address.houseNumber}
+                  value={formData.personalData.address.houseNumber}
                   onChange={handleChange}
                 />
               </div>
@@ -501,7 +483,7 @@ export default function UserRegistration() {
                   type="text"
                   name="bus"
                   placeholder="Bijv. C12"
-                  value={formData.studentContact.address.bus}
+                  value={formData.personalData.address.bus}
                   onChange={handleChange}
                 />
               </div>
@@ -519,7 +501,7 @@ export default function UserRegistration() {
                   name="postalCode"
                   placeholder="Bijv. 1000"
                   required
-                  value={formData.studentContact.address.postalCode}
+                  value={formData.personalData.address.postalCode}
                   onChange={handleChange}
                 />
               </div>
@@ -537,7 +519,7 @@ export default function UserRegistration() {
                   name="city"
                   placeholder="Bijv. Brussel"
                   required
-                  value={formData.studentContact.address.city}
+                  value={formData.personalData.address.city}
                   onChange={handleChange}
                 />
               </div>
