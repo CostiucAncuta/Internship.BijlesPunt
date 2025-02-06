@@ -4,7 +4,7 @@ export const createContactPerson = async (contactPersonData) => {
 
   try {
     const response = await fetch(
-      "http://localhost:4000/contact-person/add-contact",
+      "http://localhost:4000/contact-persons/addcontact",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -28,7 +28,7 @@ export const createContactPerson = async (contactPersonData) => {
 export const getContactPersons = async () => {
   try {
     const response = await fetch(
-      "http://localhost:4000/contact-persons/get-contacts"
+      "http://localhost:4000/contact-persons/getcontacts"
     );
     if (!response.ok) {
       throw new Error("Error fetching contact persons");
@@ -44,7 +44,7 @@ export const getContactPersons = async () => {
 export const updateContactPerson = async (id, contactPersonData) => {
   try {
     const response = await fetch(
-      `http://localhost:4000/contact-persons/update-contact/${id}`,
+      `http://localhost:4000/contact-persons/updatecontact/${id}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -66,7 +66,7 @@ export const updateContactPerson = async (id, contactPersonData) => {
 export const deleteContactPerson = async (id) => {
   try {
     const response = await fetch(
-      `http://localhost:4000/contact-persons/delete-contact/${id}`,
+      `http://localhost:4000/contact-persons/deletecontact/${id}`,
       {
         method: "DELETE",
       }

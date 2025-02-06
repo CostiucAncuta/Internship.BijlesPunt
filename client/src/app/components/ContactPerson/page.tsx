@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { createContactPerson } from "../../api/contactPersonApi";
 import "@/app/globals.scss";
 
-export default function ContactPerson(studentAddress, showContactPerson) {
+export default function ContactPerson({ studentAddress, showContactPerson }) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -134,8 +134,14 @@ export default function ContactPerson(studentAddress, showContactPerson) {
               type="checkbox"
               checked={useStudentAddress}
               onChange={(e) => {
-                setUseStudentAddress(e.target.checked);
-                handleInputChange(e);
+                const checked = e.target.checked;
+                setUseStudentAddress(checked);
+
+                setFormData((prevData) => ({
+                  ...prevData,
+                  useStudentAddress: checked,
+                  ...(checked ? studentAddress : {}), // If checked, apply student address
+                }));
               }}
             />
             <label className="registration-form__label" htmlFor="checkbox">
