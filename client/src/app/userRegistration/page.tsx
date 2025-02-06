@@ -55,7 +55,7 @@ export default function UserRegistration() {
 
   return (
     <div className={styles.page}>
-      <form className={styles["registration-form"]}>
+      <form className={styles["registration-form"]} onSubmit={onSubmit}>
         <div className={styles["registration-form__left-side"]}>
           <h2 className={styles["registration-form__heading"]}>
             Persoonlijke gegevens
@@ -219,7 +219,6 @@ export default function UserRegistration() {
                   placeholder="+(landcode) XXX XXX XXX"
                   pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
                   title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
-                  required
                 />
               </div>
             </div>
