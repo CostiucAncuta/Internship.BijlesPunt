@@ -9,7 +9,7 @@ export const getContactPerson = async (req: Request, res: Response) => {
         console.log(error);
         res.status(500).json({ error: "Error getting contact persons." });
     }
-}
+};
 
 export const createContactPerson = async (req: Request, res: Response) => {
     try {
@@ -24,4 +24,14 @@ export const createContactPerson = async (req: Request, res: Response) => {
         res.status(500).json({ error: "Error creating a contact person." });
 
     }
-}
+};
+
+export const deleteContactPerson = async (req: Request, res: Response) => {
+    try {
+        const { id } = req.params;
+        await prisma.contactPerson.delete({ where: { id: Number(id) } });
+        res.status(204).send();
+    } catch (error) {
+        res.status(500).json({ error: "Error deleting contact person." })
+    }
+};
