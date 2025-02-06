@@ -3,10 +3,48 @@
 import { useState, useRef, useEffect } from "react";
 import styles from "./page.module.scss";
 import ContactPerson from "../components/ContactPerson/page";
+import { createStudent } from "../api/studentsApi";
 
 export default function UserRegistration() {
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    birthDate: "",
+    school: "",
+    studyYear: "",
+    studyField: "",
+    notes: "",
+    email: "",
+    phoneNumber: "",
+    street: "",
+    houseNumber: "",
+    bus: "",
+    postalCode: "",
+    city: "",
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
+
+  const onSubmit = async (e) => {
+    e.preventDefault();
+
+    const studentData = { ...formData };
+
+    try {
+      await createStudent(studentData);
+      //Add logic to clean the form or send a message.
+    } catch (error) {
+      console.log("Error creating a new student:", error);
+    }
+  };
 
   useEffect(() => {
     if (birthdateRef.current) {
@@ -34,6 +72,9 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="voornaam"
                 type="text"
+                name="firstName"
+                value={formData.firstName}
+                onChange={handleInputChange}
                 placeholder="Voornaam van de student"
                 required
               />
@@ -49,6 +90,9 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="naam"
                 type="text"
+                name="lastName"
+                value={formData.lastName}
+                onChange={handleInputChange}
                 placeholder="Naam van de student"
                 required
               />
@@ -64,6 +108,9 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="geboortedatum"
                 type="date"
+                name="birthDate"
+                value={formData.birthDate}
+                onChange={handleInputChange}
                 ref={birthdateRef}
                 required
               />
@@ -79,6 +126,9 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="school"
                 type="text"
+                name="school"
+                value={formData.school}
+                onChange={handleInputChange}
                 placeholder="School van de student"
                 required
               />
@@ -94,6 +144,9 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="studiejaar"
                 type="text"
+                name="studyYear"
+                value={formData.studyYear}
+                onChange={handleInputChange}
                 placeholder="Studiejaar van de student"
                 required
               />
@@ -109,6 +162,9 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="studiegebied"
                 type="text"
+                name="studyField"
+                value={formData.studyField}
+                onChange={handleInputChange}
                 placeholder="Studiegebied van de student"
                 required
               />
