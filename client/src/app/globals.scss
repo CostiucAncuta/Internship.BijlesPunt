@@ -1,22 +1,17 @@
 @import "@/app/styles/variables.scss";
 
 .body {
-  background-image: url(https://www.prints-online.com/t/164/repeating-pattern-sailing-ships-13879144.jpg.webp);
   font-family: "Cuprum", sans-serif;
   color: $text-color;
+  height: 100dvh;
   margin: 0;
   padding: 0;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
   .page {
     .registration-form {
       .registration-form__right-content {
         .registration-form__heading-contact {
-          padding: 0px 30px;
-          font-size: 22px;
+          padding: 0px 40px;
+          font-size: 24px;
         }
         .registration-form__contacts {
           display: flex;
@@ -24,21 +19,21 @@
           flex-wrap: wrap;
           gap: 4px;
           .registration-form__field {
-            padding: 4px 30px;
+            padding: 4px 40px;
             display: flex;
             flex-direction: column;
-            width: 190px;
-  
+            width: 250px;
+
             .registration-form__label {
-              font-size: 14px;
+              font-size: 18px;
               font-weight: 600;
               padding-bottom: 5px;
             }
-  
+
             .registration-form__input {
               font-family: "Cuprum", sans-serif;
-              height: 35px;
-              font-size: 18px;
+              height: 40px;
+              font-size: 22px;
               color: #f9f9f9;
               background-color: $blue-color;
               border: none;
@@ -46,14 +41,101 @@
               outline: none;
               width: 100%;
             }
-  
+
             .registration-form__input::placeholder {
               color: #f5f5f5;
               opacity: 0.5;
             }
-  
+
             .registration-form__input:focus {
               border-bottom: 2px solid $orange-color;
+            }
+          }
+        }
+        .registration-form__subheading {
+          padding: 0px 40px;
+          margin-bottom: 5px;
+        }
+        .registration-form__field {
+          padding: 4px 40px;
+          font-size: 20px;
+
+          .registration-form__input[type="checkbox"]:checked {
+            accent-color: orange;
+          }
+        }
+        .registration-form__address {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 2px;
+          margin-bottom: 20px;
+          .registration-form__field {
+            padding: 4px 40px;
+            display: flex;
+            flex-direction: column;
+            width: 250px;
+            .registration-form__label {
+              font-size: 18px;
+              font-weight: 600;
+              padding-bottom: 5px;
+            }
+            .registration-form__input {
+              font-family: "Cuprum", sans-serif;
+              height: 40px;
+              font-size: 22px;
+              color: #f9f9f9;
+              background-color: $blue-color;
+              border: none;
+              border-bottom: 1px solid #f9f9f9;
+              outline: none;
+              width: 100%;
+            }
+
+            .registration-form__input::placeholder {
+              color: #f5f5f5;
+              opacity: 0.5;
+            }
+
+            .registration-form__input:focus {
+              border-bottom: 2px solid $orange-color;
+            }
+          }
+          .registration-form__house-flat {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 2px;
+            .registration-form__field {
+              padding: 4px 40px;
+              display: flex;
+              flex-direction: column;
+              width: 84px;
+              .registration-form__label {
+                font-size: 18px;
+                font-weight: 600;
+                padding-bottom: 5px;
+              }
+              .registration-form__input {
+                font-family: "Cuprum", sans-serif;
+                height: 40px;
+                font-size: 22px;
+                color: #f9f9f9;
+                background-color: $blue-color;
+                border: none;
+                border-bottom: 1px solid #f9f9f9;
+                outline: none;
+                width: 100%;
+              }
+
+              .registration-form__input::placeholder {
+                color: #f5f5f5;
+                opacity: 0.5;
+              }
+
+              .registration-form__input:focus {
+                border-bottom: 2px solid $orange-color;
+              }
             }
           }
         }
