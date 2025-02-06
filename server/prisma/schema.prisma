@@ -16,8 +16,8 @@ model Student {
   studyYear  String
   studyField String
   notes      String?
-  email      String? @unique
-  phoneNumber String? @unique
+  email      String?
+  phoneNumber String? 
 
   street      String
   houseNumber String
@@ -31,6 +31,7 @@ contactPersonId Int? @unique
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
 }
 
 model ContactPerson {

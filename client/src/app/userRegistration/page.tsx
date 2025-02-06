@@ -41,6 +41,7 @@ export default function UserRegistration() {
     try {
       await createStudent(studentData);
       //Add logic to clean the form or send a message.
+      alert("Registration complete!");
     } catch (error) {
       console.log("Error creating a new student:", error);
     }
@@ -201,6 +202,9 @@ export default function UserRegistration() {
                   className={styles["registration-form__input"]}
                   id="email"
                   type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
                   placeholder="Uw email"
                 />
               </div>
@@ -215,7 +219,9 @@ export default function UserRegistration() {
                   className={styles["registration-form__input"]}
                   type="tel"
                   id="phone"
-                  name="phone"
+                  name="phoneNumber"
+                  value={formData.phoneNumber}
+                  onChange={handleInputChange}
                   placeholder="+(landcode) XXX XXX XXX"
                   pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
                   title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
@@ -236,6 +242,9 @@ export default function UserRegistration() {
                   id="postcode"
                   type="text"
                   placeholder="Postcode"
+                  name="postalCode"
+                  value={formData.postalCode}
+                  onChange={handleInputChange}
                   required
                 />
               </div>
@@ -244,12 +253,15 @@ export default function UserRegistration() {
                   className={styles["registration-form__label"]}
                   htmlFor="gemente"
                 >
-                  Gemente
+                  Gemeente
                 </label>
                 <input
                   className={styles["registration-form__input"]}
-                  id="gemente"
+                  id="gemeente"
                   type="text"
+                  name="city"
+                  value={formData.city}
+                  onChange={handleInputChange}
                   placeholder="bijv. Brussel"
                   required
                 />
@@ -265,6 +277,9 @@ export default function UserRegistration() {
                   className={styles["registration-form__input"]}
                   id="straat"
                   type="text"
+                  name="street"
+                  value={formData.street}
+                  onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
                   required
                 />
@@ -282,6 +297,9 @@ export default function UserRegistration() {
                     id="huisnummer"
                     type="text"
                     placeholder="bijv. 31"
+                    name="houseNumber"
+                    value={formData.houseNumber}
+                    onChange={handleInputChange}
                     required
                   />
                 </div>
@@ -297,7 +315,9 @@ export default function UserRegistration() {
                     id="bus"
                     type="text"
                     placeholder="bijv. C24"
-                    required
+                    name="bus"
+                    value={formData.bus}
+                    onChange={handleInputChange}
                   />
                 </div>
               </div>
