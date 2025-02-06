@@ -6,7 +6,7 @@ import {
 
 const router = Router();
 
-// Create a new contact person
+// Create a new student
 router.post("/add", createContactPerson);
 
 // Fetch all contact persons

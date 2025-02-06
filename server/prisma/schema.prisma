@@ -18,48 +18,16 @@ model Student {
   notes      String?
   email      String
   phoneNumber String
-  address    Address  @relation(fields: [addressId], references: [id])
-  addressId  Int
+
+  street      String
+  houseNumber String
+  bus         String?
+  postalCode  String
+  city        String
 
 
-  contactPerson   ContactPerson? @relation(fields: [contactPersonId], references: [id])
-  contactPersonId Int?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model ContactPerson {
-  id                Int     @id @default(autoincrement())
-  firstName         String
-  lastName          String
-  email             String
-  phoneNumber       Stringgenerator client {
-  provider = "prisma-client-js"
-}
-
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-
-model Student {
-  id         Int      @id @default(autoincrement())
-  firstName  String
-  lastName   String
-  birthDate  DateTime
-  school     String
-  studyYear  String
-  studyField String
-  notes      String?
-  email      String
-  phoneNumber String
-  address    Address  @relation(fields: [addressId], references: [id])
-  addressId  Int
-
-
-  contactPerson   ContactPerson? @relation(fields: [contactPersonId], references: [id])
-  contactPersonId Int?
+contactPerson   ContactPerson? @relation(fields: [contactPersonId], references: [id])
+contactPersonId Int? @unique
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -71,10 +39,15 @@ model ContactPerson {
   lastName          String
   email             String
   phoneNumber       String
-  addContactPerson Boolean // not sure here!!!
+  addContactPerson  Boolean // not sure here!!!
   useStudentAddress Boolean @default(false)
-  address           Address @relation(fields: [addressId], references: [id])
-  addressId         Int
+ 
+  street            String
+  houseNumber       String
+  bus               String?
+  postalCode        String
+  city              String
+
   students    Student[]
 
   createdAt DateTime @default(now())
@@ -82,40 +55,5 @@ model ContactPerson {
 }
 
 
-model Address {
-  id             Int              @id @default(autoincrement())
-  street         String
-  houseNumber    String
-  bus            String?
-  postalCode     String
-  city           String
-  students    Student[]
-  ContactPerson  ContactPerson[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-  useStudentAddress Boolean @default(false)
-  address           Address @relation(fields: [addressId], references: [id])
-  addressId         Int
-  students          Student[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
 
 
-model Address {
-  id             Int              @id @default(autoincrement())
-  street         String
-  houseNumber    String
-  bus            String?
-  postalCode     String
-  city           String
-  students       Student[]
-  contactPerson  ContactPerson[]
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
