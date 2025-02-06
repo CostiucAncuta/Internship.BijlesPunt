@@ -247,7 +247,7 @@ export default function UserRegistration() {
                 </div>
               </div>
             </div>
-            <div className={styles["registration-form__field"]}>
+            <div className={styles["registration-form__checkbox"]}>
               <input
                 className={styles["registration-form__input"]}
                 id="checkbox"

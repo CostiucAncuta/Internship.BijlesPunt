@@ -195,7 +195,7 @@
             }
           }
         }
-        .registration-form__field {
+        .registration-form__checkbox {
           padding: 4px 40px;
           font-size: 20px;
 
@@ -237,22 +237,41 @@
           gap: 2px;
           margin-bottom: 30px;
           .registration-form__field {
-            width: 300px;
+            width: 280px;
+          }
+          .registration-form__textarea {
+            .registration-form__input {
+              width: 280px;
+            }
           }
         }
       }
       .registration-form__right-side {
         width: 100%;
         .registration-form__right-content {
+          .registration-form__contact {
+            .registration-form__field {
+              width: 280px;
+            }
+          }
           .registration-form__field {
             .registration-form__input {
-              width: 300px;
+              width: 280px;
             }
           }
           .registration-form__address {
             width: 100%;
             .registration-form__field {
-              width: 300px;
+              width: 280px;
+            }
+            .registration-form__house-flat {
+              display: flex;
+              flex-direction: row;
+              flex-wrap: wrap;
+              gap: 2px;
+              .registration-form__field {
+                width: 100px;
+              }
             }
           }
         }
@@ -270,24 +289,39 @@
       .registration-form__left-side {
         width: 100%;
         .registration-form__left-content {
-          margin-bottom: 30px;
           .registration-form__field {
-            width: 330px;
+            width: 320px;
+          }
+          .registration-form__textarea {
+            margin-bottom: 30px;
+            .registration-form__input {
+              width: 320px;
+            }
           }
         }
       }
       .registration-form__right-side {
         width: 100%;
         .registration-form__right-content {
+          .registration-form__contact {
+            .registration-form__field {
+              width: 320px;
+            }
+          }
           .registration-form__field {
             .registration-form__input {
-              width: 330px;
+              width: 320px;
             }
           }
           .registration-form__address {
             width: 100%;
             .registration-form__field {
-              width: 330px;
+              width: 320px;
+            }
+            .registration-form__house-flat {
+              .registration-form__field {
+                width: 118px;
+              }
             }
           }
         }
