@@ -2,6 +2,7 @@
 
 .body {
   font-family: "Cuprum", sans-serif;
+  background-color: #00000075;
   color: $text-color;
   height: 100dvh;
   margin: 0;
@@ -151,9 +152,24 @@
         .registration-form__right-content {
           .registration-form__contacts {
             .registration-form__field {
-              width: 300px;
+              width: 280px;
               .registration-form__input {
                 width: 100%;
+              }
+            }
+          }
+          .registration-form__address {
+            width: 100%;
+            .registration-form__field {
+              width: 280px;
+            }
+            .registration-form__house-flat {
+              display: flex;
+              flex-direction: row;
+              flex-wrap: wrap;
+              gap: 2px;
+              .registration-form__field {
+                width: 100px;
               }
             }
           }
@@ -170,9 +186,20 @@
         .registration-form__right-content {
           .registration-form__contacts {
             .registration-form__field {
-              width: 330px;
+              width: 320px;
               .registration-form__input {
                 width: 100%;
+              }
+            }
+          }
+          .registration-form__address {
+            width: 100%;
+            .registration-form__field {
+              width: 320px;
+            }
+            .registration-form__house-flat {
+              .registration-form__field {
+                width: 118px;
               }
             }
           }
