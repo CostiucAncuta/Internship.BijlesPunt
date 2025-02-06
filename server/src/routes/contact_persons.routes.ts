@@ -6,10 +6,10 @@ import {
 
 const router = Router();
 
-// Create a new student
-router.post("/add", createContactPerson);
-
 // Fetch all contact persons
 router.get("/all", getContactPerson);
+
+// Create a new student
+router.get("/add", createContactPerson);
 
 export default router;
