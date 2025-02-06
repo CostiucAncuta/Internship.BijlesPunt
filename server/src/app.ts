@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import studentRoutes from "./routes/studentRoutes";
-
+import contactPersonRoutes from "./routes/contactPersonRoutes";
 const app = express();
 
 const corsOptions = {
@@ -15,5 +15,6 @@ app.use(cors(corsOptions));
 app.use(express.json());
 
 app.use("/students", studentRoutes);
+app.use("/contact", contactPersonRoutes);
 
 export default app;
