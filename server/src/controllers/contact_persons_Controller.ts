@@ -12,21 +12,16 @@ export const getContactPerson = async (_req: Request, res: Response) => {
 
 export const createContactPerson = async (req: Request, res: Response) => {
   const { contactPerson, personalData } = req.body;
-  console.log("Received contactPerson:", contactPerson.addContactPerson);
+
+  console.log("Full request body:", req.body);
 
   if (!contactPerson || !contactPerson.addContactPerson) {
     return res.status(400).json({ error: "Contact person not added." });
   }
 
   try {
-    const newContactPerson = await prisma.contactPerson.create({
+    const newAddress = await prisma.address.create({
       data: {
-        firstName: contactPerson.details.firstName,
-        lastName: contactPerson.details.lastName,
-        email: contactPerson.details.email,
-        phoneNumber: contactPerson.details.phoneNumber,
-        addContactPerson: contactPerson.addContactPerson,
-        useStudentAddress: contactPerson.useStudentAddress,
         street: contactPerson.useStudentAddress
           ? personalData.address.street
           : contactPerson.address.street,
@@ -44,6 +39,19 @@ export const createContactPerson = async (req: Request, res: Response) => {
           : contactPerson.address.city,
       },
     });
+
+    const newContactPerson = await prisma.contactPerson.create({
+      data: {
+        firstName: contactPerson.details.firstName,
+        lastName: contactPerson.details.lastName,
+        email: contactPerson.details.email,
+        phoneNumber: contactPerson.details.phoneNumber,
+        addContactPerson: contactPerson.addContactPerson,
+        useStudentAddress: contactPerson.useStudentAddress,
+        addressId: newAddress.id, // Store address ID instead of street, etc.
+      },
+    });
+
     res.status(201).json(newContactPerson);
   } catch (error) {
     console.error("Error creating contact person:", error);
