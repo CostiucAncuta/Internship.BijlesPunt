@@ -39,7 +39,7 @@ model ContactPerson {
   lastName          String
   email             String
   phoneNumber       String
-  addContactPerson  Boolean // not sure here!!!
+  addContactPerson  Boolean 
   useStudentAddress Boolean @default(false)
  
   street            String

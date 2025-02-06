@@ -20,26 +20,6 @@ export const createContactPerson = async (req: Request, res: Response) => {
   }
 
   try {
-    const newAddress = await prisma.address.create({
-      data: {
-        street: contactPerson.useStudentAddress
-          ? personalData.address.street
-          : contactPerson.address.street,
-        houseNumber: contactPerson.useStudentAddress
-          ? personalData.address.houseNumber
-          : contactPerson.address.houseNumber,
-        bus: contactPerson.useStudentAddress
-          ? personalData.address.bus
-          : contactPerson.address.bus,
-        postalCode: contactPerson.useStudentAddress
-          ? personalData.address.postalCode
-          : contactPerson.address.postalCode,
-        city: contactPerson.useStudentAddress
-          ? personalData.address.city
-          : contactPerson.address.city,
-      },
-    });
-
     const newContactPerson = await prisma.contactPerson.create({
       data: {
         firstName: contactPerson.details.firstName,
@@ -48,7 +28,23 @@ export const createContactPerson = async (req: Request, res: Response) => {
         phoneNumber: contactPerson.details.phoneNumber,
         addContactPerson: contactPerson.addContactPerson,
         useStudentAddress: contactPerson.useStudentAddress,
-        addressId: newAddress.id, // Store address ID instead of street, etc.
+
+        // Use student address if selected, otherwise store inputted contact person address
+        street: contactPerson.useStudentAddress
+          ? personalData.street
+          : contactPerson.details.street,
+        houseNumber: contactPerson.useStudentAddress
+          ? personalData.houseNumber
+          : contactPerson.details.houseNumber,
+        bus: contactPerson.useStudentAddress
+          ? personalData.bus
+          : contactPerson.details.bus,
+        postalCode: contactPerson.useStudentAddress
+          ? personalData.postalCode
+          : contactPerson.details.postalCode,
+        city: contactPerson.useStudentAddress
+          ? personalData.city
+          : contactPerson.details.city,
       },
     });
 

@@ -26,17 +26,14 @@ export const createStudent = async (req: Request, res: Response) => {
         notes: personalData.notes,
         email: personalData.email,
         phoneNumber: personalData.phoneNumber,
-        address: {
-          create: {
-            street: personalData.address.street,
-            houseNumber: personalData.address.houseNumber,
-            bus: personalData.address.bus,
-            postalCode: personalData.address.postalCode,
-            city: personalData.address.city,
-          },
-        },
+        street: personalData.street,
+        houseNumber: personalData.houseNumber,
+        bus: personalData.bus,
+        postalCode: personalData.postalCode,
+        city: personalData.city,
       },
     });
+
     res.status(201).json(student);
   } catch (error) {
     console.log(error);
