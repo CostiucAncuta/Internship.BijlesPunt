@@ -15,7 +15,6 @@ export const createStudent = async (req: Request, res: Response) => {
     try {
         const { firstName, lastName, birthDate, email, phoneNumber, school, studyYear, studyField, notes, postalCode, city, street, houseNumber, bus } = req.body;
 
-        
         const student = await prisma.student.create({
             data: { firstName, lastName, birthDate, email, phoneNumber, school, studyYear, studyField, notes, postalCode, city, street, houseNumber, bus },
         });

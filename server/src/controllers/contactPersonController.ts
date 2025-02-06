@@ -3,10 +3,25 @@ import { Request, Response } from "express";
 
 export const getContactPerson = async (req: Request, res: Response) => {
     try {
-        const contactPerson = await prisma.contactPerson.findMany();
-        res.json(contactPerson);
+        const contactPersons = await prisma.contactPerson.findMany();
+        res.json(contactPersons);
     } catch (error) {
         console.log(error);
-        res.status(500).json({ error: "Error getting contact person." });
+        res.status(500).json({ error: "Error getting contact persons." });
+    }
+}
+
+export const createContactPerson = async (req: Request, res: Response) => {
+    try {
+        const { firstName, lastName, email, phoneNumber, street, houseNumber, bus, postalCode, city } = req.body;
+
+        const contactPerson = await prisma.contactPerson.create({
+            data: { firstName, lastName, email, phoneNumber, street, houseNumber, bus, postalCode, city, addContactPerson: false, useStudentAddress: false },
+        });
+        res.status(201).json(contactPerson);
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ error: "Error creating a contact person." });
+
     }
 }
