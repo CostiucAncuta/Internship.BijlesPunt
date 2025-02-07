@@ -4,7 +4,6 @@ import { useState } from "react";
 import "@/app/globals.scss";
 
 export default function ContactPerson() {
-
   const [useStudentAddress, setUseStudentAddress] = useState(true);
 
   return (
