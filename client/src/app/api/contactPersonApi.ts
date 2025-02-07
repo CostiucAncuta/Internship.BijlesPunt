@@ -3,14 +3,11 @@ export const createContactPerson = async (contactPersonData) => {
   console.log("Data to send:", contactPersonData);
 
   try {
-    const response = await fetch(
-      "http://localhost:4000/contact-persons/addcontact",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(contactPersonData),
-      }
-    );
+    const response = await fetch("http://localhost:4000/contact/addcontact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(contactPersonData),
+    });
 
     console.log("API response:", response);
 
@@ -27,9 +24,7 @@ export const createContactPerson = async (contactPersonData) => {
 // API get
 export const getContactPersons = async () => {
   try {
-    const response = await fetch(
-      "http://localhost:4000/contact-persons/getcontacts"
-    );
+    const response = await fetch("http://localhost:4000/contact/getcontacts");
     if (!response.ok) {
       throw new Error("Error fetching contact persons");
     }
@@ -44,7 +39,7 @@ export const getContactPersons = async () => {
 export const updateContactPerson = async (id, contactPersonData) => {
   try {
     const response = await fetch(
-      `http://localhost:4000/contact-persons/updatecontact/${id}`,
+      `http://localhost:4000/contact/updatecontact/${id}`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -66,7 +61,7 @@ export const updateContactPerson = async (id, contactPersonData) => {
 export const deleteContactPerson = async (id) => {
   try {
     const response = await fetch(
-      `http://localhost:4000/contact-persons/deletecontact/${id}`,
+      `http://localhost:4000/contact/deletecontact/${id}`,
       {
         method: "DELETE",
       }
