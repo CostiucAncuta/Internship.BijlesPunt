@@ -23,6 +23,18 @@ export default function UserRegistration() {
     bus: "",
     postalCode: "",
     city: "",
+
+    contactPerson: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      phoneNumber: "",
+      street: "",
+      houseNumber: "",
+      bus: "",
+      postalCode: "",
+      city: "",
+    },
   });
 
   const handleInputChange = (e) => {

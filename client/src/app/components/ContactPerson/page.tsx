@@ -151,6 +151,75 @@ export default function ContactPerson() {
               </div>
             </div>
           )}
+          {useStudentAddress && (
+            <div className="registration-form__address">
+              <div className="registration-form__field">
+                <label className="registration-form__label" htmlFor="postcode">
+                  Postcode
+                </label>
+                <input
+                  className="registration-form__input"
+                  id="postal-code"
+                  type="text"
+                  placeholder="Postcode"
+                  required
+                />
+              </div>
+              <div className="registration-form__field">
+                <label className="registration-form__label" htmlFor="stad">
+                  Stad
+                </label>
+                <input
+                  className="registration-form__input"
+                  id="stad"
+                  type="text"
+                  placeholder="bijv. Brussel"
+                  required
+                />
+              </div>
+              <div className="registration-form__field">
+                <label className="registration-form__label" htmlFor="straat">
+                  Straat
+                </label>
+                <input
+                  className="registration-form__input"
+                  id="straat"
+                  type="text"
+                  placeholder="bijv. Grotestraat"
+                  required
+                />
+              </div>
+              <div className="registration-form__house-flat">
+                <div className="registration-form__field">
+                  <label
+                    className="registration-form__label"
+                    htmlFor="huisnummer"
+                  >
+                    Huisnummer
+                  </label>
+                  <input
+                    className="registration-form__input"
+                    id="huisnummer"
+                    type="text"
+                    placeholder="bijv. 31"
+                    required
+                  />
+                </div>
+                <div className="registration-form__field">
+                  <label className="registration-form__label" htmlFor="bus">
+                    Bus
+                  </label>
+                  <input
+                    className="registration-form__input"
+                    id="bus"
+                    type="text"
+                    placeholder="bijv. C24"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </form>
     </div>
