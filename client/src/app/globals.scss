@@ -10,12 +10,11 @@
   .page {
     position: relative;
     z-index: 1;
-    padding: 20px;
     .registration-form {
       .registration-form__right-content {
         .registration-form__heading-contact {
-          padding: 0px 40px;
-          font-size: 24px;
+          padding: 10px 40px 5px;
+          font-size: 26px;
         }
         .registration-form__contacts {
           display: flex;

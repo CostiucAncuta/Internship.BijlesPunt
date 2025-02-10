@@ -70,7 +70,7 @@ export default function ContactPerson() {
               />
             </div>
           </div>
-          <h3 className="registration-form__subheading">Address</h3>
+          <h3 className="registration-form__subheading">Adres</h3>
           <div className="registration-form__field">
             <input
               className="registration-form__input"
@@ -98,12 +98,12 @@ export default function ContactPerson() {
                 />
               </div>
               <div className="registration-form__field">
-                <label className="registration-form__label" htmlFor="stad">
-                  Stad
+                <label className="registration-form__label" htmlFor="gemeente">
+                  Gemeente
                 </label>
                 <input
                   className="registration-form__input"
-                  id="stad"
+                  id="gemeente"
                   type="text"
                   placeholder="bijv. Brussel"
                   required
