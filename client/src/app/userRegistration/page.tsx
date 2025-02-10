@@ -42,47 +42,31 @@ export default function UserRegistration() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData((prevFormData) => {
-      // Si el campo es de contacto, actualizamos los datos de contacto
-      if (name.startsWith("contactPerson")) {
-        return {
-          ...prevFormData,
-          contactPerson: {
-            ...prevFormData.contactPerson,
-            [name]: value,
-          },
-        };
-      } else {
-        return {
-          ...prevFormData,
-          student: {
-            ...prevFormData.student,
-            [name]: value,
-          },
-        };
-      }
-    });
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      student: {
+        ...prevFormData.student,
+        [name]: value,
+      },
+    }));
   };
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Verifica que formData esté enviando los datos correctos
-    console.log("Form data being sent:", formData); // Verifica los datos en la consola
+    console.log("Form data being sent:", formData);
 
-    // Asegúrate de que los datos de contacto se envíen si están presentes
     if (formData.contactPerson) {
       try {
-        await createContactPerson(formData.contactPerson); // Envía los datos de la persona de contacto
+        await createContactPerson(formData.contactPerson);
       } catch (error) {
         console.log("Error while sending contact person data:", error);
       }
     }
 
-    // Envía los datos del estudiante a la API
     try {
-      const response = await createStudent(formData.student); // Envía los datos del estudiante
-      console.log("Student creation response:", response);
+      const response = await createStudent(formData.student);
     } catch (error) {
       console.log("Error while sending student data:", error);
     }
@@ -382,7 +366,6 @@ export default function UserRegistration() {
                 student={formData.student}
                 contactPerson={formData.contactPerson}
                 setFormData={setFormData}
-                onSubmit={onSubmit}
               />
             )}
           </div>

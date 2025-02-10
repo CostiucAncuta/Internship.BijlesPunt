@@ -3,31 +3,24 @@
 import { useState } from "react";
 import "@/app/globals.scss";
 
-export default function ContactPerson({
-  student,
-  contactPerson,
-  formData,
-  setFormData,
-  onSubmit,
-}: any) {
+export default function ContactPerson({ contactPerson, setFormData }: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
 
-  const handleContactPersonChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
+
+    setFormData((prevFormData: any) => ({
+      ...prevFormData,
       contactPerson: {
-        ...formData.contactPerson,
-        [name]: value, // Se actualizan los campos de contacto según su nombre
+        ...prevFormData.contactPerson,
+        [name]: value,
       },
-    });
+    }));
   };
 
   return (
     <div className="page">
-      <form className="registration-form" onSubmit={onSubmit}>
+      <form className="registration-form">
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact">
             Contactpersoongegevens
@@ -44,7 +37,7 @@ export default function ContactPerson({
                 placeholder="Voornaam van de contactpersoon"
                 name="firstName"
                 value={contactPerson.firstName}
-                onChange={handleContactPersonChange}
+                onChange={handleInputChange}
                 required
               />
             </div>
@@ -59,7 +52,7 @@ export default function ContactPerson({
                 placeholder="Naam van de contactpersoon"
                 name="lastName"
                 value={contactPerson.lastName}
-                onChange={handleContactPersonChange}
+                onChange={handleInputChange}
                 required
               />
             </div>
@@ -76,7 +69,7 @@ export default function ContactPerson({
                 type="email"
                 name="email"
                 value={contactPerson.email}
-                onChange={handleContactPersonChange}
+                onChange={handleInputChange}
                 placeholder="Vul het e-mailadres van de contactpersoon in"
                 required
               />
@@ -91,7 +84,7 @@ export default function ContactPerson({
                 id="phone"
                 name="phoneNumber"
                 value={contactPerson.phoneNumber}
-                onChange={handleContactPersonChange}
+                onChange={handleInputChange}
                 placeholder="+(landcode) XXX XXX XXX"
                 pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
                 title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
@@ -124,7 +117,7 @@ export default function ContactPerson({
                   type="text"
                   name="postalCode"
                   value={contactPerson.postalCode}
-                  onChange={handleContactPersonChange}
+                  onChange={handleInputChange}
                   placeholder="Postcode"
                   required
                 />
@@ -139,7 +132,7 @@ export default function ContactPerson({
                   type="text"
                   name="city"
                   value={contactPerson.city}
-                  onChange={handleContactPersonChange}
+                  onChange={handleInputChange}
                   placeholder="bijv. Brussel"
                   required
                 />
@@ -154,7 +147,7 @@ export default function ContactPerson({
                   type="text"
                   name="street"
                   value={contactPerson.street}
-                  onChange={handleContactPersonChange}
+                  onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
                   required
                 />
@@ -173,7 +166,7 @@ export default function ContactPerson({
                     type="text"
                     name="houseNumber"
                     value={contactPerson.houseNumber}
-                    onChange={handleContactPersonChange}
+                    onChange={handleInputChange}
                     placeholder="bijv. 31"
                     required
                   />
@@ -188,132 +181,8 @@ export default function ContactPerson({
                     type="text"
                     name="bus"
                     value={contactPerson.bus}
-                    onChange={handleContactPersonChange}
+                    onChange={handleInputChange}
                     placeholder="bijv. C24"
-                    required
-                  />
-                </div>
-              </div>
-            </div>
-          )}
-          {useStudentAddress && (
-            <div className="registration-form__address">
-              <div className="registration-form__field">
-                <label className="registration-form__label" htmlFor="postcode">
-                  Postcode
-                </label>
-                <input
-                  className="registration-form__input"
-                  id="postal-code"
-                  type="text"
-                  placeholder="Postcode"
-                  name="postalCode"
-                  value={student.postalCode}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      student: {
-                        ...student,
-                        postalCode: e.target.value,
-                      },
-                    })
-                  }
-                  required
-                />
-              </div>
-              <div className="registration-form__field">
-                <label className="registration-form__label" htmlFor="stad">
-                  Stad
-                </label>
-                <input
-                  className="registration-form__input"
-                  id="stad"
-                  type="text"
-                  placeholder="bijv. Brussel"
-                  name="city"
-                  value={student.city}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      student: {
-                        ...student,
-                        city: e.target.value,
-                      },
-                    })
-                  }
-                  required
-                />
-              </div>
-              <div className="registration-form__field">
-                <label className="registration-form__label" htmlFor="straat">
-                  Straat
-                </label>
-                <input
-                  className="registration-form__input"
-                  id="straat"
-                  type="text"
-                  name="street"
-                  placeholder="bijv. Grotestraat"
-                  value={student.street}
-                  onChange={(e) =>
-                    setFormData({
-                      ...formData,
-                      student: {
-                        ...student,
-                        street: e.target.value,
-                      },
-                    })
-                  }
-                  required
-                />
-              </div>
-              <div className="registration-form__house-flat">
-                <div className="registration-form__field">
-                  <label
-                    className="registration-form__label"
-                    htmlFor="huisnummer"
-                  >
-                    Huisnummer
-                  </label>
-                  <input
-                    className="registration-form__input"
-                    id="huisnummer"
-                    type="text"
-                    name="houseNumber"
-                    placeholder="bijv. 31"
-                    value={student.houseNumber}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        student: {
-                          ...student,
-                          houseNumber: e.target.value,
-                        },
-                      })
-                    }
-                    required
-                  />
-                </div>
-                <div className="registration-form__field">
-                  <label className="registration-form__label" htmlFor="bus">
-                    Bus
-                  </label>
-                  <input
-                    className="registration-form__input"
-                    id="bus"
-                    type="text"
-                    name="bus"
-                    placeholder="bijv. C24"
-                    value={student.bus}
-                    onChange={(e) =>
-                      setFormData({
-                        ...formData,
-                        student: {
-                          ...student,
-                          bus: e.target.value,
-                        },
-                      })
-                    }
                     required
                   />
                 </div>

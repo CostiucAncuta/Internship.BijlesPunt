@@ -12,7 +12,6 @@ export const createContactPerson = async (contactPersonData: any) => {
         console.log("API response:", response);
 
         if (response.ok) {
-            alert("Registration complete!");
             const result = await response.json();
             return result;
         } else {
