@@ -2,12 +2,19 @@
 
 import { useState, useRef, useEffect } from "react";
 import styles from "./page.module.scss";
-import ContactPerson from "../components/ContactPerson/page";
+import ContactPerson from "../_components/ContactPerson/page";
 import { createStudent } from "../api/studentsApi";
 
 export default function UserRegistration() {
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
+  // const [studentAddress, setStudentAddress] = useState({
+  //   street: "",
+  //   houseNumber: "",
+  //   bus: "",
+  //   postalCode: "",
+  //   city: "",
+  // });
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -25,7 +32,7 @@ export default function UserRegistration() {
     city: "",
   });
 
-  const handleInputChange = (e) => {
+  const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
       ...prevData,
@@ -33,10 +40,20 @@ export default function UserRegistration() {
     }));
   };
 
+  // const handleAddressChange = (e) => {
+  //   const { name, value } = e.target;
+  //   setStudentAddress((prevAddress) => ({
+  //     ...prevAddress,
+  //     [name]: value,
+  //   }));
+  // };
+
   const onSubmit = async (e) => {
     e.preventDefault();
 
     const studentData = { ...formData };
+
+    // const studentData = { ...formData, ...studentAddress }; // Merge address with formData
 
     try {
       await createStudent(studentData);
@@ -75,7 +92,7 @@ export default function UserRegistration() {
                 type="text"
                 name="firstName"
                 value={formData.firstName}
-                onChange={handleInputChange}
+                onChange={handleChange}
                 placeholder="Voornaam van de student"
                 required
               />
@@ -93,7 +110,7 @@ export default function UserRegistration() {
                 type="text"
                 name="lastName"
                 value={formData.lastName}
-                onChange={handleInputChange}
+                onChange={handleChange}
                 placeholder="Naam van de student"
                 required
               />
@@ -111,7 +128,7 @@ export default function UserRegistration() {
                 type="date"
                 name="birthDate"
                 value={formData.birthDate}
-                onChange={handleInputChange}
+                onChange={handleChange}
                 ref={birthdateRef}
                 required
               />
@@ -129,7 +146,7 @@ export default function UserRegistration() {
                 type="text"
                 name="school"
                 value={formData.school}
-                onChange={handleInputChange}
+                onChange={handleChange}
                 placeholder="School van de student"
                 required
               />
@@ -147,7 +164,7 @@ export default function UserRegistration() {
                 type="text"
                 name="studyYear"
                 value={formData.studyYear}
-                onChange={handleInputChange}
+                onChange={handleChange}
                 placeholder="Studiejaar van de student"
                 required
               />
@@ -165,7 +182,7 @@ export default function UserRegistration() {
                 type="text"
                 name="studyField"
                 value={formData.studyField}
-                onChange={handleInputChange}
+                onChange={handleChange}
                 placeholder="Studiegebied van de student"
                 required
               />
@@ -204,7 +221,7 @@ export default function UserRegistration() {
                   type="email"
                   name="email"
                   value={formData.email}
-                  onChange={handleInputChange}
+                  onChange={handleChange}
                   placeholder="Uw email"
                 />
               </div>
@@ -221,7 +238,7 @@ export default function UserRegistration() {
                   id="phone"
                   name="phoneNumber"
                   value={formData.phoneNumber}
-                  onChange={handleInputChange}
+                  onChange={handleChange}
                   placeholder="+(landcode) XXX XXX XXX"
                   pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
                   title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
@@ -244,7 +261,7 @@ export default function UserRegistration() {
                   placeholder="Postcode"
                   name="postalCode"
                   value={formData.postalCode}
-                  onChange={handleInputChange}
+                  onChange={handleChange}
                   required
                 />
               </div>
@@ -261,7 +278,7 @@ export default function UserRegistration() {
                   type="text"
                   name="city"
                   value={formData.city}
-                  onChange={handleInputChange}
+                  onChange={handleChange}
                   placeholder="bijv. Brussel"
                   required
                 />
@@ -279,7 +296,7 @@ export default function UserRegistration() {
                   type="text"
                   name="street"
                   value={formData.street}
-                  onChange={handleInputChange}
+                  onChange={handleChange}
                   placeholder="bijv. Grotestraat"
                   required
                 />
@@ -299,7 +316,7 @@ export default function UserRegistration() {
                     placeholder="bijv. 31"
                     name="houseNumber"
                     value={formData.houseNumber}
-                    onChange={handleInputChange}
+                    onChange={handleChange}
                     required
                   />
                 </div>
@@ -317,7 +334,7 @@ export default function UserRegistration() {
                     placeholder="bijv. C24"
                     name="bus"
                     value={formData.bus}
-                    onChange={handleInputChange}
+                    onChange={handleChange}
                   />
                 </div>
               </div>
@@ -336,7 +353,18 @@ export default function UserRegistration() {
                 Contactpersoon toevoegen
               </label>
             </div>
-            {showContactPerson && <ContactPerson />}
+            {showContactPerson && (
+              <ContactPerson
+                studentAddress={{
+                  street: formData.street,
+                  houseNumber: formData.houseNumber,
+                  bus: formData.bus,
+                  postalCode: formData.postalCode,
+                  city: formData.city,
+                }}
+                showContactPerson={showContactPerson}
+              />
+            )}
           </div>
           <div className={styles["registration-form__button-wrapper"]}>
             <button

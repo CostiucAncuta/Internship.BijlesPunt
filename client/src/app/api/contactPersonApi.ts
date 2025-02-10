@@ -1,5 +1,5 @@
 //API create
-export const createContactPerson = async (contactPersonData) => {
+export const createContactPerson = async (contactPersonData: any) => {
   console.log("Data to send:", contactPersonData);
 
   try {
@@ -36,7 +36,7 @@ export const getContactPersons = async () => {
 };
 
 // API update
-export const updateContactPerson = async (id, contactPersonData) => {
+export const updateContactPerson = async (id: any, contactPersonData: any) => {
   try {
     const response = await fetch(
       `http://localhost:4000/contact/updatecontact/${id}`,
@@ -58,7 +58,7 @@ export const updateContactPerson = async (id, contactPersonData) => {
 };
 
 // API delete
-export const deleteContactPerson = async (id) => {
+export const deleteContactPerson = async (id: any) => {
   try {
     const response = await fetch(
       `http://localhost:4000/contact/deletecontact/${id}`,

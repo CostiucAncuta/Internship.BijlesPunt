@@ -4,7 +4,21 @@ import { useState, useEffect } from "react";
 import { createContactPerson } from "../../api/contactPersonApi";
 import "@/app/globals.scss";
 
-export default function ContactPerson({ studentAddress, showContactPerson }) {
+interface ContactPersonProps {
+  studentAddress: {
+    street: string;
+    houseNumber: string;
+    bus: string;
+    postalCode: string;
+    city: string;
+  };
+  showContactPerson: boolean;
+}
+
+export default function ContactPerson({
+  studentAddress,
+  showContactPerson,
+}: ContactPersonProps) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -30,12 +44,20 @@ export default function ContactPerson({ studentAddress, showContactPerson }) {
     }
   }, [useStudentAddress, studentAddress]);
 
+  useEffect(() => {
+    console.log(formData); // This logs the updated formData after it changes
+  }, [formData]); // This ensures it runs when formData changes
+
   const handleInputChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    setFormData((prevData) => {
+      const updatedData = {
+        ...prevData,
+        [name]: type === "checkbox" ? checked : value,
+      };
+      console.log(updatedData); // Logs the updated state immediately
+      return updatedData;
+    });
   };
 
   const handleSubmit = async (e) => {
