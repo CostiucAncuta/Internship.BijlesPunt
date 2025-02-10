@@ -30,8 +30,8 @@ export default function Header() {
           className={styles["header__logo"]}
           src={logo}
           alt="logo of the company"
-          width={150}
-          height={60}
+          width={140}
+          height={55}
         />
       </div>
 
