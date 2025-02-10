@@ -269,7 +269,7 @@ export default function UserRegistration() {
                 />
               </div>
             </div>
-            <h3 className={styles["registration-form__subheading"]}>Address</h3>
+            <h3 className={styles["registration-form__subheading"]}>Adres</h3>
             <div className={styles["registration-form__address"]}>
               <div className={styles["registration-form__field"]}>
                 <label
@@ -292,7 +292,7 @@ export default function UserRegistration() {
               <div className={styles["registration-form__field"]}>
                 <label
                   className={styles["registration-form__label"]}
-                  htmlFor="gemente"
+                  htmlFor="gemeente"
                 >
                   Gemeente
                 </label>
