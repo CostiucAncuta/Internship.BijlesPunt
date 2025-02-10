@@ -1,5 +1,5 @@
 //API create
-export const createStudent = async (studentData) => {
+export const createStudent = async (studentData: any) => {
     console.log("Data to send:", studentData);  // Verify that the sent data is accurated
 
     try {
@@ -11,11 +11,13 @@ export const createStudent = async (studentData) => {
 
         console.log("API response:", response);
         
-        if (!response.ok) {
+        if (response.ok) {
+            alert("Registration complete!");
+            const result = await response.json();
+            return result;
+        } else {
             throw new Error("Error with the API response");
         }
-        const result = await response.json();
-        return result;
     } catch (error) {
         console.log(error);
     }

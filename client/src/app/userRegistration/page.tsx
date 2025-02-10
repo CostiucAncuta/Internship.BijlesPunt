@@ -4,25 +4,28 @@ import { useState, useRef, useEffect } from "react";
 import styles from "./page.module.scss";
 import ContactPerson from "../components/ContactPerson/page";
 import { createStudent } from "../api/studentsApi";
+import { createContactPerson } from "../api/contactPersonsApi";
 
 export default function UserRegistration() {
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    birthDate: "",
-    school: "",
-    studyYear: "",
-    studyField: "",
-    notes: "",
-    email: "",
-    phoneNumber: "",
-    street: "",
-    houseNumber: "",
-    bus: "",
-    postalCode: "",
-    city: "",
+    student: {
+      firstName: "",
+      lastName: "",
+      birthDate: "",
+      school: "",
+      studyYear: "",
+      studyField: "",
+      notes: "",
+      email: "",
+      phoneNumber: "",
+      street: "",
+      houseNumber: "",
+      bus: "",
+      postalCode: "",
+      city: "",
+    },
 
     contactPerson: {
       firstName: "",
@@ -37,25 +40,51 @@ export default function UserRegistration() {
     },
   });
 
-  const handleInputChange = (e) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value,
-    }));
+    setFormData((prevFormData) => {
+      // Si el campo es de contacto, actualizamos los datos de contacto
+      if (name.startsWith("contactPerson")) {
+        return {
+          ...prevFormData,
+          contactPerson: {
+            ...prevFormData.contactPerson,
+            [name]: value,
+          },
+        };
+      } else {
+        return {
+          ...prevFormData,
+          student: {
+            ...prevFormData.student,
+            [name]: value,
+          },
+        };
+      }
+    });
   };
 
-  const onSubmit = async (e) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const studentData = { ...formData };
+    // Verifica que formData esté enviando los datos correctos
+    console.log("Form data being sent:", formData); // Verifica los datos en la consola
 
+    // Asegúrate de que los datos de contacto se envíen si están presentes
+    if (formData.contactPerson) {
+      try {
+        await createContactPerson(formData.contactPerson); // Envía los datos de la persona de contacto
+      } catch (error) {
+        console.log("Error while sending contact person data:", error);
+      }
+    }
+
+    // Envía los datos del estudiante a la API
     try {
-      await createStudent(studentData);
-      //Add logic to clean the form or send a message.
-      alert("Registration complete!");
+      const response = await createStudent(formData.student); // Envía los datos del estudiante
+      console.log("Student creation response:", response);
     } catch (error) {
-      console.log("Error creating a new student:", error);
+      console.log("Error while sending student data:", error);
     }
   };
 
@@ -86,7 +115,7 @@ export default function UserRegistration() {
                 id="voornaam"
                 type="text"
                 name="firstName"
-                value={formData.firstName}
+                value={formData.student.firstName}
                 onChange={handleInputChange}
                 placeholder="Voornaam van de student"
                 required
@@ -104,7 +133,7 @@ export default function UserRegistration() {
                 id="naam"
                 type="text"
                 name="lastName"
-                value={formData.lastName}
+                value={formData.student.lastName}
                 onChange={handleInputChange}
                 placeholder="Naam van de student"
                 required
@@ -122,7 +151,7 @@ export default function UserRegistration() {
                 id="geboortedatum"
                 type="date"
                 name="birthDate"
-                value={formData.birthDate}
+                value={formData.student.birthDate}
                 onChange={handleInputChange}
                 ref={birthdateRef}
                 required
@@ -140,7 +169,7 @@ export default function UserRegistration() {
                 id="school"
                 type="text"
                 name="school"
-                value={formData.school}
+                value={formData.student.school}
                 onChange={handleInputChange}
                 placeholder="School van de student"
                 required
@@ -158,7 +187,7 @@ export default function UserRegistration() {
                 id="studiejaar"
                 type="text"
                 name="studyYear"
-                value={formData.studyYear}
+                value={formData.student.studyYear}
                 onChange={handleInputChange}
                 placeholder="Studiejaar van de student"
                 required
@@ -176,7 +205,7 @@ export default function UserRegistration() {
                 id="studiegebied"
                 type="text"
                 name="studyField"
-                value={formData.studyField}
+                value={formData.student.studyField}
                 onChange={handleInputChange}
                 placeholder="Studiegebied van de student"
                 required
@@ -215,7 +244,7 @@ export default function UserRegistration() {
                   id="email"
                   type="email"
                   name="email"
-                  value={formData.email}
+                  value={formData.student.email}
                   onChange={handleInputChange}
                   placeholder="Uw email"
                 />
@@ -232,7 +261,7 @@ export default function UserRegistration() {
                   type="tel"
                   id="phone"
                   name="phoneNumber"
-                  value={formData.phoneNumber}
+                  value={formData.student.phoneNumber}
                   onChange={handleInputChange}
                   placeholder="+(landcode) XXX XXX XXX"
                   pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
@@ -255,7 +284,7 @@ export default function UserRegistration() {
                   type="text"
                   placeholder="Postcode"
                   name="postalCode"
-                  value={formData.postalCode}
+                  value={formData.student.postalCode}
                   onChange={handleInputChange}
                   required
                 />
@@ -272,7 +301,7 @@ export default function UserRegistration() {
                   id="gemeente"
                   type="text"
                   name="city"
-                  value={formData.city}
+                  value={formData.student.city}
                   onChange={handleInputChange}
                   placeholder="bijv. Brussel"
                   required
@@ -290,7 +319,7 @@ export default function UserRegistration() {
                   id="straat"
                   type="text"
                   name="street"
-                  value={formData.street}
+                  value={formData.student.street}
                   onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
                   required
@@ -310,7 +339,7 @@ export default function UserRegistration() {
                     type="text"
                     placeholder="bijv. 31"
                     name="houseNumber"
-                    value={formData.houseNumber}
+                    value={formData.student.houseNumber}
                     onChange={handleInputChange}
                     required
                   />
@@ -328,7 +357,7 @@ export default function UserRegistration() {
                     type="text"
                     placeholder="bijv. C24"
                     name="bus"
-                    value={formData.bus}
+                    value={formData.student.bus}
                     onChange={handleInputChange}
                   />
                 </div>
@@ -348,7 +377,14 @@ export default function UserRegistration() {
                 Contactpersoon toevoegen
               </label>
             </div>
-            {showContactPerson && <ContactPerson />}
+            {showContactPerson && (
+              <ContactPerson
+                student={formData.student}
+                contactPerson={formData.contactPerson}
+                setFormData={setFormData}
+                onSubmit={onSubmit}
+              />
+            )}
           </div>
           <div className={styles["registration-form__button-wrapper"]}>
             <button
