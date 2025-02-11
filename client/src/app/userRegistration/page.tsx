@@ -2,20 +2,13 @@
 
 import { useState, useRef, useEffect } from "react";
 import styles from "./page.module.scss";
-import ContactPerson from "../_components/ContactPerson/page";
+import ContactPerson from "../components/ContactPerson/page";
 import { createStudent } from "../api/studentsApi";
 import { createContactPerson } from "../api/contactPersonsApi";
 
 export default function UserRegistration() {
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
-  // const [studentAddress, setStudentAddress] = useState({
-  //   street: "",
-  //   houseNumber: "",
-  //   bus: "",
-  //   postalCode: "",
-  //   city: "",
-  // });
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -59,7 +52,7 @@ export default function UserRegistration() {
     }));
   };
 
-  const onSubmit = async (e) => {
+  const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     console.log("Form data being sent:", formData);

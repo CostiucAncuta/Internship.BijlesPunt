@@ -38,7 +38,7 @@ export const getStudent = async () => {
 };
 
 //TODO: API update
-export const updateStudent = async (id, studentData) => {
+export const updateStudent = async (id: any, studentData: any) => {
   try {
     const response = await fetch(
       `http://localhost:4000/students/update/${id}`,
@@ -60,7 +60,7 @@ export const updateStudent = async (id, studentData) => {
 };
 
 //TODO: API delete
-export const deleteContactPerson = async (id) => {
+export const deleteContactPerson = async (id: any) => {
   try {
     const response = await fetch(
       `http://localhost:4000/students/delete/${id}`,
