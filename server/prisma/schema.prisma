@@ -29,6 +29,8 @@ model Student {
 contactPerson   ContactPerson? @relation(fields: [contactPersonId], references: [id])
 contactPersonId Int? @unique
 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
 }
 
@@ -39,7 +41,6 @@ model ContactPerson {
   email             String 
   phoneNumber       String 
 
- 
   street            String
   houseNumber       String
   bus               String?
@@ -51,6 +52,3 @@ model ContactPerson {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
-
-
-
