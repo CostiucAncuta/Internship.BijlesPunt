@@ -7,8 +7,8 @@ import {
 
 const router = Router();
 
-router.get("/getcontacts", getContactPerson);
-router.post("/addcontact", createContactPerson);
-router.delete("/deletecontact/:id", deleteContactPerson);
+router.get("/get-contacts", getContactPerson);
+router.post("/add-contact", createContactPerson);
+router.delete("/delete/:id", deleteContactPerson);
 
 export default router;

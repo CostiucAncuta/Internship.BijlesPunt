@@ -1,5 +1,5 @@
 import { Cuprum, Staatliches } from "next/font/google";
-import Header from "./_components/Header/page";
+import Header from "./components/Header/page";
 import "./globals.scss";
 
 const cuprumFont = Cuprum({

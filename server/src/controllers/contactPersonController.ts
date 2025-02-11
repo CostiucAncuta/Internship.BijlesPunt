@@ -36,8 +36,6 @@ export const createContactPerson = async (req: Request, res: Response) => {
         bus,
         postalCode,
         city,
-        addContactPerson: false,
-        useStudentAddress: false,
       },
     });
     res.status(201).json(contactPerson);
