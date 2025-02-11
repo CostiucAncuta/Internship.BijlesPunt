@@ -29,8 +29,6 @@ model Student {
 contactPerson   ContactPerson? @relation(fields: [contactPersonId], references: [id])
 contactPersonId Int? @unique
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
 
 }
 
@@ -40,6 +38,7 @@ model ContactPerson {
   lastName          String
   email             String 
   phoneNumber       String 
+
   addContactPerson  Boolean // not sure here!!!
   useStudentAddress Boolean @default(false)
  
