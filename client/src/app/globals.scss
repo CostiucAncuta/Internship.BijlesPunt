@@ -7,6 +7,7 @@
   padding: 0;
   height: 100dvh;
   position: relative;
+  overflow-x: hidden;
   .page {
     position: relative;
     z-index: 1;
@@ -183,10 +184,10 @@
 
 .body::before {
   content: "";
+  overflow-x: hidden;
   position: fixed;
   top: 0;
-  left: 0;
-  width: 100%;
+  width: 100vw;
   height: 100%;
   background-image: url(https://study-uk.britishcouncil.org/_next/image?url=https%3A%2F%2Fucarecdn.com%2F632eb52f-e9bd-4396-8689-d211b7d92929%2F-%2Fcrop%2F2048x1153%2F0%2C0%2F-%2Fpreview%2F-%2Fformat%2Fauto%2F&w=3840&q=75);
   background-size: cover; /* Заповнює всю ширину */
@@ -198,10 +199,10 @@
 /* Напівпрозорий темний шар */
 .body::after {
   content: "";
+  overflow-x: hidden;
   position: fixed;
   top: 0;
-  left: 0;
-  width: 100%;
+  width: 100vw;
   height: 100%;
   background: rgba(0, 0, 0, 0.4); /* Темний шар з прозорістю 50% */
   z-index: -1;
