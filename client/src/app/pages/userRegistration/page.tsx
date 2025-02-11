@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import styles from "./page.module.scss";
-import ContactPerson from "../components/ContactPerson/page";
+import ContactPerson from "../../components/ContactPerson/page";
 
 export default function UserRegistration() {
   const birthdateRef = useRef(null);
