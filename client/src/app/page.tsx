@@ -15,7 +15,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <div className={styles["page"]}>
       <a
         className={styles["student__link"]}
         href="#"
@@ -36,6 +36,6 @@ export default function Home() {
       >
         Coach Registreren
       </a>
-    </>
+    </div>
   );
 }
