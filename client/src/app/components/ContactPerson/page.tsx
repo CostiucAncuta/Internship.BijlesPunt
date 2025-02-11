@@ -3,9 +3,20 @@
 import { useState } from "react";
 import "@/app/globals.scss";
 
-export default function ContactPerson() {
-
+export default function ContactPerson({ contactPerson, setFormData }: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+
+    setFormData((prevFormData: any) => ({
+      ...prevFormData,
+      contactPerson: {
+        ...prevFormData.contactPerson,
+        [name]: value,
+      },
+    }));
+  };
 
   return (
     <div className="page">
@@ -24,6 +35,9 @@ export default function ContactPerson() {
                 id="voornaam"
                 type="text"
                 placeholder="Voornaam van de contactpersoon"
+                name="firstName"
+                value={contactPerson.firstName}
+                onChange={handleInputChange}
                 required
               />
             </div>
@@ -36,6 +50,9 @@ export default function ContactPerson() {
                 id="naam"
                 type="text"
                 placeholder="Naam van de contactpersoon"
+                name="lastName"
+                value={contactPerson.lastName}
+                onChange={handleInputChange}
                 required
               />
             </div>
@@ -50,6 +67,9 @@ export default function ContactPerson() {
                 className="registration-form__input"
                 id="email-contactpersoon"
                 type="email"
+                name="email"
+                value={contactPerson.email}
+                onChange={handleInputChange}
                 placeholder="Vul het e-mailadres van de contactpersoon in"
                 required
               />
@@ -62,7 +82,9 @@ export default function ContactPerson() {
                 className="registration-form__input"
                 type="tel"
                 id="phone"
-                name="phone"
+                name="phoneNumber"
+                value={contactPerson.phoneNumber}
+                onChange={handleInputChange}
                 placeholder="+(landcode) XXX XXX XXX"
                 pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
                 title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
@@ -93,6 +115,9 @@ export default function ContactPerson() {
                   className="registration-form__input"
                   id="postal-code"
                   type="text"
+                  name="postalCode"
+                  value={contactPerson.postalCode}
+                  onChange={handleInputChange}
                   placeholder="Postcode"
                   required
                 />
@@ -105,6 +130,9 @@ export default function ContactPerson() {
                   className="registration-form__input"
                   id="gemeente"
                   type="text"
+                  name="city"
+                  value={contactPerson.city}
+                  onChange={handleInputChange}
                   placeholder="bijv. Brussel"
                   required
                 />
@@ -117,6 +145,9 @@ export default function ContactPerson() {
                   className="registration-form__input"
                   id="straat"
                   type="text"
+                  name="street"
+                  value={contactPerson.street}
+                  onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
                   required
                 />
@@ -133,6 +164,9 @@ export default function ContactPerson() {
                     className="registration-form__input"
                     id="huisnummer"
                     type="text"
+                    name="houseNumber"
+                    value={contactPerson.houseNumber}
+                    onChange={handleInputChange}
                     placeholder="bijv. 31"
                     required
                   />
@@ -145,6 +179,9 @@ export default function ContactPerson() {
                     className="registration-form__input"
                     id="bus"
                     type="text"
+                    name="bus"
+                    value={contactPerson.bus}
+                    onChange={handleInputChange}
                     placeholder="bijv. C24"
                     required
                   />
