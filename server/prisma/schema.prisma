@@ -39,8 +39,6 @@ model ContactPerson {
   email             String 
   phoneNumber       String 
 
-  addContactPerson  Boolean // not sure here!!!
-  useStudentAddress Boolean @default(false)
  
   street            String
   houseNumber       String
