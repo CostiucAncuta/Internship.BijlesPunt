@@ -26,13 +26,15 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <div className={styles["header__left-side"]}>
-        <Image
-          className={styles["header__logo"]}
-          src={logo}
-          alt="logo of the company"
-          width={140}
-          height={55}
-        />
+        <a href="/" className={styles["header__logo-link"]}>
+          <Image
+            className={styles["header__logo"]}
+            src={logo}
+            alt="logo of the company"
+            width={140}
+            height={55}
+          />
+        </a>
       </div>
 
       {isMobile && (
@@ -44,10 +46,20 @@ export default function Header() {
         </button>
       )}
 
-      <nav className={`${styles["header__right-side"]} ${menuOpen ? styles.open : ""}`}>
-        <a href="#" className={styles["header__link"]}>BijlesPunt</a>
-        <a href="#" className={styles["header__link"]}>Bijles Aanvragen</a>
-        <a href="#" className={styles["header__link"]}>Bijles Geven</a>
+      <nav
+        className={`${styles["header__right-side"]} ${
+          menuOpen ? styles.open : ""
+        }`}
+      >
+        <a href="#" className={styles["header__link"]}>
+          BijlesPunt
+        </a>
+        <a href="#" className={styles["header__link"]}>
+          Bijles Aanvragen
+        </a>
+        <a href="#" className={styles["header__link"]}>
+          Bijles Geven
+        </a>
       </nav>
     </header>
   );

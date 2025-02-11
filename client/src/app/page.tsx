@@ -7,7 +7,7 @@ export default function Home() {
   const router = useRouter();
 
   const handleLoginRedirect = () => {
-    router.push("/userRegistration");
+    router.push("/pages/userRegistration");
   };
 
   return (
