@@ -4,21 +4,7 @@ import { useState, useEffect } from "react";
 import { createContactPerson } from "../../api/contactPersonApi";
 import "@/app/globals.scss";
 
-interface ContactPersonProps {
-  studentAddress: {
-    street: string;
-    houseNumber: string;
-    bus: string;
-    postalCode: string;
-    city: string;
-  };
-  showContactPerson: boolean;
-}
-
-export default function ContactPerson({
-  studentAddress,
-  showContactPerson,
-}: ContactPersonProps) {
+export default function ContactPerson({ contactPerson, setFormData }: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -77,6 +63,18 @@ export default function ContactPerson({
     return null;
   }
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+
+    setFormData((prevFormData: any) => ({
+      ...prevFormData,
+      contactPerson: {
+        ...prevFormData.contactPerson,
+        [name]: value,
+      },
+    }));
+  };
+
   return (
     <div className="page">
       <form className="registration-form" onSubmit={handleSubmit}>
@@ -94,7 +92,8 @@ export default function ContactPerson({
                 id="voornaam"
                 type="text"
                 placeholder="Voornaam van de contactpersoon"
-                value={formData.firstName}
+                name="firstName"
+                value={contactPerson.firstName}
                 onChange={handleInputChange}
                 required
               />
@@ -108,7 +107,8 @@ export default function ContactPerson({
                 id="naam"
                 type="text"
                 placeholder="Naam van de contactpersoon"
-                value={formData.lastName}
+                name="lastName"
+                value={contactPerson.lastName}
                 onChange={handleInputChange}
                 required
               />
@@ -124,6 +124,9 @@ export default function ContactPerson({
                 className="registration-form__input"
                 id="email-contactpersoon"
                 type="email"
+                name="email"
+                value={contactPerson.email}
+                onChange={handleInputChange}
                 placeholder="Vul het e-mailadres van de contactpersoon in"
                 value={formData.email}
                 onChange={handleInputChange}
@@ -138,7 +141,9 @@ export default function ContactPerson({
                 className="registration-form__input"
                 type="tel"
                 id="phone"
-                name="phone"
+                name="phoneNumber"
+                value={contactPerson.phoneNumber}
+                onChange={handleInputChange}
                 placeholder="+(landcode) XXX XXX XXX"
                 pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
                 title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
@@ -180,6 +185,9 @@ export default function ContactPerson({
                   className="registration-form__input"
                   id="postal-code"
                   type="text"
+                  name="postalCode"
+                  value={contactPerson.postalCode}
+                  onChange={handleInputChange}
                   placeholder="Postcode"
                   value={formData.postalCode}
                   onChange={handleInputChange}
@@ -194,6 +202,9 @@ export default function ContactPerson({
                   className="registration-form__input"
                   id="gemeente"
                   type="text"
+                  name="city"
+                  value={contactPerson.city}
+                  onChange={handleInputChange}
                   placeholder="bijv. Brussel"
                   value={formData.city}
                   onChange={handleInputChange}
@@ -208,6 +219,9 @@ export default function ContactPerson({
                   className="registration-form__input"
                   id="straat"
                   type="text"
+                  name="street"
+                  value={contactPerson.street}
+                  onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
                   value={formData.street}
                   onChange={handleInputChange}
@@ -226,6 +240,9 @@ export default function ContactPerson({
                     className="registration-form__input"
                     id="huisnummer"
                     type="text"
+                    name="houseNumber"
+                    value={contactPerson.houseNumber}
+                    onChange={handleInputChange}
                     placeholder="bijv. 31"
                     value={formData.houseNumber}
                     onChange={handleInputChange}
@@ -240,6 +257,9 @@ export default function ContactPerson({
                     className="registration-form__input"
                     id="bus"
                     type="text"
+                    name="bus"
+                    value={contactPerson.bus}
+                    onChange={handleInputChange}
                     placeholder="bijv. C24"
                     value={formData.bus}
                     onChange={handleInputChange}
