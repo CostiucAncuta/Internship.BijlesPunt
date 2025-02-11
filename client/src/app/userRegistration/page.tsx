@@ -66,7 +66,7 @@ export default function UserRegistration() {
     }
 
     try {
-      const response = await createStudent(formData.student);
+      await createStudent(formData.student);
     } catch (error) {
       console.log("Error while sending student data:", error);
     }

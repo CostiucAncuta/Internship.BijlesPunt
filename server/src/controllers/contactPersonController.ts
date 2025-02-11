@@ -16,7 +16,7 @@ export const createContactPerson = async (req: Request, res: Response) => {
         const { firstName, lastName, email, phoneNumber, street, houseNumber, bus, postalCode, city } = req.body;
 
         const contactPerson = await prisma.contactPerson.create({
-            data: { firstName, lastName, email, phoneNumber, street, houseNumber, bus, postalCode, city, addContactPerson: false, useStudentAddress: false },
+            data: { firstName, lastName, email, phoneNumber, street, houseNumber, bus, postalCode, city },
         });
         res.status(201).json(contactPerson);
     } catch (error) {
