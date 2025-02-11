@@ -6,21 +6,35 @@ import styles from "./page.module.scss";
 export default function Home() {
   const router = useRouter();
 
-  const handleLoginRedirect = () => {
+  const handleStudentRegistration = () => {
     router.push("/pages/userRegistration");
+  };
+
+  const handleCoachRegistration = () => {
+    router.push("/pages/coachRegistration");
   };
 
   return (
     <>
       <a
-        className={styles["main__link"]}
+        className={styles["student__link"]}
         href="#"
         onClick={(e) => {
           e.preventDefault();
-          handleLoginRedirect();
+          handleStudentRegistration();
         }}
       >
-        Registratie
+        Student Registreren
+      </a>
+      <a
+        className={styles["coach__link"]}
+        href="#"
+        onClick={(e) => {
+          e.preventDefault();
+          handleCoachRegistration();
+        }}
+      >
+        Coach Registreren
       </a>
     </>
   );
