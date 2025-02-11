@@ -1,12 +1,15 @@
 //API create
-export const createStudent = async (studentData: any) => {
+export const createStudent = async (
+  studentData: any,
+  contactPersonId?: number
+) => {
   console.log("Data to send:", studentData); // Verify that the sent data is accurated
 
   try {
     const response = await fetch("http://localhost:4000/students/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(studentData),
+      body: JSON.stringify({ ...studentData, contactPersonId }),
     });
 
     console.log("API response:", response);
