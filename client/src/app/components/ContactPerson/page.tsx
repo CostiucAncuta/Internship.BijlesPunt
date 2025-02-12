@@ -1,9 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "@/app/globals.scss";
 
-export default function ContactPerson({ contactPerson, setFormData }: any) {
+export default function ContactPerson({
+  contactPerson,
+  setFormData,
+  onSubmit,
+  student,
+}: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -20,7 +25,7 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
 
   return (
     <div className="page">
-      <form className="registration-form">
+      <div className="registration-form" onSubmit={onSubmit}>
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact">
             Contactpersoongegevens
@@ -190,7 +195,7 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
             </div>
           )}
         </div>
-      </form>
+      </div>
     </div>
   );
 }
