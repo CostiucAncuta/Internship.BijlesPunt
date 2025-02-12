@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import styles from "./page.module.scss";
+import styles from "./Header.module.scss";
 import Image from "next/image";
 import { FiMenu, FiX } from "react-icons/fi"; // Іконки для бургер-меню
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const logo = "/images/logo.png";
+  const logo = "/images/logo_export.png";
 
   // Перевіряємо розмір екрану при завантаженні та зміні розміру
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function Header() {
             className={styles["header__logo"]}
             src={logo}
             alt="logo of the company"
-            width={140}
+            width={160}
             height={55}
           />
         </a>
