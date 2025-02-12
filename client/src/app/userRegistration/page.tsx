@@ -57,9 +57,16 @@ export default function UserRegistration() {
 
     console.log("Form data being sent:", formData);
 
-    if (formData.contactPerson) {
-      const contactPersonId = await createContactPerson(formData.contactPerson);
-      const response = await createStudent(formData.student, contactPersonId);
+    try {
+      if (formData.contactPerson) {
+        const contactPersonId = await createContactPerson(
+          formData.contactPerson
+        );
+        const response = await createStudent(formData.student, contactPersonId);
+        console.log("Student created successfully:", response);
+      }
+    } catch (error) {
+      console.error("Error creating student:", error);
     }
   };
 
@@ -196,6 +203,9 @@ export default function UserRegistration() {
               <textarea
                 className={styles["registration-form__input"]}
                 id="notities"
+                name="notes"
+                value={formData.student.notes}
+                onChange={handleInputChange}
                 placeholder="Als u nog iets wilt toevoegen..."
               ></textarea>
             </div>
