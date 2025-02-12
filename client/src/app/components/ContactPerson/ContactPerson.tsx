@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+
+import { useState, useEffect } from "react";
 import "@/app/globals.scss";
 
-export default function ContactPerson({ contactPerson, setFormData }: any) {
+export default function ContactPerson({
+  contactPerson,
+  setFormData,
+  onSubmit,
+  student,
+}: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -18,9 +24,40 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
     }));
   };
 
+
+  const handleCheckboxChange = (checked: boolean) => {
+    setUseStudentAddress(checked);
+
+    if (checked) {
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          street: prevFormData.student.street,
+          houseNumber: prevFormData.student.houseNumber,
+          bus: prevFormData.student.bus,
+          postalCode: prevFormData.student.postalCode,
+          city: prevFormData.student.city,
+        },
+      }));
+    } else {
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+        },
+      }));
+    }
+  };
+
   return (
     <div className="page">
-      <form className="registration-form">
+      <div className="registration-form" onSubmit={onSubmit}>
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact">
             Contactpersoongegevens
@@ -99,7 +136,8 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
               id="checkbox"
               type="checkbox"
               checked={useStudentAddress}
-              onChange={(e) => setUseStudentAddress(e.target.checked)}
+
+              onChange={(e) => handleCheckboxChange(e.target.checked)}
             />
             <label className="registration-form__label" htmlFor="checkbox">
               Studentenadres gebruiken
@@ -190,7 +228,7 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
             </div>
           )}
         </div>
-      </form>
+      </div>
     </div>
   );
 }

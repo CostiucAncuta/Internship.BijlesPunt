@@ -40,7 +40,9 @@ export default function UserRegistration() {
     },
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
 
     setFormData((prevFormData) => ({
@@ -206,6 +208,9 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="notities"
                 placeholder="Als u nog iets wilt toevoegen..."
+                name="notes"
+                value={formData.student.notes}
+                onChange={handleInputChange}
               ></textarea>
             </div>
           </div>
@@ -366,6 +371,7 @@ export default function UserRegistration() {
                 student={formData.student}
                 contactPerson={formData.contactPerson}
                 setFormData={setFormData}
+                onSubmit={onSubmit}
               />
             )}
           </div>
