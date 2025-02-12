@@ -9,13 +9,6 @@ import ContactPerson from "../components/ContactPerson/page";
 export default function UserRegistration() {
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
-  // const [studentAddress, setStudentAddress] = useState({
-  //   street: "",
-  //   houseNumber: "",
-  //   bus: "",
-  //   postalCode: "",
-  //   city: "",
-  // });
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -64,20 +57,16 @@ export default function UserRegistration() {
 
     console.log("Form data being sent:", formData);
 
-    if (formData.contactPerson) {
-      try {
-        await createContactPerson(formData.contactPerson);
-      } catch (error) {
-        console.log("Error while sending contact person data:", error);
-      }
-    }
-
-    // const studentData = { ...formData, ...studentAddress }; // Merge address with formData
-
     try {
-      await createStudent(formData.student);
+      if (formData.contactPerson) {
+        const contactPersonId = await createContactPerson(
+          formData.contactPerson
+        );
+        const response = await createStudent(formData.student, contactPersonId);
+        console.log("Student created successfully:", response);
+      }
     } catch (error) {
-      console.log("Error while sending student data:", error);
+      console.error("Error creating student:", error);
     }
   };
 
@@ -214,6 +203,9 @@ export default function UserRegistration() {
               <textarea
                 className={styles["registration-form__input"]}
                 id="notities"
+                name="notes"
+                value={formData.student.notes}
+                onChange={handleInputChange}
                 placeholder="Als u nog iets wilt toevoegen..."
               ></textarea>
             </div>

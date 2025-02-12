@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { createContactPerson } from "../../api/contactPersonApi";
+import { useState } from "react";
 import "@/app/globals.scss";
 
 export default function ContactPerson({ contactPerson, setFormData }: any) {
@@ -21,7 +20,7 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
 
   return (
     <div className="page">
-      <form className="registration-form" onSubmit={handleSubmit}>
+      <form className="registration-form">
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact">
             Contactpersoongegevens
@@ -72,8 +71,6 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
                 value={contactPerson.email}
                 onChange={handleInputChange}
                 placeholder="Vul het e-mailadres van de contactpersoon in"
-                value={formData.email}
-                onChange={handleInputChange}
                 required
               />
             </div>
@@ -91,8 +88,6 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
                 placeholder="+(landcode) XXX XXX XXX"
                 pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
                 title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
-                value={formData.phoneNumber}
-                onChange={handleInputChange}
                 required
               />
             </div>
@@ -104,16 +99,7 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
               id="checkbox"
               type="checkbox"
               checked={useStudentAddress}
-              onChange={(e) => {
-                const checked = e.target.checked;
-                setUseStudentAddress(checked);
-
-                setFormData((prevData) => ({
-                  ...prevData,
-                  useStudentAddress: checked,
-                  ...(checked ? studentAddress : {}), // If checked, apply student address
-                }));
-              }}
+              onChange={(e) => setUseStudentAddress(e.target.checked)}
             />
             <label className="registration-form__label" htmlFor="checkbox">
               Studentenadres gebruiken
@@ -133,8 +119,6 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
                   value={contactPerson.postalCode}
                   onChange={handleInputChange}
                   placeholder="Postcode"
-                  value={formData.postalCode}
-                  onChange={handleInputChange}
                   required
                 />
               </div>
@@ -150,8 +134,6 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
                   value={contactPerson.city}
                   onChange={handleInputChange}
                   placeholder="bijv. Brussel"
-                  value={formData.city}
-                  onChange={handleInputChange}
                   required
                 />
               </div>
@@ -167,8 +149,6 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
                   value={contactPerson.street}
                   onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
-                  value={formData.street}
-                  onChange={handleInputChange}
                   required
                 />
               </div>
@@ -188,8 +168,6 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
                     value={contactPerson.houseNumber}
                     onChange={handleInputChange}
                     placeholder="bijv. 31"
-                    value={formData.houseNumber}
-                    onChange={handleInputChange}
                     required
                   />
                 </div>
@@ -205,8 +183,6 @@ export default function ContactPerson({ contactPerson, setFormData }: any) {
                     value={contactPerson.bus}
                     onChange={handleInputChange}
                     placeholder="bijv. C24"
-                    value={formData.bus}
-                    onChange={handleInputChange}
                     required
                   />
                 </div>

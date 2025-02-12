@@ -2,15 +2,13 @@ import { Router } from "express";
 import {
   getContactPerson,
   createContactPerson,
-  updateContactPerson,
   deleteContactPerson,
 } from "../controllers/contactPersonController";
 
 const router = Router();
 
-router.get("/getcontacts", getContactPerson);
-router.post("/addcontact", createContactPerson);
-router.post("/updatecontact", updateContactPerson);
-router.delete("/deletecontact/:id", deleteContactPerson);
+router.get("/get-contacts", getContactPerson);
+router.post("/add-contact", createContactPerson);
+router.delete("/delete/:id", deleteContactPerson);
 
 export default router;
