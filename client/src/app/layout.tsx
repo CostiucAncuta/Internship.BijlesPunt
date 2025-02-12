@@ -21,10 +21,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl" className={`${cuprumFont.variable} ${staatlichesFont.variable}`}>
+    <html
+      lang="nl"
+      className={`${cuprumFont.variable} ${staatlichesFont.variable}`}
+    >
       <body className="body">
         <Header />
-        {children}
+        <div className="page">{children}</div>
         <Footer />
       </body>
     </html>
