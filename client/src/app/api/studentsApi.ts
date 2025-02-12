@@ -13,7 +13,7 @@ export const createStudent = async (studentData: any) => {
         
         if (response.ok) {
             const result = await response.json();
-            return result;
+            return result.id;
         } else {
             throw new Error("Error with the API response");
         }

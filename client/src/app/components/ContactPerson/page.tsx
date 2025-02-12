@@ -23,6 +23,36 @@ export default function ContactPerson({
     }));
   };
 
+  const handleCheckboxChange = (checked: boolean) => {
+    setUseStudentAddress(checked);
+
+    if (checked) {
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          street: prevFormData.student.street,
+          houseNumber: prevFormData.student.houseNumber,
+          bus: prevFormData.student.bus,
+          postalCode: prevFormData.student.postalCode,
+          city: prevFormData.student.city,
+        },
+      }));
+    } else {
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+        },
+      }));
+    }
+  };
+
   return (
     <div className="page">
       <div className="registration-form" onSubmit={onSubmit}>
@@ -104,7 +134,7 @@ export default function ContactPerson({
               id="checkbox"
               type="checkbox"
               checked={useStudentAddress}
-              onChange={(e) => setUseStudentAddress(e.target.checked)}
+              onChange={(e) => handleCheckboxChange(e.target.checked)}
             />
             <label className="registration-form__label" htmlFor="checkbox">
               Studentenadres gebruiken
