@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
-import ContactPerson from "../../components/ContactPerson/page";
+import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
 export default function UserRegistration() {
   const birthdateRef = useRef(null);
