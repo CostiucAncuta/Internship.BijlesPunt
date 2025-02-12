@@ -4,6 +4,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-bottom: 80px;
+  flex: 1;
   .registration-form {
     background-color: #f9f9f9;
     width: 1180px;
@@ -44,6 +46,7 @@
         padding: 4px 40px;
         display: flex;
         flex-direction: column;
+        margin-bottom: 30px;
         .registration-form__label {
           font-size: 18px;
           font-weight: 600;

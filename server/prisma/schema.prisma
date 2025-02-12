@@ -11,7 +11,7 @@ model Student {
   id         Int      @id @default(autoincrement())
   firstName  String
   lastName   String
-  birthDate  String
+  birthDate  DateTime 	@db.Date
   school     String
   studyYear  String
   studyField String
@@ -27,7 +27,7 @@ model Student {
 
 
 contactPerson   ContactPerson? @relation(fields: [contactPersonId], references: [id])
-contactPersonId Int? @unique
+contactPersonId Int?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -39,10 +39,7 @@ model ContactPerson {
   firstName         String
   lastName          String
   email             String 
-  phoneNumber       String 
-  addContactPerson  Boolean // not sure here!!!
-  useStudentAddress Boolean @default(false)
- 
+  phoneNumber       String  
   street            String
   houseNumber       String
   bus               String?

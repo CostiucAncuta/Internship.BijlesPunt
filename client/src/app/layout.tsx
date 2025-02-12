@@ -1,5 +1,6 @@
 import { Cuprum, Staatliches } from "next/font/google";
-import Header from "./_components/Header/page";
+import Header from "./components/Header/page";
+import Footer from "./components/Footer/page";
 import "./globals.scss";
 
 const cuprumFont = Cuprum({
@@ -26,7 +27,8 @@ export default function RootLayout({
     >
       <body className="body">
         <Header />
-        {children}
+        <div className="page">{children}</div>
+        <Footer />
       </body>
     </html>
   );
