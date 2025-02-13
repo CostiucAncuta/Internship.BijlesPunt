@@ -209,6 +209,9 @@ export default function UserRegistration() {
                 value={formData.student.notes}
                 onChange={handleInputChange}
                 placeholder="Als u nog iets wilt toevoegen..."
+                name="notes"
+                value={formData.student.notes}
+                onChange={handleInputChange}
               ></textarea>
             </div>
           </div>
@@ -369,6 +372,7 @@ export default function UserRegistration() {
                 student={formData.student}
                 contactPerson={formData.contactPerson}
                 setFormData={setFormData}
+                onSubmit={onSubmit}
               />
             )}
           </div>

@@ -8,8 +8,8 @@ import { FiMenu, FiX } from "react-icons/fi"; // Іконки для бурге�
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const logo = "/images/logo_export.png";
 
+  const logo = "/images/logo_export.png";
   // Перевіряємо розмір екрану при завантаженні та зміні розміру
   useEffect(() => {
     const handleResize = () => {

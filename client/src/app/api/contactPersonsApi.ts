@@ -12,7 +12,7 @@ export const createContactPerson = async (contactPersonData: any) => {
 
     if (response.ok) {
       const result = await response.json();
-      return result.id;
+      return result;
     } else {
       throw new Error("Error with the API response");
     }

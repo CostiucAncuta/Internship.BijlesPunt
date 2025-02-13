@@ -1,5 +1,6 @@
 "use client";
 
+
 import { useState, useEffect } from "react";
 import "@/app/globals.scss";
 
@@ -22,6 +23,7 @@ export default function ContactPerson({
       },
     }));
   };
+
 
   const handleCheckboxChange = (checked: boolean) => {
     setUseStudentAddress(checked);
@@ -55,7 +57,7 @@ export default function ContactPerson({
 
   return (
     <div className="page">
-      <div className="registration-form">
+      <div className="registration-form" onSubmit={onSubmit}>
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact">
             Contactpersoongegevens
@@ -134,6 +136,8 @@ export default function ContactPerson({
               id="checkbox"
               type="checkbox"
               checked={useStudentAddress}
+
+              onChange={(e) => handleCheckboxChange(e.target.checked)}
               onChange={(e) => handleCheckboxChange(e.target.checked)}
             />
             <label className="registration-form__label" htmlFor="checkbox">
@@ -225,6 +229,7 @@ export default function ContactPerson({
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );
