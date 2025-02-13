@@ -28,7 +28,17 @@ export const createStudent = async (req: Request, res: Response) => {
       street,
       houseNumber,
       bus,
+      contactPersonId,
+      contactPersonData,
     } = req.body;
+
+    let contactPerson = null;
+
+    if (contactPersonData) {
+      contactPerson = await prisma.contactPerson.create({
+        data: contactPersonData,
+      });
+    }
 
     const birthDateFormatted = new Date(birthDate);
     const student = await prisma.student.create({
@@ -47,8 +57,12 @@ export const createStudent = async (req: Request, res: Response) => {
         street,
         houseNumber,
         bus,
+        contactPersonId: contactPerson
+          ? contactPerson.id
+          : contactPersonId || null,
       },
     });
+
     res.status(201).json(student);
   } catch (error) {
     console.log(error);
