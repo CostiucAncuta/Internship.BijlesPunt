@@ -24,18 +24,6 @@ export const createStudent = async (
     console.log(error);
   }
 };
-        console.log("API response:", response);
-        
-        if (response.ok) {
-            const result = await response.json();
-            return result.id;
-        } else {
-            throw new Error("Error with the API response");
-        }
-    } catch (error) {
-        console.log(error);
-    }
-}
 
 //TODO: API get
 export const getStudent = async () => {

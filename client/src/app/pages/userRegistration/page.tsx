@@ -205,9 +205,6 @@ export default function UserRegistration() {
               <textarea
                 className={styles["registration-form__input"]}
                 id="notities"
-                name="notes"
-                value={formData.student.notes}
-                onChange={handleInputChange}
                 placeholder="Als u nog iets wilt toevoegen..."
                 name="notes"
                 value={formData.student.notes}
