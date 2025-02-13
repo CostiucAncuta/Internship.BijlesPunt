@@ -24,7 +24,6 @@ export const createContactPerson = async (req: Request, res: Response) => {
       postalCode,
       city,
     } = req.body;
-
     const contactPerson = await prisma.contactPerson.create({
       data: {
         firstName,
