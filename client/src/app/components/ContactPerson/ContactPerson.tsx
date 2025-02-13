@@ -23,10 +23,9 @@ export default function ContactPerson({
     }));
   };
 
-  const handleCheckboxChange = (checked: boolean) => {
-    setUseStudentAddress(checked);
-
-    if (checked) {
+  // Use useEffect to set the initial student address
+  useEffect(() => {
+    if (useStudentAddress) {
       setFormData((prevFormData: any) => ({
         ...prevFormData,
         contactPerson: {
@@ -38,19 +37,32 @@ export default function ContactPerson({
           city: prevFormData.student.city,
         },
       }));
-    } else {
-      setFormData((prevFormData: any) => ({
-        ...prevFormData,
-        contactPerson: {
-          ...prevFormData.contactPerson,
-          street: "",
-          houseNumber: "",
-          bus: "",
-          postalCode: "",
-          city: "",
-        },
-      }));
     }
+  }, []); // Runs only once on mount
+
+  const handleCheckboxChange = (checked: boolean) => {
+    setUseStudentAddress(checked);
+
+    setFormData((prevFormData: any) => ({
+      ...prevFormData,
+      contactPerson: checked
+        ? {
+            ...prevFormData.contactPerson,
+            street: prevFormData.student.street,
+            houseNumber: prevFormData.student.houseNumber,
+            bus: prevFormData.student.bus,
+            postalCode: prevFormData.student.postalCode,
+            city: prevFormData.student.city,
+          }
+        : {
+            ...prevFormData.contactPerson,
+            street: "",
+            houseNumber: "",
+            bus: "",
+            postalCode: "",
+            city: "",
+          },
+    }));
   };
 
   return (
