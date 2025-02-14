@@ -1,0 +1,390 @@
+"use client";
+
+import { useState, useRef, useEffect } from "react";
+import styles from "./page.module.scss";
+import { createStudent } from "../../api/studentsApi";
+import { createContactPerson } from "../../api/contactPersonsApi";
+import ContactPerson from "../../components/ContactPerson/ContactPerson";
+
+export default function UserRegistration() {
+  const birthdateRef = useRef(null);
+  const [showContactPerson, setShowContactPerson] = useState(false);
+  const [formData, setFormData] = useState({
+    student: {
+      firstName: "",
+      lastName: "",
+      birthDate: "",
+      school: "",
+      studyYear: "",
+      studyField: "",
+      notes: "",
+      email: "",
+      phoneNumber: "",
+      street: "",
+      houseNumber: "",
+      bus: "",
+      postalCode: "",
+      city: "",
+    },
+
+    contactPerson: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      phoneNumber: "",
+      street: "",
+      houseNumber: "",
+      bus: "",
+      postalCode: "",
+      city: "",
+    },
+  });
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      student: {
+        ...prevFormData.student,
+        [name]: value,
+      },
+    }));
+  };
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    console.log("Form data being sent:", formData);
+
+    if (formData.contactPerson) {
+      try {
+        await createContactPerson(formData.contactPerson);
+      } catch (error) {
+        console.log("Error while sending contact person data:", error);
+      }
+    }
+
+    try {
+      await createStudent(formData.student);
+    } catch (error) {
+      console.log("Error while sending student data:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (birthdateRef.current) {
+      const today = new Date().toISOString().split("T")[0];
+      birthdateRef.current.max = today;
+    }
+  }, []);
+
+  return (
+    <div className={styles.page}>
+      <form className={styles["registration-form"]} onSubmit={onSubmit}>
+        <div className={styles["registration-form__left-side"]}>
+          <h2 className={styles["registration-form__heading"]}>
+            Persoonlijke gegevens
+          </h2>
+          <div className={styles["registration-form__left-content"]}>
+            <div className={styles["registration-form__field"]}>
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="voornaam"
+              >
+                Voornaam
+              </label>
+              <input
+                className={styles["registration-form__input"]}
+                id="voornaam"
+                type="text"
+                name="firstName"
+                value={formData.student.firstName}
+                onChange={handleInputChange}
+                placeholder="Voornaam van de student"
+                required
+              />
+            </div>
+            <div className={styles["registration-form__field"]}>
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="naam"
+              >
+                Naam
+              </label>
+              <input
+                className={styles["registration-form__input"]}
+                id="naam"
+                type="text"
+                name="lastName"
+                value={formData.student.lastName}
+                onChange={handleInputChange}
+                placeholder="Naam van de student"
+                required
+              />
+            </div>
+            <div className={styles["registration-form__field"]}>
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="geboortedatum"
+              >
+                Geboortedatum
+              </label>
+              <input
+                className={styles["registration-form__input"]}
+                id="geboortedatum"
+                type="date"
+                name="birthDate"
+                value={formData.student.birthDate}
+                onChange={handleInputChange}
+                ref={birthdateRef}
+                required
+              />
+            </div>
+            <div className={styles["registration-form__field"]}>
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="school"
+              >
+                School
+              </label>
+              <input
+                className={styles["registration-form__input"]}
+                id="school"
+                type="text"
+                name="school"
+                value={formData.student.school}
+                onChange={handleInputChange}
+                placeholder="School van de student"
+                required
+              />
+            </div>
+            <div className={styles["registration-form__field"]}>
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="studiejaar"
+              >
+                Studiejaar
+              </label>
+              <input
+                className={styles["registration-form__input"]}
+                id="studiejaar"
+                type="text"
+                name="studyYear"
+                value={formData.student.studyYear}
+                onChange={handleInputChange}
+                placeholder="Studiejaar van de student"
+                required
+              />
+            </div>
+            <div className={styles["registration-form__field"]}>
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="studiegebied"
+              >
+                Studiegebied
+              </label>
+              <input
+                className={styles["registration-form__input"]}
+                id="studiegebied"
+                type="text"
+                name="studyField"
+                value={formData.student.studyField}
+                onChange={handleInputChange}
+                placeholder="Studiegebied van de student"
+                required
+              />
+            </div>
+            <div className={styles["registration-form__textarea"]}>
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="notities"
+              >
+                Notities
+              </label>
+              <textarea
+                className={styles["registration-form__input"]}
+                id="notities"
+                placeholder="Als u nog iets wilt toevoegen..."
+                name="notes"
+                value={formData.student.notes}
+                onChange={handleInputChange}
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <div className={styles["registration-form__right-side"]}>
+          <div className={styles["registration-form__right-content"]}>
+            <h2 className={styles["registration-form__heading"]}>
+              Contactgegevens
+            </h2>
+            <div className={styles["registration-form__contact"]}>
+              <div className={styles["registration-form__field"]}>
+                <label
+                  className={styles["registration-form__label"]}
+                  htmlFor="email"
+                >
+                  E-mailadres van de student
+                </label>
+                <input
+                  className={styles["registration-form__input"]}
+                  id="email"
+                  type="email"
+                  name="email"
+                  value={formData.student.email}
+                  onChange={handleInputChange}
+                  placeholder="Uw email"
+                />
+              </div>
+              <div className={styles["registration-form__field"]}>
+                <label
+                  htmlFor="phone"
+                  className={styles["registration-form__label"]}
+                >
+                  Telefoonnummer:
+                </label>
+                <input
+                  className={styles["registration-form__input"]}
+                  type="tel"
+                  id="phone"
+                  name="phoneNumber"
+                  value={formData.student.phoneNumber}
+                  onChange={handleInputChange}
+                  placeholder="+(landcode) XXX XXX XXX"
+                  pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
+                  title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
+                />
+              </div>
+            </div>
+            <h3 className={styles["registration-form__subheading"]}>Adres</h3>
+            <div className={styles["registration-form__address"]}>
+              <div className={styles["registration-form__field"]}>
+                <label
+                  className={styles["registration-form__label"]}
+                  htmlFor="postcode"
+                >
+                  Postcode
+                </label>
+                <input
+                  className={styles["registration-form__input"]}
+                  id="postcode"
+                  type="text"
+                  placeholder="Postcode"
+                  name="postalCode"
+                  value={formData.student.postalCode}
+                  onChange={handleInputChange}
+                  required
+                />
+              </div>
+              <div className={styles["registration-form__field"]}>
+                <label
+                  className={styles["registration-form__label"]}
+                  htmlFor="gemeente"
+                >
+                  Gemeente
+                </label>
+                <input
+                  className={styles["registration-form__input"]}
+                  id="gemeente"
+                  type="text"
+                  name="city"
+                  value={formData.student.city}
+                  onChange={handleInputChange}
+                  placeholder="bijv. Brussel"
+                  required
+                />
+              </div>
+              <div className={styles["registration-form__field"]}>
+                <label
+                  className={styles["registration-form__label"]}
+                  htmlFor="straat"
+                >
+                  Straat
+                </label>
+                <input
+                  className={styles["registration-form__input"]}
+                  id="straat"
+                  type="text"
+                  name="street"
+                  value={formData.student.street}
+                  onChange={handleInputChange}
+                  placeholder="bijv. Grotestraat"
+                  required
+                />
+              </div>
+              <div className={styles["registration-form__house-flat"]}>
+                <div className={styles["registration-form__field"]}>
+                  <label
+                    className={styles["registration-form__label"]}
+                    htmlFor="huisnummer"
+                  >
+                    Huisnummer
+                  </label>
+                  <input
+                    className={styles["registration-form__input"]}
+                    id="huisnummer"
+                    type="text"
+                    placeholder="bijv. 31"
+                    name="houseNumber"
+                    value={formData.student.houseNumber}
+                    onChange={handleInputChange}
+                    required
+                  />
+                </div>
+                <div className={styles["registration-form__field"]}>
+                  <label
+                    className={styles["registration-form__label"]}
+                    htmlFor="bus"
+                  >
+                    Bus
+                  </label>
+                  <input
+                    className={styles["registration-form__input"]}
+                    id="bus"
+                    type="text"
+                    placeholder="bijv. C24"
+                    name="bus"
+                    value={formData.student.bus}
+                    onChange={handleInputChange}
+                  />
+                </div>
+              </div>
+            </div>
+            <div className={styles["registration-form__checkbox"]}>
+              <input
+                className={styles["registration-form__input"]}
+                id="checkbox"
+                type="checkbox"
+                onChange={(e) => setShowContactPerson(e.target.checked)}
+              />
+              <label
+                className={styles["registration-form__label"]}
+                htmlFor="checkbox"
+              >
+                Contactpersoon toevoegen
+              </label>
+            </div>
+            {showContactPerson && (
+              <ContactPerson
+                student={formData.student}
+                contactPerson={formData.contactPerson}
+                setFormData={setFormData}
+                onSubmit={onSubmit}
+              />
+            )}
+          </div>
+          <div className={styles["registration-form__button-wrapper"]}>
+            <button
+              className={styles["registration-form__button"]}
+              type="submit"
+            >
+              Registreren
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+}

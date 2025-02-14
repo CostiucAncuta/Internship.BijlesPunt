@@ -1,42 +1,242 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "@/app/styles/variables.scss";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.body {
+  font-family: "Cuprum", sans-serif;
+  color: $text-color;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  .page {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    .registration-form {
+      .registration-form__right-content {
+        .registration-form__heading-contact {
+          padding: 10px 40px 5px;
+          font-size: 26px;
+        }
+        .registration-form__contacts {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 4px;
+          .registration-form__field {
+            padding: 4px 40px;
+            display: flex;
+            flex-direction: column;
+            width: 250px;
+
+            .registration-form__label {
+              font-size: 18px;
+              font-weight: 600;
+              padding-bottom: 5px;
+            }
+
+            .registration-form__input {
+              font-family: "Cuprum", sans-serif;
+              height: 40px;
+              font-size: 22px;
+              color: #f9f9f9;
+              background-color: $blue-color;
+              border: none;
+              border-bottom: 1px solid #f9f9f9;
+              outline: none;
+              width: 100%;
+            }
+
+            .registration-form__input::placeholder {
+              color: #f5f5f5;
+              opacity: 0.5;
+            }
+
+            .registration-form__input:focus {
+              border-bottom: 2px solid $orange-color;
+            }
+          }
+        }
+        .registration-form__subheading {
+          padding: 0px 40px;
+          margin-bottom: 5px;
+        }
+        .registration-form__field {
+          padding: 4px 40px;
+          font-size: 20px;
+
+          .registration-form__input[type="checkbox"]:checked {
+            accent-color: orange;
+          }
+        }
+        .registration-form__address {
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 2px;
+          margin-bottom: 20px;
+          .registration-form__field {
+            padding: 4px 40px;
+            display: flex;
+            flex-direction: column;
+            width: 250px;
+            .registration-form__label {
+              font-size: 18px;
+              font-weight: 600;
+              padding-bottom: 5px;
+            }
+            .registration-form__input {
+              font-family: "Cuprum", sans-serif;
+              height: 40px;
+              font-size: 22px;
+              color: #f9f9f9;
+              background-color: $blue-color;
+              border: none;
+              border-bottom: 1px solid #f9f9f9;
+              outline: none;
+              width: 100%;
+            }
+
+            .registration-form__input::placeholder {
+              color: #f5f5f5;
+              opacity: 0.5;
+            }
+
+            .registration-form__input:focus {
+              border-bottom: 2px solid $orange-color;
+            }
+          }
+          .registration-form__house-flat {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 2px;
+            .registration-form__field {
+              padding: 4px 40px;
+              display: flex;
+              flex-direction: column;
+              width: 84px;
+              .registration-form__label {
+                font-size: 18px;
+                font-weight: 600;
+                padding-bottom: 5px;
+              }
+              .registration-form__input {
+                font-family: "Cuprum", sans-serif;
+                height: 40px;
+                font-size: 22px;
+                color: #f9f9f9;
+                background-color: $blue-color;
+                border: none;
+                border-bottom: 1px solid #f9f9f9;
+                outline: none;
+                width: 100%;
+              }
+
+              .registration-form__input::placeholder {
+                color: #f5f5f5;
+                opacity: 0.5;
+              }
+
+              .registration-form__input:focus {
+                border-bottom: 2px solid $orange-color;
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }
 
-html,
-body {
-  max-width: 100vw;
+@media (min-width: 768px) and (max-width: 1024px) {
+  .body {
+    .page {
+      .registration-form {
+        .registration-form__right-content {
+          .registration-form__contacts {
+            .registration-form__field {
+              width: 280px;
+              .registration-form__input {
+                width: 100%;
+              }
+            }
+          }
+          .registration-form__address {
+            width: 100%;
+            .registration-form__field {
+              width: 280px;
+            }
+            .registration-form__house-flat {
+              display: flex;
+              flex-direction: row;
+              flex-wrap: wrap;
+              gap: 2px;
+              .registration-form__field {
+                width: 100px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.body::before {
+  content: "";
   overflow-x: hidden;
+  position: fixed;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  background-image: url(https://study-uk.britishcouncil.org/_next/image?url=https%3A%2F%2Fucarecdn.com%2F632eb52f-e9bd-4396-8689-d211b7d92929%2F-%2Fcrop%2F2048x1153%2F0%2C0%2F-%2Fpreview%2F-%2Fformat%2Fauto%2F&w=3840&q=75);
+  background-size: cover; /* Заповнює всю ширину */
+  background-position: center;
+  background-attachment: fixed; /* Зображення залишається на місці */
+  z-index: -2;
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Напівпрозорий темний шар */
+.body::after {
+  content: "";
+  overflow-x: hidden;
+  position: fixed;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Темний шар з прозорістю 50% */
+  z-index: -1;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@media (max-width: 767px) {
+  .body {
+    .page {
+      .registration-form {
+        .registration-form__right-content {
+          .registration-form__contacts {
+            .registration-form__field {
+              width: 320px;
+              .registration-form__input {
+                width: 100%;
+              }
+            }
+          }
+          .registration-form__address {
+            width: 100%;
+            .registration-form__field {
+              width: 320px;
+            }
+            .registration-form__house-flat {
+              .registration-form__field {
+                width: 118px;
+              }
+            }
+          }
+        }
+      }
+    }
   }
 }
