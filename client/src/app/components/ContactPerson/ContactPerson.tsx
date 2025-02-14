@@ -230,7 +230,6 @@ export default function ContactPerson({
                     value={contactPerson.bus}
                     onChange={handleInputChange}
                     placeholder="bijv. C24"
-                    required
                   />
                 </div>
               </div>
