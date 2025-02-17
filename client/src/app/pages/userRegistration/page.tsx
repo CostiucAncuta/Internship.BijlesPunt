@@ -59,6 +59,14 @@ export default function UserRegistration() {
 
     console.log("Form data being sent:", formData);
 
+    if (
+      !showContactPerson &&
+      (!formData.student.email || !formData.student.phoneNumber)
+    ) {
+      alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
+      return; // Stop the submission
+    }
+
     if (showContactPerson) {
       const contactPersonId = await createContactPerson(formData.contactPerson);
       await createStudent(formData.student, contactPersonId);
