@@ -54,7 +54,7 @@ export default function ContactPerson({
 
   return (
     <div className="page">
-      <form className="registration-form">
+      <div className="registration-form">
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact">
             Contactpersoongegevens
@@ -224,7 +224,7 @@ export default function ContactPerson({
             </div>
           )}
         </div>
-      </form>
+      </div>
     </div>
   );
 }
