@@ -59,16 +59,11 @@ export default function UserRegistration() {
 
     console.log("Form data being sent:", formData);
 
-    if (formData.contactPerson) {
-      try {
-        const contactPersonId = await createContactPerson(
-          formData.contactPerson
-        );
-        const response = await createStudent(formData.student, contactPersonId);
-        console.log("Student created successfully:", response);
-      } catch (error) {
-        console.log("Error while sending contact person data:", error);
-      }
+    if (showContactPerson) {
+      const contactPersonId = await createContactPerson(formData.contactPerson);
+      await createStudent(formData.student, contactPersonId);
+    } else {
+      await createStudent(formData.student);
     }
   };
 
