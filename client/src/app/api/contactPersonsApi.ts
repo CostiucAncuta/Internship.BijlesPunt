@@ -1,5 +1,4 @@
 //API create
-//API create
 export const createContactPerson = async (contactPersonData: any) => {
   console.log("Data to send", contactPersonData);
   try {
