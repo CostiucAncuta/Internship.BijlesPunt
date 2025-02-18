@@ -7,41 +7,38 @@ export default function ContactPerson({
   contactPerson,
   setFormData,
   student,
-  showContactPerson,
 }: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
 
   useEffect(() => {
     // When the useStudentAddress is checked, copy the student's address to the contact person's address
-    if (showContactPerson) {
-      if (useStudentAddress) {
-        setFormData((prevFormData: any) => ({
-          ...prevFormData,
-          contactPerson: {
-            ...prevFormData.contactPerson,
-            street: student.street,
-            houseNumber: student.houseNumber,
-            bus: student.bus,
-            postalCode: student.postalCode,
-            city: student.city,
-          },
-        }));
-      } else {
-        // If the checkbox is unchecked, clear the address fields
-        setFormData((prevFormData: any) => ({
-          ...prevFormData,
-          contactPerson: {
-            ...prevFormData.contactPerson,
-            street: "",
-            houseNumber: "",
-            bus: "",
-            postalCode: "",
-            city: "",
-          },
-        }));
-      }
+    if (useStudentAddress) {
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          street: student.street,
+          houseNumber: student.houseNumber,
+          bus: student.bus,
+          postalCode: student.postalCode,
+          city: student.city,
+        },
+      }));
+    } else {
+      // If the checkbox is unchecked, clear the address fields
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+        },
+      }));
     }
-  }, [useStudentAddress, student, setFormData, showContactPerson]); // Ensure it reacts to changes in the checkbox and student data
+  }, [useStudentAddress, student, setFormData]); // Ensure it reacts to changes in the checkbox and student data
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
