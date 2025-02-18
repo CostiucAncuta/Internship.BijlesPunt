@@ -76,6 +76,25 @@ export default function UserRegistration() {
   };
 
   useEffect(() => {
+    if (!showContactPerson) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        contactPerson: {
+          firstName: "",
+          lastName: "",
+          email: "",
+          phoneNumber: "",
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+        },
+      }));
+    }
+  }, [showContactPerson]);
+
+  useEffect(() => {
     if (birthdateRef.current) {
       const today = new Date().toISOString().split("T")[0];
       birthdateRef.current.max = today;
