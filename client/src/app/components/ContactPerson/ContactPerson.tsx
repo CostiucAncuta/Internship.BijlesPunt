@@ -130,12 +130,15 @@ export default function ContactPerson({
           <div className="registration-form__field">
             <input
               className="registration-form__input"
-              id="checkbox"
+              id="student-address-checkbox"
               type="checkbox"
               checked={useStudentAddress}
               onChange={(e) => setUseStudentAddress(e.target.checked)}
             />
-            <label className="registration-form__label" htmlFor="checkbox">
+            <label
+              className="registration-form__label"
+              htmlFor="student-address-checkbox"
+            >
               Studentenadres gebruiken
             </label>
           </div>
