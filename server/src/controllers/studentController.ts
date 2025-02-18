@@ -1,10 +1,18 @@
 import prisma from "../config/prisma";
 import { Request, Response } from "express";
+import { encryptData, hashForIndex, decryptData } from "../config/encrypt";
 
 export const getStudents = async (req: Request, res: Response) => {
   try {
     const students = await prisma.student.findMany();
-    res.json(students);
+
+    // Decrypt first name before sending response
+    const decryptedStudents = students.map((student) => ({
+      ...student,
+      firstName: decryptData(student.firstName, student.firstNameIv),
+    }));
+
+    res.json(decryptedStudents);
   } catch (error) {
     console.log(error);
     res.status(500).json({ error: "Error getting students." });
@@ -34,6 +42,11 @@ export const createStudent = async (req: Request, res: Response) => {
 
     const birthDateFormatted = new Date(birthDate);
 
+    // Encrypt first name
+    const { encrypted: encryptedFirstName, iv: firstNameIv } =
+      encryptData(firstName);
+    const firstNameHash = hashForIndex(firstName); // Hash for lookup
+
     const result = await prisma.$transaction(async (tx) => {
       let contactPerson = null;
 
@@ -47,7 +60,9 @@ export const createStudent = async (req: Request, res: Response) => {
       // Create the student and asign the contact person id if applies
       const student = await tx.student.create({
         data: {
-          firstName,
+          firstName: encryptedFirstName, // Store encrypted value
+          firstNameIv, // Store IV
+          firstNameHash, // Store hash for lookup
           lastName,
           birthDate: birthDateFormatted,
           email,
@@ -131,5 +146,21 @@ export const deleteStudent = async (req: Request, res: Response) => {
     res.status(204).send();
   } catch (error) {
     res.status(500).json({ error: "Error deleting student." });
+  }
+};
+
+export const searchStudentByName = async (req: Request, res: Response) => {
+  try {
+    const { firstName } = req.query;
+    const hashedName = hashForIndex(firstName as string);
+
+    const students = await prisma.student.findMany({
+      where: { firstNameHash: hashedName }, //  Search by hash
+    });
+
+    res.json(students);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error searching for student." });
   }
 };

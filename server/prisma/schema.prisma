@@ -9,7 +9,9 @@ datasource db {
 
 model Student {
   id         Int      @id @default(autoincrement())
-  firstName  String
+  firstName      String  // Store encrypted first name
+  firstNameIv    String  // Store IV for decryption
+  firstNameHash  String  // Store hash for lookup
   lastName   String
   birthDate  DateTime 	@db.Date
   school     String
