@@ -1,7 +1,106 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Select from "react-select";
+import Vakken from "react-select";
 import styles from "./page.module.scss";
+
+const options = [
+  { value: "Alle niveaus", label: "Alle niveaus" },
+  { value: "Lager: alle jaren", label: "Lager: alle jaren" },
+  { value: "Middelbaar: alle jaren", label: "Middelbaar: alle jaren" },
+  {
+    value: "Lager: 1ste en 2de leerjaar",
+    label: "Lager: 1ste en 2de leerjaar",
+  },
+  { value: "Lager: 3de en 4de leerjaar", label: "Lager: 3de en 4de leerjaar" },
+  { value: "Lager: 5de en 6de leerjaar", label: "Lager: 5de en 6de leerjaar" },
+  { value: "Middelbaar: 1ste graad", label: "Middelbaar: 1ste graad" },
+  { value: "Middelbaar: 2de graad", label: "Middelbaar: 2de graad" },
+  { value: "Middelbaar: 3de graad", label: "Middelbaar: 3de graad" },
+  { value: "Bachelor", label: "Bachelor" },
+  { value: "Master", label: "Master" },
+];
+
+const subjects = [
+  { value: "Wiskunde", label: "Wiskunde" },
+  { value: "Chemie", label: "Chemie" },
+  { value: "Fysica", label: "Fysica" },
+  { value: "Informatica / ICT", label: "Informatica / ICT" },
+  { value: "Economie", label: "Economie" },
+  { value: "Nederlands", label: "Nederlands" },
+  { value: "Frans", label: "Frans" },
+  { value: "Engels", label: "Engels" },
+  { value: "Duits", label: "Duits" },
+  { value: "Latijn", label: "Latijn" },
+  { value: "Biologie", label: "Biologie" },
+  { value: "Geschiedenis", label: "Geschiedenis" },
+  { value: "Aardrijkskunde", label: "Aardrijkskunde" },
+  { value: "Algemeen", label: "Algemeen" },
+];
+
+const customStyles = {
+  control: (provided) => ({
+    ...provided,
+    fontFamily: "Cuprum, sans-serif",
+    height: "40px",
+    fontSize: "22px",
+    color: "#f9f9f9",
+    backgroundColor: "#FF9900", // Встановіть ваш $orange-color
+    border: "none",
+    borderBottom: "1px solid #f9f9f9",
+    borderRadius: "none",
+    outline: "none",
+    width: "100%",
+    height: "auto",
+    minHeight: "40px",
+  }),
+  placeholder: (provided) => ({
+    ...provided,
+    color: "#f5f5f5",
+    opacity: 0.5,
+  }),
+  singleValue: (provided) => ({
+    ...provided,
+    color: "#f9f9f9",
+  }),
+  option: (provided, state) => ({
+    ...provided,
+    backgroundColor: state.isSelected
+      ? "orange"
+      : state.isFocused
+      ? "#ffcc80"
+      : provided.backgroundColor,
+    color: state.isSelected ? "#f9f9f9" : provided.color,
+  }),
+  multiValue: (provided) => ({
+    ...provided,
+    backgroundColor: "#3A6379", // Встановіть ваш $orange-color
+    color: "#f9f9f9",
+  }),
+  multiValueLabel: (provided) => ({
+    ...provided,
+    color: "#f9f9f9",
+  }),
+  multiValueRemove: (provided) => ({
+    ...provided,
+    color: "#f9f9f9",
+    ":hover": {
+      backgroundColor: "#3C4858",
+      color: "#FF9900",
+    },
+  }),
+  menu: (provided) => ({
+    ...provided,
+    backgroundColor: "#f9f9f9",
+    color: "#3C4858",
+    fontSize: "18px",
+  }),
+  menuList: (provided) => ({
+    ...provided,
+    padding: 0, // Змініть padding для списку
+  }),
+};
 
 export default function CoachRegistration() {
   const birthdateRef = useRef(null);
@@ -85,68 +184,6 @@ export default function CoachRegistration() {
                 required
               />
             </div>
-            <div className={styles["registration-form__field"]}>
-              <label
-                className={styles["registration-form__label"]}
-                htmlFor="vakkenlijst"
-              >
-                Vakkenlijst
-              </label>
-              {/* <input
-                className={styles["registration-form__input"]}
-                id="studiejaar"
-                type="text"
-                name="studyYear"
-                required
-              /> */}
-              <select
-                id="vakkenlijst"
-                className={styles["registration-form__input"]}
-              >
-                <option value="Alle niveaus">--Kies één optie--</option>
-                <option value="Wiskunde">Wiskunde</option>
-                <option value="Fysica">Fysica</option>
-                <option value="Chemie">Chemie</option>
-                <option value="Informatica / ICT">Informatica / ICT</option>
-                <option value="Economie">Economie</option>
-                <option value="Nederlands">Nederlands</option>
-              </select>
-            </div>
-            <div className={styles["registration-form__field"]}>
-              <label
-                className={styles["registration-form__label"]}
-                htmlFor="studiegebied"
-              >
-                Onderwijsniveau
-              </label>
-              {/* <input
-                className={styles["registration-form__input"]}
-                id="studiegebied"
-                type="text"
-                name="studyField"
-                required
-              /> */}
-              <select
-                id="studiegebied"
-                className={styles["registration-form__input"]}
-              >
-                <option value="Alle niveaus">--Kies één optie--</option>
-                <option value="Alle niveaus">Alle niveaus</option>
-                <option value="Lager: alle jaren">Lager: alle jaren</option>
-                <option value="Middelbaar: alle jaren">
-                  Middelbaar: alle jaren
-                </option>
-                <option value="Lager: 1ste en 2de leerjaar">
-                  Lager: 1ste en 2de leerjaar
-                </option>
-                <option value="Lager: 3de en 4de leerjaar">
-                  Lager: 3de en 4de leerjaar
-                </option>
-                <option value="Lager: 5de en 6de leerjaar">
-                  Lager: 5de en 6de leerjaar
-                </option>
-              </select>
-            </div>
             <div className={styles["registration-form__textarea"]}>
               <label
                 className={styles["registration-form__label"]}
@@ -164,124 +201,163 @@ export default function CoachRegistration() {
         </div>
         <div className={styles["registration-form__right-side"]}>
           <div className={styles["registration-form__right-content"]}>
-            <h2 className={styles["registration-form__heading"]}>
-              Contactgegevens
-            </h2>
-            <div className={styles["registration-form__contact"]}>
-              <div className={styles["registration-form__field"]}>
-                <label
-                  className={styles["registration-form__label"]}
-                  htmlFor="email"
-                >
-                  E-mailadres van de coach
-                </label>
-                <input
-                  className={styles["registration-form__input"]}
-                  id="email"
-                  type="email"
-                  name="email"
-                  placeholder="Uw email"
-                />
-              </div>
-              <div className={styles["registration-form__field"]}>
-                <label
-                  htmlFor="phone"
-                  className={styles["registration-form__label"]}
-                >
-                  Telefoonnummer:
-                </label>
-                <input
-                  className={styles["registration-form__input"]}
-                  type="tel"
-                  id="phone"
-                  name="phoneNumber"
-                  placeholder="+(landcode) XXX XXX XXX"
-                  pattern="^\+[0-9]{1,3}[0-9]{3}[0-9]{3}[0-9]{3}$"
-                  title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
-                />
-              </div>
-            </div>
-            <h3 className={styles["registration-form__subheading"]}>Adres</h3>
-            <div className={styles["registration-form__address"]}>
-              <div className={styles["registration-form__field"]}>
-                <label
-                  className={styles["registration-form__label"]}
-                  htmlFor="postcode"
-                >
-                  Postcode
-                </label>
-                <input
-                  className={styles["registration-form__input"]}
-                  id="postcode"
-                  type="text"
-                  placeholder="Postcode"
-                  name="postalCode"
-                  required
-                />
-              </div>
-              <div className={styles["registration-form__field"]}>
-                <label
-                  className={styles["registration-form__label"]}
-                  htmlFor="gemeente"
-                >
-                  Gemeente
-                </label>
-                <input
-                  className={styles["registration-form__input"]}
-                  id="gemeente"
-                  type="text"
-                  name="city"
-                  placeholder="bijv. Brussel"
-                  required
-                />
-              </div>
-              <div className={styles["registration-form__field"]}>
-                <label
-                  className={styles["registration-form__label"]}
-                  htmlFor="straat"
-                >
-                  Straat
-                </label>
-                <input
-                  className={styles["registration-form__input"]}
-                  id="straat"
-                  type="text"
-                  name="street"
-                  placeholder="bijv. Grotestraat"
-                  required
-                />
-              </div>
-              <div className={styles["registration-form__house-flat"]}>
+            <div className={styles["registration-form__level"]}>
+              <h2 className={styles["registration-form__heading"]}>Vakken</h2>
+              <div className={styles["registration-form__right-education"]}>
                 <div className={styles["registration-form__field"]}>
                   <label
                     className={styles["registration-form__label"]}
-                    htmlFor="huisnummer"
+                    htmlFor="vak"
                   >
-                    Huisnummer
+                    Vak
+                  </label>
+                  <Vakken
+                    id="vak"
+                    className={styles["registration-form__input"]}
+                    options={subjects}
+                    isMulti
+                    styles={customStyles}
+                    placeholder="--Kies een vak--"
+                  />
+                </div>
+                <div className={styles["registration-form__field"]}>
+                  <label
+                    className={styles["registration-form__label"]}
+                    htmlFor="studiegebied"
+                  >
+                    Onderwijsniveau
+                  </label>
+                  <Select
+                    id="studiegebied"
+                    className={styles["registration-form__input"]}
+                    options={options}
+                    isMulti
+                    styles={customStyles}
+                    placeholder="--Kies een niveau--"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className={styles["registration-form__contact-info"]}>
+              <h2 className={styles["registration-form__heading"]}>
+                Contactgegevens
+              </h2>
+              <div className={styles["registration-form__contact"]}>
+                <div className={styles["registration-form__field"]}>
+                  <label
+                    className={styles["registration-form__label"]}
+                    htmlFor="email"
+                  >
+                    E-mailadres van de coach
                   </label>
                   <input
                     className={styles["registration-form__input"]}
-                    id="huisnummer"
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="Uw email"
+                  />
+                </div>
+                <div className={styles["registration-form__field"]}>
+                  <label
+                    htmlFor="phone"
+                    className={styles["registration-form__label"]}
+                  >
+                    Telefoonnummer:
+                  </label>
+                  <input
+                    className={styles["registration-form__input"]}
+                    type="tel"
+                    id="phone"
+                    name="phoneNumber"
+                    placeholder="+(landcode) XXX XXX XXX"
+                    pattern="^\+[0-9]{1,3}[0-9]{3}[0-9]{3}[0-9]{3}$"
+                    title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
+                  />
+                </div>
+              </div>
+              <h3 className={styles["registration-form__subheading"]}>Adres</h3>
+              <div className={styles["registration-form__address"]}>
+                <div className={styles["registration-form__field"]}>
+                  <label
+                    className={styles["registration-form__label"]}
+                    htmlFor="postcode"
+                  >
+                    Postcode
+                  </label>
+                  <input
+                    className={styles["registration-form__input"]}
+                    id="postcode"
                     type="text"
-                    placeholder="bijv. 31"
-                    name="houseNumber"
+                    placeholder="Postcode"
+                    name="postalCode"
                     required
                   />
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
                     className={styles["registration-form__label"]}
-                    htmlFor="bus"
+                    htmlFor="gemeente"
                   >
-                    Bus
+                    Gemeente
                   </label>
                   <input
                     className={styles["registration-form__input"]}
-                    id="bus"
+                    id="gemeente"
                     type="text"
-                    placeholder="bijv. C24"
-                    name="bus"
+                    name="city"
+                    placeholder="bijv. Brussel"
+                    required
                   />
+                </div>
+                <div className={styles["registration-form__field"]}>
+                  <label
+                    className={styles["registration-form__label"]}
+                    htmlFor="straat"
+                  >
+                    Straat
+                  </label>
+                  <input
+                    className={styles["registration-form__input"]}
+                    id="straat"
+                    type="text"
+                    name="street"
+                    placeholder="bijv. Grotestraat"
+                    required
+                  />
+                </div>
+                <div className={styles["registration-form__house-flat"]}>
+                  <div className={styles["registration-form__field"]}>
+                    <label
+                      className={styles["registration-form__label"]}
+                      htmlFor="huisnummer"
+                    >
+                      Huisnummer
+                    </label>
+                    <input
+                      className={styles["registration-form__input"]}
+                      id="huisnummer"
+                      type="text"
+                      placeholder="bijv. 31"
+                      name="houseNumber"
+                      required
+                    />
+                  </div>
+                  <div className={styles["registration-form__field"]}>
+                    <label
+                      className={styles["registration-form__label"]}
+                      htmlFor="bus"
+                    >
+                      Bus
+                    </label>
+                    <input
+                      className={styles["registration-form__input"]}
+                      id="bus"
+                      type="text"
+                      placeholder="bijv. C24"
+                      name="bus"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
