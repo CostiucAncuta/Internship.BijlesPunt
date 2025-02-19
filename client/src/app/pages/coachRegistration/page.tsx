@@ -5,7 +5,7 @@ import Select from "react-select";
 import Vakken from "react-select";
 import styles from "./page.module.scss";
 
-const options = [
+const levels = [
   { value: "Alle niveaus", label: "Alle niveaus" },
   { value: "Lager: alle jaren", label: "Lager: alle jaren" },
   { value: "Middelbaar: alle jaren", label: "Middelbaar: alle jaren" },
@@ -230,7 +230,7 @@ export default function CoachRegistration() {
                   <Select
                     id="studiegebied"
                     className={styles["registration-form__input"]}
-                    options={options}
+                    options={levels}
                     isMulti
                     styles={customStyles}
                     placeholder="--Kies een niveau--"
