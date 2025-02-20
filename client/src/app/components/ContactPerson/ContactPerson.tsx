@@ -1,16 +1,44 @@
 "use client";
 
-
 import { useState, useEffect } from "react";
 import "@/app/globals.scss";
 
 export default function ContactPerson({
   contactPerson,
   setFormData,
-  onSubmit,
   student,
 }: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
+
+  useEffect(() => {
+    // When the useStudentAddress is checked, copy the student's address to the contact person's address
+    if (useStudentAddress) {
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          street: student.street,
+          houseNumber: student.houseNumber,
+          bus: student.bus,
+          postalCode: student.postalCode,
+          city: student.city,
+        },
+      }));
+    } else {
+      // If the checkbox is unchecked, clear the address fields
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+        },
+      }));
+    }
+  }, [useStudentAddress, student, setFormData]); // Ensure it reacts to changes in the checkbox and student data
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -24,40 +52,9 @@ export default function ContactPerson({
     }));
   };
 
-
-  const handleCheckboxChange = (checked: boolean) => {
-    setUseStudentAddress(checked);
-
-    if (checked) {
-      setFormData((prevFormData: any) => ({
-        ...prevFormData,
-        contactPerson: {
-          ...prevFormData.contactPerson,
-          street: prevFormData.student.street,
-          houseNumber: prevFormData.student.houseNumber,
-          bus: prevFormData.student.bus,
-          postalCode: prevFormData.student.postalCode,
-          city: prevFormData.student.city,
-        },
-      }));
-    } else {
-      setFormData((prevFormData: any) => ({
-        ...prevFormData,
-        contactPerson: {
-          ...prevFormData.contactPerson,
-          street: "",
-          houseNumber: "",
-          bus: "",
-          postalCode: "",
-          city: "",
-        },
-      }));
-    }
-  };
-
   return (
     <div className="page">
-      <div className="registration-form" onSubmit={onSubmit}>
+      <div className="registration-form">
         <div className="registration-form__right-content">
           <h2 className="registration-form__heading-contact">
             Contactpersoongegevens
@@ -133,13 +130,15 @@ export default function ContactPerson({
           <div className="registration-form__field">
             <input
               className="registration-form__input"
-              id="checkbox"
+              id="student-address-checkbox"
               type="checkbox"
               checked={useStudentAddress}
-
-              onChange={(e) => handleCheckboxChange(e.target.checked)}
+              onChange={(e) => setUseStudentAddress(e.target.checked)}
             />
-            <label className="registration-form__label" htmlFor="checkbox">
+            <label
+              className="registration-form__label"
+              htmlFor="student-address-checkbox"
+            >
               Studentenadres gebruiken
             </label>
           </div>
@@ -221,7 +220,6 @@ export default function ContactPerson({
                     value={contactPerson.bus}
                     onChange={handleInputChange}
                     placeholder="bijv. C24"
-                    required
                   />
                 </div>
               </div>

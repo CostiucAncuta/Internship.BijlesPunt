@@ -59,20 +59,40 @@ export default function UserRegistration() {
 
     console.log("Form data being sent:", formData);
 
-    if (formData.contactPerson) {
-      try {
-        await createContactPerson(formData.contactPerson);
-      } catch (error) {
-        console.log("Error while sending contact person data:", error);
-      }
+    if (
+      !showContactPerson &&
+      (!formData.student.email || !formData.student.phoneNumber)
+    ) {
+      alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
+      return; // Stop the submission
     }
 
-    try {
+    if (showContactPerson) {
+      const contactPersonId = await createContactPerson(formData.contactPerson);
+      await createStudent(formData.student, contactPersonId);
+    } else {
       await createStudent(formData.student);
-    } catch (error) {
-      console.log("Error while sending student data:", error);
     }
   };
+
+  useEffect(() => {
+    if (!showContactPerson) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        contactPerson: {
+          firstName: "",
+          lastName: "",
+          email: "",
+          phoneNumber: "",
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+        },
+      }));
+    }
+  }, [showContactPerson]);
 
   useEffect(() => {
     if (birthdateRef.current) {
