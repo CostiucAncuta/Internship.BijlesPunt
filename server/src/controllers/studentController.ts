@@ -1,6 +1,6 @@
 import prisma from "../config/prisma";
 import { Request, Response } from "express";
-import { encryptData, hashForIndex, decryptData } from "../config/encrypt";
+import { encryptData, hashData, decryptData } from "../config/encrypt";
 
 export const getStudents = async (req: Request, res: Response) => {
   try {
@@ -9,7 +9,7 @@ export const getStudents = async (req: Request, res: Response) => {
     // Decrypt first name before sending response
     const decryptedStudents = students.map((student) => ({
       ...student,
-      firstName: decryptData(student.firstName, student.firstNameIv),
+      firstName: decryptData(student.firstNameEncrypted),
     }));
 
     res.json(decryptedStudents);
@@ -43,9 +43,8 @@ export const createStudent = async (req: Request, res: Response) => {
     const birthDateFormatted = new Date(birthDate);
 
     // Encrypt first name
-    const { encrypted: encryptedFirstName, iv: firstNameIv } =
-      encryptData(firstName);
-    const firstNameHash = hashForIndex(firstName); // Hash for lookup
+    const encryptedFirstName = encryptData(firstName);
+    const firstNameHash = hashData(firstName); // Hash for lookup
 
     const result = await prisma.$transaction(async (tx) => {
       let contactPerson = null;
@@ -60,8 +59,7 @@ export const createStudent = async (req: Request, res: Response) => {
       // Create the student and asign the contact person id if applies
       const student = await tx.student.create({
         data: {
-          firstName: encryptedFirstName, // Store encrypted value
-          firstNameIv, // Store IV
+          firstNameEncrypted: encryptedFirstName, // Store encrypted value
           firstNameHash, // Store hash for lookup
           lastName,
           birthDate: birthDateFormatted,
@@ -112,10 +110,15 @@ export const updateStudent = async (req: Request, res: Response) => {
       bus,
     } = req.body;
 
+    // Encrypt and hash the firstName
+    const encryptedFirstName = encryptData(firstName);
+    const firstNameHash = hashData(firstName);
+
     const updatedStudent = await prisma.student.update({
       where: { id: Number(id) },
       data: {
-        firstName,
+        firstNameEncrypted: encryptedFirstName, // Store encrypted value
+        firstNameHash, // Store hashed value for search
         lastName,
         birthDate,
         email,
@@ -152,10 +155,10 @@ export const deleteStudent = async (req: Request, res: Response) => {
 export const searchStudentByName = async (req: Request, res: Response) => {
   try {
     const { firstName } = req.query;
-    const hashedName = hashForIndex(firstName as string);
+    const hashedName = hashData(firstName as string);
 
     const students = await prisma.student.findMany({
-      where: { firstNameHash: hashedName }, //  Search by hash
+      where: { firstNameHash: hashedName }, // Search by hash
     });
 
     res.json(students);
