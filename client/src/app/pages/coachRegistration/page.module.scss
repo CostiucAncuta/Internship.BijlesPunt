@@ -80,7 +80,8 @@
         flex-direction: column;
         .registration-form__level {
           height: auto;
-          padding-bottom: 60px;
+          display: flex;
+          flex-direction: column;
           .registration-form__heading {
             padding: 10px 40px 5px;
             font-size: 26px;
@@ -90,11 +91,13 @@
             flex-direction: row;
             flex-wrap: wrap;
             gap: 2px;
+            // overflow: visible;
             .registration-form__field {
               padding: 4px 40px;
               display: flex;
               flex-direction: column;
               width: 250px;
+              // position: relative;
               .registration-form__label {
                 font-size: 18px;
                 font-weight: 600;
@@ -102,8 +105,9 @@
               }
 
               .registration-form__input {
+                position: relative;
                 font-family: "Cuprum", sans-serif;
-                height: 40px;
+                min-height: 40px;
                 font-size: 22px;
                 color: #f9f9f9;
                 background-color: $orange-color;
@@ -111,6 +115,8 @@
                 border-bottom: 1px solid #f9f9f9;
                 outline: none;
                 width: 100%;
+                display: flex;
+                flex-wrap: wrap;
               }
 
               .registration-form__input::placeholder {
@@ -131,8 +137,27 @@
               }
             }
           }
+          .registration-form__buttons {
+            display: flex;
+            gap: 16px;
+            margin: 10px 0 0 40px;
+            .registration-form__small-btn {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 8px;
+              border: none;
+              border-radius: 8px;
+              cursor: pointer;
+              background-color: #f9f9f9a9;
+              &:hover {
+                background-color: #f9f9f9;
+              }
+            }
+          }
         }
         .registration-form__contact-info {
+          // margin-top: 60px;
           .registration-form__heading {
             padding: 10px 40px 5px;
             font-size: 26px;

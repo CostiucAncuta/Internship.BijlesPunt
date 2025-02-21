@@ -4,6 +4,8 @@ import { useState, useRef, useEffect } from "react";
 import Select from "react-select";
 import Vakken from "react-select";
 import styles from "./page.module.scss";
+import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
+import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
 
 const levels = [
   { value: "Alle niveaus", label: "Alle niveaus" },
@@ -43,10 +45,9 @@ const customStyles = {
   control: (provided) => ({
     ...provided,
     fontFamily: "Cuprum, sans-serif",
-    height: "40px",
     fontSize: "22px",
     color: "#f9f9f9",
-    backgroundColor: "#FF9900", // Встановіть ваш $orange-color
+    backgroundColor: "#FF9900",
     border: "none",
     borderBottom: "1px solid #f9f9f9",
     borderRadius: "none",
@@ -75,7 +76,7 @@ const customStyles = {
   }),
   multiValue: (provided) => ({
     ...provided,
-    backgroundColor: "#3A6379", // Встановіть ваш $orange-color
+    backgroundColor: "#3A6379",
     color: "#f9f9f9",
   }),
   multiValueLabel: (provided) => ({
@@ -95,6 +96,8 @@ const customStyles = {
     backgroundColor: "#f9f9f9",
     color: "#3C4858",
     fontSize: "18px",
+    position: "relative",
+    zIndex: 1,
   }),
   menuList: (provided) => ({
     ...provided,
@@ -211,11 +214,16 @@ export default function CoachRegistration() {
                   >
                     Vak
                   </label>
+
                   <Vakken
                     id="vak"
                     className={styles["registration-form__input"]}
                     options={subjects}
                     isMulti
+                    styles={{
+                      menuPortal: base => ({ ...base, zIndex: 9999 }),
+                    }}
+                    menuPortalTarget={document.body}
                     styles={customStyles}
                     placeholder="--Kies een vak--"
                   />
@@ -232,10 +240,22 @@ export default function CoachRegistration() {
                     className={styles["registration-form__input"]}
                     options={levels}
                     isMulti
+                    styles={{
+                      menuPortal: base => ({ ...base, zIndex: 9999 }),
+                    }}
+                    menuPortalTarget={document.body}
                     styles={customStyles}
                     placeholder="--Kies een niveau--"
                   />
                 </div>
+              </div>
+              <div className={styles["registration-form__buttons"]}>
+                <button className={styles["registration-form__small-btn"]}>
+                  <AddButtonIcon size={18} fill="#FF9900" />
+                </button>
+                <button className={styles["registration-form__small-btn"]}>
+                  <TrashBinIcon size={18} fill="#FF9900" />
+                </button>
               </div>
             </div>
             <div className={styles["registration-form__contact-info"]}>
