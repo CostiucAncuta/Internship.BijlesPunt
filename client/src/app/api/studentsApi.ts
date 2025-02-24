@@ -40,6 +40,26 @@ export const getStudent = async () => {
     throw error;
   }
 };
+
+export const searchStudent = async (firstName: string) => {
+  try {
+    const response = await fetch(
+      `http://localhost:4000/students/search?firstName=${encodeURIComponent(
+        firstName
+      )}`
+    );
+
+    if (!response.ok) {
+      throw new Error("Error searching for student");
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Search student error:", error);
+    throw error;
+  }
+};
+
 //TODO: API update
 // export const updateStudent = async (id: any, studentData: any) => {
 //   try {

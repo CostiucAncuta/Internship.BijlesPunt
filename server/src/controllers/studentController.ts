@@ -2,17 +2,42 @@ import prisma from "../config/prisma";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
 
+// Helper function to handle encryption and hashing for each field
+const encryptAndHash = (field: string) => {
+  const encrypted = encryptData(field);
+  const hashed = hashData(field);
+  return { encrypted, hashed };
+};
+
 export const getStudents = async (req: Request, res: Response) => {
   try {
     const students = await prisma.student.findMany();
 
-    // Decrypt first name before sending response
-    const decryptedStudents = students.map((student) => ({
-      ...student,
-      firstName: decryptData(student.firstNameEncrypted),
-    }));
+    // Decrypt data before sending response
+    const processedStudents = students.map((student) => {
+      const decryptFirstName = decryptData(student.firstNameEncrypted);
+      const decryptLastName = decryptData(student.lastNameEncrypted);
+      const decryptEmail = student.emailEncrypted
+        ? decryptData(student.emailEncrypted)
+        : null;
+      const decryptPhoneNumber = student.phoneNumberEncrypted
+        ? decryptData(student.phoneNumberEncrypted)
+        : null;
+      const decryptStreet = decryptData(student.streetEncrypted);
+      const decryptHouseNumber = decryptData(student.houseNumberEncrypted);
 
-    res.json(decryptedStudents);
+      return {
+        ...student,
+        firstName: decryptFirstName,
+        lastName: decryptLastName,
+        email: decryptEmail,
+        phoneNumber: decryptPhoneNumber,
+        street: decryptStreet,
+        houseNumber: decryptHouseNumber,
+      };
+    });
+
+    res.json(processedStudents);
   } catch (error) {
     console.log(error);
     res.status(500).json({ error: "Error getting students." });
@@ -42,11 +67,20 @@ export const createStudent = async (req: Request, res: Response) => {
 
     const birthDateFormatted = new Date(birthDate);
 
-    // Encrypt first name
-    const encryptedFirstName = encryptData(firstName);
+    // Encrypt and hash sensitive fields
+    const { encrypted: encryptedFirstName, hashed: firstNameHash } =
+      encryptAndHash(firstName);
     console.log("Encrypted First Name:", encryptedFirstName);
-
-    const firstNameHash = hashData(firstName); // Hash for lookup
+    const { encrypted: encryptedLastName, hashed: lastNameHash } =
+      encryptAndHash(lastName);
+    const { encrypted: encryptedEmail, hashed: emailHash } =
+      encryptAndHash(email);
+    const { encrypted: encryptedPhoneNumber, hashed: phoneNumberHash } =
+      encryptAndHash(phoneNumber);
+    const { encrypted: encryptedStreet, hashed: streetHash } =
+      encryptAndHash(street);
+    const { encrypted: encryptedHouseNumber, hashed: houseNumberHash } =
+      encryptAndHash(houseNumber);
 
     const result = await prisma.$transaction(async (tx) => {
       let contactPerson = null;
@@ -63,18 +97,23 @@ export const createStudent = async (req: Request, res: Response) => {
         data: {
           firstNameEncrypted: encryptedFirstName, // Store encrypted value
           firstNameHash, // Store hash for lookup
-          lastName,
+          lastNameEncrypted: encryptedLastName,
+          lastNameHash,
           birthDate: birthDateFormatted,
-          email,
-          phoneNumber,
+          emailEncrypted: encryptedEmail,
+          emailHash,
+          phoneNumberEncrypted: encryptedPhoneNumber,
+          phoneNumberHash,
           school,
           studyYear,
           studyField,
           notes,
           postalCode,
           city,
-          street,
-          houseNumber,
+          streetEncrypted: encryptedStreet,
+          streetHash,
+          houseNumberEncrypted: encryptedHouseNumber,
+          houseNumberHash,
           bus,
           contactPersonId: contactPerson
             ? contactPerson.id
@@ -112,31 +151,47 @@ export const updateStudent = async (req: Request, res: Response) => {
       bus,
     } = req.body;
 
-    // Encrypt and hash the firstName
-    const encryptedFirstName = encryptData(firstName);
-    const firstNameHash = hashData(firstName);
+    // Encrypt and hash the sensitive fields
+    const { encrypted: encryptedFirstName, hashed: firstNameHash } =
+      encryptAndHash(firstName);
+    const { encrypted: encryptedLastName, hashed: lastNameHash } =
+      encryptAndHash(lastName);
+    const { encrypted: encryptedEmail, hashed: emailHash } =
+      encryptAndHash(email);
+    const { encrypted: encryptedPhoneNumber, hashed: phoneNumberHash } =
+      encryptAndHash(phoneNumber);
+    const { encrypted: encryptedStreet, hashed: streetHash } =
+      encryptAndHash(street);
+    const { encrypted: encryptedHouseNumber, hashed: houseNumberHash } =
+      encryptAndHash(houseNumber);
 
     const updatedStudent = await prisma.student.update({
       where: { id: Number(id) },
       data: {
-        firstNameEncrypted: encryptedFirstName, // Store encrypted value
-        firstNameHash, // Store hashed value for search
-        lastName,
+        firstNameEncrypted: encryptedFirstName,
+        firstNameHash,
+        lastNameEncrypted: encryptedLastName,
+        lastNameHash,
         birthDate,
-        email,
-        phoneNumber,
+        emailEncrypted: encryptedEmail,
+        emailHash,
+        phoneNumberEncrypted: encryptedPhoneNumber,
+        phoneNumberHash,
         school,
         studyYear,
         studyField,
         notes,
         postalCode,
         city,
-        street,
-        houseNumber,
+        streetEncrypted: encryptedStreet,
+        streetHash,
+        houseNumberEncrypted: encryptedHouseNumber,
+        houseNumberHash,
         bus,
         updatedAt: new Date(),
       },
     });
+
     res.status(200).json(updatedStudent);
   } catch (error) {
     console.error(error);
@@ -157,11 +212,22 @@ export const deleteStudent = async (req: Request, res: Response) => {
 export const searchStudentByName = async (req: Request, res: Response) => {
   try {
     const { firstName } = req.query;
+    if (!firstName) {
+      return res
+        .status(400)
+        .json({ error: "First name is required for search." });
+    }
+
     const hashedName = hashData(firstName as string);
+    console.log("Hashed Name for search:", hashedName);
 
     const students = await prisma.student.findMany({
-      where: { firstNameHash: hashedName }, // Search by hash
+      where: { firstNameHash: hashedName },
     });
+
+    if (students.length === 0) {
+      return res.status(404).json({ message: "No students found." });
+    }
 
     res.json(students);
   } catch (error) {

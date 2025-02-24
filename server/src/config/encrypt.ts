@@ -44,5 +44,9 @@ export function decryptData(encryptedData: string): string {
 
 // Hashes data using SHA-256 (for searching)
 export function hashData(data: string): string {
-  return crypto.createHash("sha256").update(data).digest("hex");
+  const hashedValue = crypto.createHash("sha256").update(data).digest("hex");
+
+  console.log(`hashData() - Input: ${data}, Hashed Output: ${hashedValue}`);
+
+  return hashedValue;
 }

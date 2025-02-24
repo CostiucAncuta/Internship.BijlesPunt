@@ -8,44 +8,55 @@ datasource db {
 }
 
 model Student {
-  id         Int      @id @default(autoincrement())
-  firstNameEncrypted      String // Store encrypted first name
-  firstNameHash  String  @unique // Store hash for lookup
-  lastName   String
-  birthDate  DateTime 	@db.Date
-  school     String
-  studyYear  String
-  studyField String
-  notes      String?
-  email      String?
-  phoneNumber String? 
+  id                      Int       @id @default(autoincrement())
+  firstNameEncrypted      String            // Store encrypted first name
+  firstNameHash           String    @unique // Store hash for lookup
+  lastNameEncrypted       String
+  lastNameHash            String    @unique
+  birthDate               DateTime 	@db.Date
+  school                  String
+  studyYear               String
+  studyField              String
+  notes                   String?
+  emailEncrypted          String?
+  emailHash               String?
+  phoneNumberEncrypted    String? 
+  phoneNumberHash         String?  
 
-  street      String
-  houseNumber String
-  bus         String?
-  postalCode  String
-  city        String
+  streetEncrypted         String
+  streetHash              String   @unique 
+  houseNumberEncrypted    String
+  houseNumberHash         String   @unique 
+  bus                     String?
+  postalCode              String
+  city                    String
 
 
 contactPerson   ContactPerson? @relation(fields: [contactPersonId], references: [id])
 contactPersonId Int?
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 
 }
 
 model ContactPerson {
-  id                Int     @id @default(autoincrement())
-  firstName         String
-  lastName          String
-  email             String 
-  phoneNumber       String  
-  street            String
-  houseNumber       String
-  bus               String?
-  postalCode        String
-  city              String
+  id                     Int     @id @default(autoincrement())
+  firstNameEncrypted     String
+  firstNameHash          String  @unique
+  lastNameEncrypted      String
+  lastNameHash           String  @unique
+  emailEncrypted         String 
+  emailHash              String 
+  phoneNumberEncrypted   String  
+  phoneNumberHash        String 
+  streetEncrypted        String
+  streetHash             String   @unique 
+  houseNumberEncrypted   String
+  houseNumberHash        String   @unique 
+  bus                    String?
+  postalCode             String
+  city                   String
 
   students    Student[]
 
