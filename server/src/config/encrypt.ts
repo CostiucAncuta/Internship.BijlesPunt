@@ -4,19 +4,42 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-const secret = new Secret(process.env.FERNET_SECRET!);
+const secretKey = process.env.FERNET_SECRET;
+
+if (!secretKey) {
+  throw new Error("FERNET_SECRET is not defined in the environment variables.");
+}
+
+const secret = new Secret(secretKey);
 
 // Encrypts data using Fernet
 export function encryptData(data: string): string {
-  const token = new Token({ secret, time: Date.now(), iv: undefined });
+  const token = new Token({ secret, time: Date.now() });
   return token.encode(data);
 }
 
-// Decryption data using Fernet
+// Decrypts data using Fernet
 export function decryptData(encryptedData: string): string {
-  const token = new Token({ secret, token: encryptedData, ttl: 0 });
+  try {
+    if (!encryptedData) {
+      throw new Error("No encrypted data provided.");
+    }
+    console.log("Decrypting:", encryptedData); // Debugging
 
-  return token.decode();
+    const token = new Token({
+      secret,
+      token: encryptedData,
+      ttl: 0, // Token never expires
+    });
+
+    const decryptedValue = token.decode();
+    console.log("Decrypted value:", decryptedValue); // Debugging
+
+    return decryptedValue;
+  } catch (error) {
+    console.error("Decryption error:", error);
+    return "Decryption Failed"; // Handle errors gracefully
+  }
 }
 
 // Hashes data using SHA-256 (for searching)

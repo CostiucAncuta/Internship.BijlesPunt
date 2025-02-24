@@ -44,6 +44,8 @@ export const createStudent = async (req: Request, res: Response) => {
 
     // Encrypt first name
     const encryptedFirstName = encryptData(firstName);
+    console.log("Encrypted First Name:", encryptedFirstName);
+
     const firstNameHash = hashData(firstName); // Hash for lookup
 
     const result = await prisma.$transaction(async (tx) => {

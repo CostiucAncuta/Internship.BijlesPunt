@@ -26,5 +26,39 @@ export const createStudent = async (
 };
 
 //TODO: API get
+
+export const getStudent = async () => {
+  try {
+    const response = await fetch("http://localhost:4000/students/all");
+
+    if (!response.ok) {
+      throw new Error("Error fetching students");
+    }
+    return await response.json();
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+};
 //TODO: API update
+// export const updateStudent = async (id: any, studentData: any) => {
+//   try {
+//     const response = await fetch(
+//       `http://localhost:4000/students/update/${id}`,
+//       {
+//         method: "PUT",
+//         headers: { "Content-Type": "application/json" },
+//         body: JSON.stringify(studentData),
+//       }
+//     );
+
+//     if (!response.ok) {
+//       throw new Error("Error updating student");
+//     }
+//     return await response.json();
+//   } catch (error) {
+//     console.log(error);
+//     throw error;
+//   }
+// };
 //TODO: API delete
