@@ -3,7 +3,7 @@ export const createStudent = async (
   studentData: any,
   contactPersonId?: number
 ) => {
-  console.log("Data to send:", studentData); // Verify that the sent data is accurated
+  // console.log("Data to send:", studentData); // Verify that the sent data is accurated
 
   try {
     const response = await fetch("http://localhost:4000/students/add", {
@@ -12,7 +12,7 @@ export const createStudent = async (
       body: JSON.stringify({ ...studentData, contactPersonId }),
     });
 
-    console.log("API response:", response);
+    // console.log("API response:", response);
 
     if (response.ok) {
       const result = await response.json();

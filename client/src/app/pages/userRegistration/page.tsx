@@ -57,7 +57,7 @@ export default function UserRegistration() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    console.log("Form data being sent:", formData);
+    // console.log("Form data being sent:", formData);
 
     if (
       !showContactPerson &&
