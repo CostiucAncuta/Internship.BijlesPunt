@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
 export default function UserRegistration() {
+  const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [formData, setFormData] = useState({
@@ -66,12 +68,19 @@ export default function UserRegistration() {
       alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
       return; // Stop the submission
     }
+    try {
+      if (showContactPerson) {
+        const contactPersonId = await createContactPerson(
+          formData.contactPerson
+        );
+        await createStudent(formData.student, contactPersonId);
+      } else {
+        await createStudent(formData.student);
+      }
 
-    if (showContactPerson) {
-      const contactPersonId = await createContactPerson(formData.contactPerson);
-      await createStudent(formData.student, contactPersonId);
-    } else {
-      await createStudent(formData.student);
+      router.push("/");
+    } catch (error) {
+      console.error("Error submitting the form:", error);
     }
   };
 
