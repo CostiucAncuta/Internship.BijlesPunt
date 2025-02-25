@@ -2,14 +2,14 @@ import prisma from "../config/prisma";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
 
-const encryptAndHash = (field: string | undefined) => {
-  if (!field) return { encrypted: null, hashed: null }; // Handles missing fields
+// Helper function to handle encryption and hashing for each field
+const encryptAndHash = (field: string) => {
   const encrypted = encryptData(field);
   const hashed = hashData(field);
   return { encrypted, hashed };
 };
 
-export const getContactPersons = async (req: Request, res: Response) => {
+export const getContactPerson = async (req: Request, res: Response) => {
   try {
     const contactPersons = await prisma.contactPerson.findMany();
 

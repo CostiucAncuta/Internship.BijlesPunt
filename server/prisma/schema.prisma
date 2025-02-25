@@ -10,9 +10,9 @@ datasource db {
 model Student {
   id                      Int       @id @default(autoincrement())
   firstNameEncrypted      String            // Store encrypted first name
-  firstNameHash           String    @unique // Store hash for lookup
+  firstNameHash           String           // Store hash for lookup
   lastNameEncrypted       String
-  lastNameHash            String    @unique
+  lastNameHash            String   
   birthDate               DateTime 	@db.Date
   school                  String
   studyYear               String
@@ -24,9 +24,9 @@ model Student {
   phoneNumberHash         String?  
 
   streetEncrypted         String
-  streetHash              String   @unique 
+  streetHash              String   
   houseNumberEncrypted    String
-  houseNumberHash         String   @unique 
+  houseNumberHash         String    
   bus                     String?
   postalCode              String
   city                    String
