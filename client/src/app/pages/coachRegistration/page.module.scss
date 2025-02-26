@@ -91,49 +91,59 @@
             flex-direction: row;
             flex-wrap: wrap;
             gap: 2px;
-            // overflow: visible;
+            .registration-form__label {
+              font-size: 18px;
+              font-weight: 600;
+              padding-bottom: 5px;
+              margin-left: 40px;
+            }
             .registration-form__field {
-              padding: 4px 40px;
               display: flex;
-              flex-direction: column;
-              width: 250px;
-              // position: relative;
-              .registration-form__label {
-                font-size: 18px;
-                font-weight: 600;
-                padding-bottom: 5px;
-              }
-
-              .registration-form__input {
-                position: relative;
-                font-family: "Cuprum", sans-serif;
-                min-height: 40px;
-                font-size: 22px;
-                color: #f9f9f9;
-                background-color: $orange-color;
-                border: none;
-                border-bottom: 1px solid #f9f9f9;
-                outline: none;
-                width: 100%;
+              flex-direction: row;
+              margin-left: 40px;
+              width: 100%;
+              gap: 80px;
+              .registration-form__field-select {
                 display: flex;
-                flex-wrap: wrap;
-              }
+                flex-direction: column;
+                justify-content: space-between;
+                .registration-form__label {
+                  font-size: 18px;
+                  font-weight: 600;
+                  margin-left: 0px;
+                }
+                .registration-form__input {
+                  position: relative;
+                  font-family: "Cuprum", sans-serif;
+                  min-height: 40px;
+                  font-size: 22px;
+                  color: #f9f9f9;
+                  background-color: $orange-color;
+                  border: none;
+                  border-bottom: 1px solid #f9f9f9;
+                  outline: none;
+                  width: 250px;
+                  display: flex;
+                  flex-wrap: wrap;
+                  margin-bottom: 10px;
+                }
 
-              .registration-form__input::placeholder {
-                color: #f5f5f5;
-                opacity: 0.5;
-              }
+                .registration-form__input::placeholder {
+                  color: #f5f5f5;
+                  opacity: 0.5;
+                }
 
-              .registration-form__input:focus {
-                color: $blue-color;
-                font-size: 18px;
-                background-color: #ffffff;
-                border-bottom: 2px solid $blue-color;
-              }
+                .registration-form__input:focus {
+                  color: $blue-color;
+                  font-size: 18px;
+                  background-color: #ffffff;
+                  border-bottom: 2px solid $blue-color;
+                }
 
-              .registration-form__input option:checked {
-                color: #f9f9f9;
-                background-color: $orange-color;
+                .registration-form__input option:checked {
+                  color: #f9f9f9;
+                  background-color: $orange-color;
+                }
               }
             }
           }
@@ -157,7 +167,6 @@
           }
         }
         .registration-form__contact-info {
-          // margin-top: 60px;
           .registration-form__heading {
             padding: 10px 40px 5px;
             font-size: 26px;
@@ -330,28 +339,41 @@
       .registration-form__right-side {
         width: 100%;
         .registration-form__right-content {
-          .registration-form__contact {
-            .registration-form__field {
-              width: 280px;
-            }
-          }
-          .registration-form__field {
-            .registration-form__input {
-              width: 280px;
-            }
-          }
-          .registration-form__address {
-            width: 100%;
-            .registration-form__field {
-              width: 280px;
-            }
-            .registration-form__house-flat {
-              display: flex;
-              flex-direction: row;
-              flex-wrap: wrap;
-              gap: 2px;
+          .registration-form__level {
+            .registration-form__right-education {
               .registration-form__field {
-                width: 100px;
+                .registration-form__field-select {
+                  .registration-form__input {
+                    width: 280px;
+                  }
+                }
+              }
+            }
+          }
+          .registration-form__contact-info {
+            .registration-form__contact {
+              .registration-form__field {
+                width: 280px;
+              }
+            }
+            .registration-form__field {
+              .registration-form__input {
+                width: 280px;
+              }
+            }
+            .registration-form__address {
+              width: 100%;
+              .registration-form__field {
+                width: 280px;
+              }
+              .registration-form__house-flat {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 2px;
+                .registration-form__field {
+                  width: 100px;
+                }
               }
             }
           }
@@ -369,39 +391,45 @@
       flex-direction: column;
       .registration-form__left-side {
         width: 100%;
-        .registration-form__left-content {
-          .registration-form__field {
-            width: 320px;
-          }
-          .registration-form__textarea {
-            margin-bottom: 30px;
-            .registration-form__input {
-              width: 320px;
-            }
-          }
+        .registration-form__field {
+          width: 320px;
         }
       }
       .registration-form__right-side {
         width: 100%;
         .registration-form__right-content {
-          .registration-form__contact {
-            .registration-form__field {
-              width: 320px;
-            }
-          }
-          .registration-form__field {
-            .registration-form__input {
-              width: 320px;
-            }
-          }
-          .registration-form__address {
-            width: 100%;
-            .registration-form__field {
-              width: 320px;
-            }
-            .registration-form__house-flat {
+          .registration-form__level {
+            .registration-form__right-education {
+              display: flex;
+              flex-direction: column;
               .registration-form__field {
-                width: 118px;
+                display: flex;
+                flex-direction: column;
+                width: 320px;
+                gap: 0px;
+                .registration-form__field-select {
+                  .registration-form__input {
+                    width: 320px;
+                  }
+                }
+              }
+            }
+          }
+          .registration-form__contact-info {
+            .registration-form__contact {
+              .registration-form__field {
+                width: 320px;
+              }
+            }
+            .registration-form__address {
+              width: 100%;
+              .registration-form__field {
+                width: 320px;
+              }
+              .registration-form__house-flat {
+                .registration-form__field {
+                  width: 118px;
+                }
               }
             }
           }

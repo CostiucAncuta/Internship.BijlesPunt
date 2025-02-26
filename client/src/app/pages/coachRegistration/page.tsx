@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect } from "react";
 import Select from "react-select";
-import Vakken from "react-select";
 import styles from "./page.module.scss";
 import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
 import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
@@ -101,11 +100,12 @@ const customStyles = {
   }),
   menuList: (provided) => ({
     ...provided,
-    padding: 0, // Змініть padding для списку
+    padding: 0,
   }),
 };
 
 export default function CoachRegistration() {
+  const [inputs, setInputs] = useState([{ id: 1 }]);
   const birthdateRef = useRef(null);
 
   useEffect(() => {
@@ -114,6 +114,16 @@ export default function CoachRegistration() {
       birthdateRef.current.max = today;
     }
   }, []);
+
+  const addInput = () => {
+    setInputs([...inputs, { id: inputs.length + 1 }]);
+  };
+
+  const removeInput = () => {
+    if (inputs.length > 1) {
+      setInputs(inputs.slice(0, -1));
+    }
+  };
 
   return (
     <div className={styles.page}>
@@ -207,53 +217,65 @@ export default function CoachRegistration() {
             <div className={styles["registration-form__level"]}>
               <h2 className={styles["registration-form__heading"]}>Vakken</h2>
               <div className={styles["registration-form__right-education"]}>
-                <div className={styles["registration-form__field"]}>
-                  <label
-                    className={styles["registration-form__label"]}
-                    htmlFor="vak"
+                {inputs.map((input) => (
+                  <div
+                    key={input.id}
+                    className={styles["registration-form__field"]}
                   >
-                    Vak
-                  </label>
-
-                  <Vakken
-                    id="vak"
-                    className={styles["registration-form__input"]}
-                    options={subjects}
-                    isMulti
-                    styles={{
-                      menuPortal: base => ({ ...base, zIndex: 9999 }),
-                    }}
-                    menuPortalTarget={document.body}
-                    styles={customStyles}
-                    placeholder="--Kies een vak--"
-                  />
-                </div>
-                <div className={styles["registration-form__field"]}>
-                  <label
-                    className={styles["registration-form__label"]}
-                    htmlFor="studiegebied"
-                  >
-                    Onderwijsniveau
-                  </label>
-                  <Select
-                    id="studiegebied"
-                    className={styles["registration-form__input"]}
-                    options={levels}
-                    isMulti
-                    styles={{
-                      menuPortal: base => ({ ...base, zIndex: 9999 }),
-                    }}
-                    menuPortalTarget={document.body}
-                    styles={customStyles}
-                    placeholder="--Kies een niveau--"
-                  />
-                </div>
+                    <div className={styles["registration-form__field-select"]}>
+                      <label
+                        className={styles["registration-form__label"]}
+                        htmlFor="vak"
+                      >
+                        Vak
+                      </label>
+                      <Select
+                        className={styles["registration-form__input"]}
+                        options={subjects}
+                        isMulti
+                        styles={{
+                          menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+                        }}
+                        menuPortalTarget={document.body}
+                        styles={customStyles}
+                        placeholder="--Kies een vak--"
+                      />
+                    </div>
+                    <div className={styles["registration-form__field-select"]}>
+                      <label
+                        className={styles["registration-form__label"]}
+                        htmlFor="studiegebied"
+                      >
+                        Onderwijsniveau
+                      </label>
+                      <Select
+                        className={styles["registration-form__input"]}
+                        options={levels}
+                        isMulti
+                        styles={{
+                          menuPortal: (base) => ({ ...base, zIndex: 9999 }),
+                        }}
+                        menuPortalTarget={document.body}
+                        styles={customStyles}
+                        placeholder="--Kies een niveau--"
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
               <div className={styles["registration-form__buttons"]}>
-                <button className={styles["registration-form__small-btn"]}>
+                <button
+                  className={styles["registration-form__small-btn"]}
+                  type="button"
+                  onClick={addInput}
+                >
                   <AddButtonIcon size={18} fill="#FF9900" />
                 </button>
-                <button className={styles["registration-form__small-btn"]}>
+                <button
+                  className={styles["registration-form__small-btn"]}
+                  type="button"
+                  onClick={removeInput}
+                >
                   <TrashBinIcon size={18} fill="#FF9900" />
                 </button>
               </div>
