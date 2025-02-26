@@ -42,6 +42,9 @@ export default function UserRegistration() {
     },
   });
 
+  // State to hold validation errors
+  const [errors, setErrors] = useState<{ student?: string }>({});
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -54,6 +57,23 @@ export default function UserRegistration() {
         [name]: value,
       },
     }));
+    // Clear validation error when user types
+    setErrors((prevErrors) => ({ ...prevErrors, student: "" }));
+  };
+
+  const validateForm = () => {
+    let validationErrors: { student?: string } = {};
+
+    if (
+      !showContactPerson &&
+      !formData.student.email &&
+      !formData.student.phoneNumber
+    ) {
+      validationErrors.student =
+        "E-mailadres van de student en Telefoonnummer zijn verplicht.";
+    }
+    setErrors(validationErrors);
+    return Object.keys(validationErrors).length === 0; // Returns true if no errors
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -61,13 +81,8 @@ export default function UserRegistration() {
 
     // console.log("Form data being sent:", formData);
 
-    if (
-      !showContactPerson &&
-      (!formData.student.email || !formData.student.phoneNumber)
-    ) {
-      alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
-      return; // Stop the submission
-    }
+    if (!validateForm()) return;
+
     try {
       if (showContactPerson) {
         const contactPersonId = await createContactPerson(
