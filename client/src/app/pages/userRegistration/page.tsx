@@ -40,7 +40,9 @@ export default function UserRegistration() {
     },
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
 
     setFormData((prevFormData) => ({
@@ -57,20 +59,40 @@ export default function UserRegistration() {
 
     console.log("Form data being sent:", formData);
 
-    if (formData.contactPerson) {
-      try {
-        await createContactPerson(formData.contactPerson);
-      } catch (error) {
-        console.log("Error while sending contact person data:", error);
-      }
+    if (
+      !showContactPerson &&
+      (!formData.student.email || !formData.student.phoneNumber)
+    ) {
+      alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
+      return; // Stop the submission
     }
 
-    try {
+    if (showContactPerson) {
+      const contactPersonId = await createContactPerson(formData.contactPerson);
+      await createStudent(formData.student, contactPersonId);
+    } else {
       await createStudent(formData.student);
-    } catch (error) {
-      console.log("Error while sending student data:", error);
     }
   };
+
+  useEffect(() => {
+    if (!showContactPerson) {
+      setFormData((prevFormData) => ({
+        ...prevFormData,
+        contactPerson: {
+          firstName: "",
+          lastName: "",
+          email: "",
+          phoneNumber: "",
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+        },
+      }));
+    }
+  }, [showContactPerson]);
 
   useEffect(() => {
     if (birthdateRef.current) {
@@ -206,6 +228,9 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="notities"
                 placeholder="Als u nog iets wilt toevoegen..."
+                name="notes"
+                value={formData.student.notes}
+                onChange={handleInputChange}
               ></textarea>
             </div>
           </div>
@@ -366,6 +391,7 @@ export default function UserRegistration() {
                 student={formData.student}
                 contactPerson={formData.contactPerson}
                 setFormData={setFormData}
+                onSubmit={onSubmit}
               />
             )}
           </div>

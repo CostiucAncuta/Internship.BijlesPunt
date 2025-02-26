@@ -8,8 +8,8 @@ import { FiMenu, FiX } from "react-icons/fi";
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const logo = "/images/logo_export.png";
 
+  const logo = "/images/logo_export.png";
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 768);

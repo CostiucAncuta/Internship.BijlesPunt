@@ -2,52 +2,134 @@ import prisma from "../config/prisma";
 import { Request, Response } from "express";
 
 export const getStudents = async (req: Request, res: Response) => {
-    try{
-        const students = await prisma.student.findMany();
-        res.json(students);
-    } catch (error) {
-        console.log(error);
-        res.status(500).json({ error: "Error getting students." });
-    }
-}
+  try {
+    const students = await prisma.student.findMany();
+    res.json(students);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ error: "Error getting students." });
+  }
+};
 
 export const createStudent = async (req: Request, res: Response) => {
-    try {
-        const { firstName, lastName, birthDate, email, phoneNumber, school, studyYear, studyField, notes, postalCode, city, street, houseNumber, bus } = req.body;
+  try {
+    const {
+      firstName,
+      lastName,
+      birthDate,
+      email,
+      phoneNumber,
+      school,
+      studyYear,
+      studyField,
+      notes,
+      postalCode,
+      city,
+      street,
+      houseNumber,
+      bus,
+      contactPersonId,
+      contactPersonData,
+    } = req.body;
 
-        const birthDateFormatted = new Date(birthDate);
-        const student = await prisma.student.create({
-            data: { firstName, lastName, birthDate: birthDateFormatted, email, phoneNumber, school, studyYear, studyField, notes, postalCode, city, street, houseNumber, bus },
+    const birthDateFormatted = new Date(birthDate);
+
+    const result = await prisma.$transaction(async (tx) => {
+      let contactPerson = null;
+
+      // Create the contact person if there is contact person data
+      if (contactPersonData) {
+        contactPerson = await tx.contactPerson.create({
+          data: contactPersonData,
         });
-        res.status(201).json(student);
-    } catch (error) {
-        console.log(error);
-        res.status(500).json({ error: "Error creating student." });
-    }
+      }
+
+      // Create the student and asign the contact person id if applies
+      const student = await tx.student.create({
+        data: {
+          firstName,
+          lastName,
+          birthDate: birthDateFormatted,
+          email,
+          phoneNumber,
+          school,
+          studyYear,
+          studyField,
+          notes,
+          postalCode,
+          city,
+          street,
+          houseNumber,
+          bus,
+          contactPersonId: contactPerson
+            ? contactPerson.id
+            : contactPersonId || null,
+        },
+      });
+
+      return student;
+    });
+
+    res.status(201).json(result);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error creating student." });
+  }
 };
 
 export const updateStudent = async (req: Request, res: Response) => {
-    try{
-        const { id } = req.params;
-        const { firstName, lastName, birthDate, email, phoneNumber, school, studyYear, studyField, notes, postalCode, city, street, houseNumber, bus } = req.body;
-        
-        const updatedStudent = await prisma.student.update({
-            where: { id: Number(id) },
-            data: { firstName, lastName, birthDate, email, phoneNumber, school, studyYear, studyField, notes, postalCode, city, street, houseNumber, bus, updatedAt: new Date() } 
-        });
-        res.status(200).json(updatedStudent);
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Error trying to update the data."})
-    }
-}
+  try {
+    const { id } = req.params;
+    const {
+      firstName,
+      lastName,
+      birthDate,
+      email,
+      phoneNumber,
+      school,
+      studyYear,
+      studyField,
+      notes,
+      postalCode,
+      city,
+      street,
+      houseNumber,
+      bus,
+    } = req.body;
+
+    const updatedStudent = await prisma.student.update({
+      where: { id: Number(id) },
+      data: {
+        firstName,
+        lastName,
+        birthDate,
+        email,
+        phoneNumber,
+        school,
+        studyYear,
+        studyField,
+        notes,
+        postalCode,
+        city,
+        street,
+        houseNumber,
+        bus,
+        updatedAt: new Date(),
+      },
+    });
+    res.status(200).json(updatedStudent);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error trying to update the data." });
+  }
+};
 
 export const deleteStudent = async (req: Request, res: Response) => {
-    try{
-        const { id } = req.params;
-        await prisma.student.delete({ where: { id: Number(id) } });
-        res.status(204).send();
-    } catch (error) {
-        res.status(500).json({ error: "Error deleting student."  })
-    }
-}
+  try {
+    const { id } = req.params;
+    await prisma.student.delete({ where: { id: Number(id) } });
+    res.status(204).send();
+  } catch (error) {
+    res.status(500).json({ error: "Error deleting student." });
+  }
+};
