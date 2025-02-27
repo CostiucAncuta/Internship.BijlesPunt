@@ -301,6 +301,17 @@ export default function UserRegistration() {
                   title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
                 />
               </div>
+              {errors.student && (
+                <p
+                  style={{
+                    color: "red",
+                    marginLeft: "40px",
+                    marginTop: "10px",
+                  }}
+                >
+                  {errors.student}
+                </p>
+              )}
             </div>
             <h3 className={styles["registration-form__subheading"]}>Adres</h3>
             <div className={styles["registration-form__address"]}>
