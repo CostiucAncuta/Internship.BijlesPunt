@@ -1,41 +1,101 @@
-import { Request, Response, NextFunction } from "express";
-import { body, validationResult } from "express-validator";
+const { body, validationResult } = require("express-validator");
+import type { Request, Response, NextFunction } from "express";
 
-// Validation rules for student registration
 export const validateStudent = [
-  body("firstName").trim().notEmpty().withMessage("Voornaam is verplicht."),
-  body("lastName").trim().notEmpty().withMessage("Naam is verplicht."),
-  body("birthDate")
-    .isISO8601()
-    .withMessage("Ongeldige geboortedatum. Gebruik het formaat YYYY-MM-DD."),
-  body("school").trim().notEmpty().withMessage("School is verplicht."),
-  body("studyYear").trim().notEmpty().withMessage("Studiejaar is verplicht."),
-  body("studyField")
-    .trim()
-    .notEmpty()
-    .withMessage("Studiegebied is verplicht."),
-  body("postalCode")
-    .trim()
-    .isPostalCode("BE")
-    .withMessage("Ongeldige postcode."),
+  body("firstName").trim().notEmpty(),
+  body("lastName").trim().notEmpty(),
+  body("birthDate").trim().notEmpty().isISO8601(),
+  body("school").trim().notEmpty(),
+  body("studyYear").trim().notEmpty(),
+  body("studyField").trim().notEmpty(),
+  body("notes").optional(),
   body("email")
+    .trim()
     .optional()
     .isEmail()
     .withMessage("Ongeldig e-mailadres.")
     .normalizeEmail(),
   body("phoneNumber")
+    .trim()
     .optional()
-    .matches(/^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$/)
-    .withMessage(
-      "Telefoonnummer moet het formaat + (landcode) XXX XXX XXX hebben."
-    ),
-
-  // Middleware to check for validation errors
-  (req: Request, res: Response, next: NextFunction) => {
-    const errors = validationResult(req);
-    if (!errors.isEmpty()) {
-      return res.status(400).json({ errors: errors.array() });
-    }
-    next();
-  },
+    .matches(/^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$/),
+  body("street").trim().notEmpty(),
+  body("houseNumber").trim().notEmpty(),
+  body("bus").trim().optional(),
+  body("city").trim().notEmpty(),
+  body("postalCode")
+    .trim()
+    .isPostalCode("BE")
+    .withMessage("Ongeldige postcode."),
 ];
+
+export const validateContactPerson = [
+  body("contactPersonData").custom((value: any, { req }: { req: Request }) => {
+    if (
+      req.body.showContactPerson &&
+      (!value || Object.keys(value).length === 0)
+    ) {
+      throw new Error();
+    }
+    return true;
+  }),
+
+  // Validate fields **only if the checkbox is checked**
+  body("contactPersonData.firstName")
+    .if(body("showcontactPerson").exists().notEmpty())
+    .trim()
+    .notEmpty(),
+  body("contactPersonData.lastName")
+    .if(body("showcontactPerson").exists().notEmpty())
+    .trim()
+    .notEmpty(),
+  body("contactPersonData.email")
+    .if(body("showcontactPerson").exists().notEmpty())
+    .trim()
+    .notEmpty()
+    .isEmail()
+    .withMessage("Ongeldig e-mailadres.")
+    .normalizeEmail(),
+  body("contactPersonData.phoneNumber")
+    .if(body("showcontactPerson").exists().notEmpty())
+    .trim()
+    .notEmpty()
+    .matches(/^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$/),
+  body("contactPersonData.street")
+    .if(body("showcontactPerson").exists().notEmpty())
+    .trim()
+    .notEmpty(),
+  body("contactPersonData.houseNumber")
+    .if(body("showcontactPerson").exists().notEmpty())
+    .trim()
+    .notEmpty(),
+  body("contactPersonData.bus").trim().optional(),
+  body("contactPersonData.postalCode")
+    .if(body("showcontactPerson").exists().notEmpty())
+    .trim()
+    .isPostalCode("BE")
+    .withMessage("Ongeldige postcode."),
+  body("contactPersonData.city")
+    .if(body("showcontactPerson").exists().notEmpty())
+    .trim()
+    .notEmpty(),
+];
+
+// Validation handler middleware
+
+export const handleValidationErrors = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    return res.status(400).json({
+      success: false,
+      errors: errors.array(),
+    });
+  }
+
+  next();
+};

@@ -1,6 +1,7 @@
 import prisma from "../config/prisma";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
+const { validationResult } = require("express-validator");
 
 // Helper function to handle encryption and hashing for each field
 const encryptAndHash = (field: string) => {
@@ -35,8 +36,19 @@ export const getContactPerson = async (req: Request, res: Response) => {
   }
 };
 
-export const createContactPerson = async (req: Request, res: Response) => {
+export const createContactPerson = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   try {
+    // Check for validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({
+        success: false,
+        errors: errors.array(),
+      });
+    }
     const {
       firstName,
       lastName,
@@ -83,10 +95,12 @@ export const createContactPerson = async (req: Request, res: Response) => {
       },
     });
 
-    res.status(201).json(contactPerson);
+    res.status(201).json({ success: true, data: contactPerson });
   } catch (error) {
-    console.log(error);
-    res.status(500).json({ error: "Error creating a contact person." });
+    console.log("Error creating contact person:", error);
+    res
+      .status(500)
+      .json({ success: false, error: "Error creating a contact person." });
   }
 };
 
@@ -157,9 +171,15 @@ export const updateContactPerson = async (req: Request, res: Response) => {
       data: updateData,
     });
 
-    res.status(200).json(updatedContactPerson);
+    res.status(200).json({
+      success: true,
+      data: updatedContactPerson,
+    });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Error updating contact person." });
+    console.error("Error updating contact person:", error);
+    res.status(500).json({
+      success: false,
+      error: "Error updating contact person.",
+    });
   }
 };

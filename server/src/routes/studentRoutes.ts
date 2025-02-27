@@ -5,12 +5,19 @@ import {
   deleteStudent,
   updateStudent,
 } from "../controllers/studentController";
-import { validateStudent } from "../middleware/validation";
+import {
+  validateStudent,
+  handleValidationErrors,
+} from "../middleware/validation";
 
 const router = Router();
 
 router.get("/all", getStudents);
-router.post("/add", validateStudent, createStudent);
+router.post(
+  "/add",
+  [...validateStudent, handleValidationErrors],
+  createStudent
+);
 router.put("/update", updateStudent);
 router.delete("/delete/:id", deleteStudent);
 
