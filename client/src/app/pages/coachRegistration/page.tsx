@@ -5,6 +5,7 @@ import Select from "react-select";
 import styles from "./page.module.scss";
 import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
 import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
+import { v4 as uuidv4 } from "uuid";
 
 const levels = [
   { value: "Alle niveaus", label: "Alle niveaus" },
@@ -105,8 +106,12 @@ const customStyles = {
 };
 
 export default function CoachRegistration() {
-  const [inputs, setInputs] = useState([{ id: 1 }]);
+  const [inputs, setInputs] = useState([
+    { id: uuidv4(), selectedOptions: [], filteredLevels: levels },
+  ]);
   const birthdateRef = useRef(null);
+  const [selectedOptions, setSelectedOptions] = useState([]);
+  const [filteredLevels, setFilteredLevels] = useState(levels);
 
   useEffect(() => {
     if (birthdateRef.current) {
@@ -116,13 +121,70 @@ export default function CoachRegistration() {
   }, []);
 
   const addInput = () => {
-    setInputs([...inputs, { id: inputs.length + 1 }]);
+    const uniqueInputs = [...new Set(inputs)];
+    setInputs([
+      ...uniqueInputs,
+      { id: uuidv4(), selectedOptions: [], filteredLevels: levels },
+    ]);
   };
 
-  const removeInput = () => {
+  const removeInput = (id) => {
+    console.log("Removing input with id:", id); // Додано для налагодження
     if (inputs.length > 1) {
-      setInputs(inputs.slice(0, -1));
+      const updatedInputs = inputs.filter((input) => input.id !== id);
+      setInputs(updatedInputs);
+      console.log("Updated inputs:", updatedInputs);
+    } else {
+      console.log("Cannot remove the last input field.");
     }
+  };
+
+  const handleChange = (id, selected) => {
+    setInputs(
+      inputs.map((input) => {
+        if (input.id === id) {
+          const newSelectedOptions = selected;
+
+          let newFilteredLevels = levels;
+          if (
+            newSelectedOptions?.some(
+              (option) => option.value === "Alle niveaus"
+            )
+          ) {
+            newFilteredLevels = [
+              { value: "Alle niveaus", label: "Alle niveaus" },
+            ];
+          } else if (
+            newSelectedOptions?.some(
+              (option) => option.value === "Lager: alle jaren"
+            )
+          ) {
+            newFilteredLevels = levels.filter(
+              (level) =>
+                !level.value.startsWith("Lager") ||
+                level.value === "Lager: alle jaren"
+            );
+          } else if (
+            newSelectedOptions?.some(
+              (option) => option.value === "Middelbaar: alle jaren"
+            )
+          ) {
+            newFilteredLevels = levels.filter(
+              (level) =>
+                !level.value.startsWith("Middelbaar") ||
+                level.value === "Middelbaar: alle jaren"
+            );
+          }
+
+          return {
+            ...input,
+            selectedOptions: newSelectedOptions,
+            filteredLevels: newFilteredLevels,
+          };
+        }
+        return input;
+      })
+    );
   };
 
   return (
@@ -232,7 +294,7 @@ export default function CoachRegistration() {
                       <Select
                         className={styles["registration-form__input"]}
                         options={subjects}
-                        isMulti
+                        isMulti={false}
                         styles={{
                           menuPortal: (base) => ({ ...base, zIndex: 9999 }),
                         }}
@@ -250,7 +312,11 @@ export default function CoachRegistration() {
                       </label>
                       <Select
                         className={styles["registration-form__input"]}
-                        options={levels}
+                        options={input.filteredLevels}
+                        value={input.selectedOptions}
+                        onChange={(selected) =>
+                          handleChange(input.id, selected)
+                        }
                         isMulti
                         styles={{
                           menuPortal: (base) => ({ ...base, zIndex: 9999 }),
@@ -271,13 +337,15 @@ export default function CoachRegistration() {
                 >
                   <AddButtonIcon size={18} fill="#FF9900" />
                 </button>
-                <button
-                  className={styles["registration-form__small-btn"]}
-                  type="button"
-                  onClick={removeInput}
-                >
-                  <TrashBinIcon size={18} fill="#FF9900" />
-                </button>
+                {inputs.length > 1 && (
+                  <button
+                    className={styles["registration-form__small-btn"]}
+                    type="button"
+                    onClick={() => removeInput(inputs[inputs.length - 1].id)} // Видаляє останній рядок
+                  >
+                    <TrashBinIcon size={18} fill="#FF9900" />
+                  </button>
+                )}
               </div>
             </div>
             <div className={styles["registration-form__contact-info"]}>
