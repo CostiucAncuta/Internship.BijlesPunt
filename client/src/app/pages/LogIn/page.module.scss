@@ -1,0 +1,70 @@
+@import "@/app/globals.scss";
+
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  .registration-form {
+    background-color: #f9f9f9;
+    width: 400px;
+    height: 310px;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    border-radius: 16px;
+    .registration-form__header {
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .registration-form__content {
+      margin-left: 40px;
+      margin-right: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      .registration-form__field {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 20px;
+        width: 100%;
+        .registration-form__label {
+          font-size: 18px;
+          margin-bottom: 5px;
+        }
+        .registration-form__input {
+          font-family: "Cuprum", sans-serif;
+          height: 36px;
+          font-size: 20px;
+          background-color: #f9f9f9;
+          border: none;
+          border-bottom: 1px solid $blue-color;
+          outline: none;
+          width: 100%;
+          color: $text-color;
+        }
+        .registration-form__input:focus {
+          border-bottom: 2px solid $orange-color;
+        }
+      }
+      .registration-form__button {
+        margin-top: 16px;
+        border-radius: 10px;
+        background-color: $orange-color;
+        color: #f9f9f9;
+        padding: 5px 10px;
+        font-family: "Cuprum", sans-serif;
+        text-transform: uppercase;
+        font-size: 18px;
+        width: 100px;
+        border: none;
+        cursor: pointer;
+        &:hover {
+            background-color: $blue-color;
+            color: $orange-color;
+        }
+      }
+    }
+  }
+}

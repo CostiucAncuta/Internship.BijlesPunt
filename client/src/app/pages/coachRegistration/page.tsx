@@ -9,8 +9,6 @@ import { v4 as uuidv4 } from "uuid";
 
 const levels = [
   { value: "Alle niveaus", label: "Alle niveaus" },
-  { value: "Lager: alle jaren", label: "Lager: alle jaren" },
-  { value: "Middelbaar: alle jaren", label: "Middelbaar: alle jaren" },
   {
     value: "Lager: 1ste en 2de leerjaar",
     label: "Lager: 1ste en 2de leerjaar",
@@ -154,26 +152,6 @@ export default function CoachRegistration() {
             newFilteredLevels = [
               { value: "Alle niveaus", label: "Alle niveaus" },
             ];
-          } else if (
-            newSelectedOptions?.some(
-              (option) => option.value === "Lager: alle jaren"
-            )
-          ) {
-            newFilteredLevels = levels.filter(
-              (level) =>
-                !level.value.startsWith("Lager") ||
-                level.value === "Lager: alle jaren"
-            );
-          } else if (
-            newSelectedOptions?.some(
-              (option) => option.value === "Middelbaar: alle jaren"
-            )
-          ) {
-            newFilteredLevels = levels.filter(
-              (level) =>
-                !level.value.startsWith("Middelbaar") ||
-                level.value === "Middelbaar: alle jaren"
-            );
           }
 
           return {
