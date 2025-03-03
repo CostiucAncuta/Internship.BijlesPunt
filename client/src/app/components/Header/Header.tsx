@@ -25,7 +25,12 @@ export default function Header() {
   }, []);
 
   const handleLogIn = () => {
+    setMenuOpen(false);
     router.push("/pages/LogIn");
+  };
+
+  const handleLinkClick = () => {
+    setMenuOpen(false);
   };
 
   return (
@@ -56,13 +61,13 @@ export default function Header() {
           menuOpen ? styles.open : ""
         }`}
       >
-        <a href="#" className={styles["header__link"]}>
+        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
           BijlesPunt
         </a>
-        <a href="#" className={styles["header__link"]}>
+        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
           Bijles Aanvragen
         </a>
-        <a href="#" className={styles["header__link"]}>
+        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
           Bijles Geven
         </a>
         <a
