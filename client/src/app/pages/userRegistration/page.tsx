@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
 export default function UserRegistration() {
+  const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [formData, setFormData] = useState({
@@ -40,6 +42,9 @@ export default function UserRegistration() {
     },
   });
 
+  // State to hold validation errors
+  const [errors, setErrors] = useState<{ student?: string }>({});
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -52,26 +57,45 @@ export default function UserRegistration() {
         [name]: value,
       },
     }));
+    // Clear validation error when user types
+    setErrors((prevErrors) => ({ ...prevErrors, student: "" }));
+  };
+
+  const validateForm = () => {
+    let validationErrors: { student?: string } = {};
+
+    if (
+      !showContactPerson &&
+      !formData.student.email &&
+      !formData.student.phoneNumber
+    ) {
+      validationErrors.student =
+        "E-mailadres van de student en Telefoonnummer zijn verplicht.";
+    }
+    setErrors(validationErrors);
+    return Object.keys(validationErrors).length === 0; // Returns true if no errors
   };
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    console.log("Form data being sent:", formData);
+    // console.log("Form data being sent:", formData);
 
-    if (
-      !showContactPerson &&
-      (!formData.student.email || !formData.student.phoneNumber)
-    ) {
-      alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
-      return; // Stop the submission
-    }
+    if (!validateForm()) return;
 
-    if (showContactPerson) {
-      const contactPersonId = await createContactPerson(formData.contactPerson);
-      await createStudent(formData.student, contactPersonId);
-    } else {
-      await createStudent(formData.student);
+    try {
+      if (showContactPerson) {
+        const contactPersonId = await createContactPerson(
+          formData.contactPerson
+        );
+        await createStudent(formData.student, contactPersonId);
+      } else {
+        await createStudent(formData.student);
+      }
+
+      router.push("/");
+    } catch (error) {
+      console.error("Error submitting the form:", error);
     }
   };
 
