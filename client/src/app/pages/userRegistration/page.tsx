@@ -11,6 +11,7 @@ export default function UserRegistration() {
   const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
+  const [backendValidationFailed, setBackendValidationFailed] = useState(false);
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -43,7 +44,7 @@ export default function UserRegistration() {
   });
 
   // State to hold validation errors
-  const [errors, setErrors] = useState<{ student?: string }>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -58,11 +59,18 @@ export default function UserRegistration() {
       },
     }));
     // Clear validation error when user types
-    setErrors((prevErrors) => ({ ...prevErrors, student: "" }));
+    // ✅ Clear only the specific field error
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+      delete updatedErrors[name]; // Remove error when user types
+      return updatedErrors;
+    });
+
+    setBackendValidationFailed(false);
   };
 
   const validateForm = () => {
-    let validationErrors: { student?: string } = {};
+    let validationErrors: Record<string, string> = {};
 
     if (
       !showContactPerson &&
@@ -71,6 +79,12 @@ export default function UserRegistration() {
     ) {
       validationErrors.student =
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
+    }
+    if (
+      !formData.student.postalCode ||
+      !/^\d{4}$/.test(formData.student.postalCode)
+    ) {
+      validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
     }
     setErrors(validationErrors);
     return Object.keys(validationErrors).length === 0; // Returns true if no errors
@@ -81,21 +95,43 @@ export default function UserRegistration() {
 
     // console.log("Form data being sent:", formData);
 
+    // Clear previous backend validation state
+    setBackendValidationFailed(false);
+
     if (!validateForm()) return;
 
     try {
+      let response;
       if (showContactPerson) {
         const contactPersonId = await createContactPerson(
           formData.contactPerson
         );
-        await createStudent(formData.student, contactPersonId);
+        response = await createStudent(formData.student, contactPersonId);
       } else {
-        await createStudent(formData.student);
+        response = await createStudent(formData.student);
       }
 
       router.push("/");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error submitting the form:", error);
+
+      // // Check if it's a validation error response from the backend
+      // if (error.response && error.response.data && error.response.data.errors) {
+      //   const backendErrors: Record<string, string> = {};
+
+      // If backend returns validation errors
+      if (error.response?.data?.errors) {
+        const backendErrors: Record<string, string> = {};
+
+        error.response.data.errors.forEach(
+          (err: { path: string; msg: string }) => {
+            backendErrors[err.path] = err.msg; // Store errors using field names
+          }
+        );
+
+        setErrors(backendErrors); // Update state with backend validation errors
+        setBackendValidationFailed(true); // Mark backend validation as failed
+      }
     }
   };
 
@@ -281,6 +317,7 @@ export default function UserRegistration() {
                   onChange={handleInputChange}
                   placeholder="Uw email"
                 />
+                {errors.email && <p style={{ color: "red" }}>{errors.email}</p>}
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
@@ -332,6 +369,9 @@ export default function UserRegistration() {
                   onChange={handleInputChange}
                   required
                 />
+                {errors.postalcode && (
+                  <p style={{ color: "red" }}>{errors.postalCode}</p>
+                )}
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
@@ -434,9 +474,19 @@ export default function UserRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
+              disabled={
+                Object.keys(errors).length > 0 || backendValidationFailed
+              } // Disable if errors exist
             >
               Registreren
             </button>
+
+            {/* Show a message if the button is disabled */}
+            {Object.keys(errors).length > 0 && (
+              <p style={{ color: "red", marginTop: "5px" }}>
+                Corrigeer de fouten voordat u zich registreert.
+              </p>
+            )}
           </div>
         </div>
       </form>

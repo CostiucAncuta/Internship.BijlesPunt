@@ -15,10 +15,7 @@ export const validateStudent = [
     .isEmail()
     .withMessage("Ongeldig e-mailadres.")
     .normalizeEmail(),
-  body("phoneNumber")
-    .trim()
-    .optional()
-    .matches(/^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$/),
+  body("phoneNumber").trim().optional(),
   body("street").trim().notEmpty(),
   body("houseNumber").trim().notEmpty(),
   body("bus").trim().optional(),
@@ -59,8 +56,7 @@ export const validateContactPerson = [
   body("contactPersonData.phoneNumber")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
-    .notEmpty()
-    .matches(/^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$/),
+    .notEmpty(),
   body("contactPersonData.street")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
