@@ -63,6 +63,7 @@ export const createStudent = async (req: Request, res: Response) => {
       bus,
       contactPersonId,
       contactPersonData,
+      showContactPerson, // Include this field
     } = req.body;
 
     const birthDateFormatted = new Date(birthDate);
@@ -81,12 +82,16 @@ export const createStudent = async (req: Request, res: Response) => {
       encryptAndHash(street);
     const { encrypted: encryptedHouseNumber, hashed: houseNumberHash } =
       encryptAndHash(houseNumber);
+    // Convert showContactPerson to a Boolean
+
+    const hasContactPerson =
+      showContactPerson === "true" || showContactPerson === "on";
 
     const result = await prisma.$transaction(async (tx) => {
       let contactPerson = null;
 
       // Create the contact person if there is contact person data
-      if (contactPersonData) {
+      if (hasContactPerson && contactPersonData) {
         contactPerson = await tx.contactPerson.create({
           data: contactPersonData,
         });
