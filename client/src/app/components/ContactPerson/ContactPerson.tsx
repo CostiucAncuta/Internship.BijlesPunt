@@ -3,6 +3,18 @@
 import { useState, useEffect } from "react";
 import "@/app/globals.scss";
 
+const formatPhoneNumber = (value: string) => {
+  let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
+
+  if (cleanValue.startsWith("+32") && cleanValue.length > 3) {
+    return cleanValue.replace(
+      /^(\+32)(\d{3})(\d{2})(\d{2})(\d{2})$/,
+      "$1 $2 $3 $4 $5"
+    );
+  }
+  return cleanValue;
+};
+
 export default function ContactPerson({
   contactPerson,
   setFormData,
@@ -42,12 +54,17 @@ export default function ContactPerson({
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    let formattedValue = value;
+
+    if (name === "phoneNumber") {
+      formattedValue = formatPhoneNumber(value);
+    }
 
     setFormData((prevFormData: any) => ({
       ...prevFormData,
       contactPerson: {
         ...prevFormData.contactPerson,
-        [name]: value,
+        [name]: formattedValue,
       },
     }));
   };
@@ -109,7 +126,7 @@ export default function ContactPerson({
               />
             </div>
             <div className="registration-form__field">
-              <label htmlFor="phone" className="registration-form__label">
+              <label className="registration-form__label" htmlFor="phone">
                 Telefoonnummer:
               </label>
               <input
@@ -120,8 +137,8 @@ export default function ContactPerson({
                 value={contactPerson.phoneNumber}
                 onChange={handleInputChange}
                 placeholder="+(landcode) XXX XXX XXX"
-                pattern="^\+[0-9]{1,3}[0-9]{3}[0-9]{3}[0-9]{3}$"
-                title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
+                pattern="^\+[0-9]{1,3}\s[0-9]{3}\s[0-9]{2}\s[0-9]{2}\s[0-9]{2}$"
+                title="Voer het nummer in het formaat +32 XXX XX XX XX in"
                 required
               />
             </div>
