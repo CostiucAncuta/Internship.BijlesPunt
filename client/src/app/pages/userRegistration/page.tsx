@@ -43,7 +43,7 @@ export default function UserRegistration() {
   });
 
   // State to hold validation errors
-  const [errors, setErrors] = useState<{ student?: string }>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -58,11 +58,15 @@ export default function UserRegistration() {
       },
     }));
     // Clear validation error when user types
-    setErrors((prevErrors) => ({ ...prevErrors, student: "" }));
+    setErrors((prevErrors) => {
+      const updateErrors = { ...prevErrors };
+      delete updateErrors[name];
+      return updateErrors;
+    });
   };
 
   const validateForm = () => {
-    let validationErrors: { student?: string } = {};
+    let validationErrors: Record<string, string> = {};
 
     if (
       !showContactPerson &&

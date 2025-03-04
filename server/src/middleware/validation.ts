@@ -10,7 +10,7 @@ export const validateStudent = [
   body("studyField").trim().notEmpty(),
   body("notes").optional(),
   body("email")
-    .if(body("showContactPerson").not().exists())
+    .if(({ req }: { req: Request }) => !req.body.showContactPerson)
     .trim()
     .notEmpty()
     .isEmail()
@@ -18,7 +18,7 @@ export const validateStudent = [
     .normalizeEmail(),
 
   body("phoneNumber")
-    .if(body("showContactPerson").not().exists())
+    .if(({ req }: { req: Request }) => !req.body.showContactPerson)
     .trim()
     .notEmpty(),
 
