@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
 export default function UserRegistration() {
+  const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [formData, setFormData] = useState({
@@ -40,38 +42,68 @@ export default function UserRegistration() {
     },
   });
 
+  // State to hold validation errors
+  const [errors, setErrors] = useState<{ student?: string }>({});
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    let formattedValue = value;
+
+    if (name === "phoneNumber") {
+      formattedValue = formatPhoneNumber(value);
+    }
 
     setFormData((prevFormData) => ({
       ...prevFormData,
       student: {
         ...prevFormData.student,
-        [name]: value,
+        [name]: formattedValue,
       },
     }));
+
+    setErrors((prevErrors) => ({ ...prevErrors, student: "" }));
   };
 
-  const onSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    console.log("Form data being sent:", formData);
+  const validateForm = () => {
+    let validationErrors: { student?: string } = {};
 
     if (
       !showContactPerson &&
-      (!formData.student.email || !formData.student.phoneNumber)
+      !formData.student.email &&
+      !formData.student.phoneNumber
     ) {
-      alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
-      return; // Stop the submission
+      validationErrors.student =
+        "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
+    setErrors(validationErrors);
+    return Object.keys(validationErrors).length === 0; // Returns true if no errors
+  };
 
-    if (showContactPerson) {
-      const contactPersonId = await createContactPerson(formData.contactPerson);
-      await createStudent(formData.student, contactPersonId);
-    } else {
-      await createStudent(formData.student);
+  const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+  
+    if (!validateForm()) return;
+  
+    try {
+      const studentData = {
+        ...formData.student,
+        phoneNumber: cleanPhoneNumber(formData.student.phoneNumber), // Тут очищаємо номер
+      };
+  
+      if (showContactPerson) {
+        const contactPersonId = await createContactPerson(formData.contactPerson);
+        await createStudent(studentData, contactPersonId);
+      } else {
+        await createStudent(studentData);
+      }
+  
+      router.push("/");
+    } catch (error) {
+      console.error("Error submitting the form:", error);
     }
   };
 
@@ -100,6 +132,21 @@ export default function UserRegistration() {
       birthdateRef.current.max = today;
     }
   }, []);
+
+  const formatPhoneNumber = (value: string) => {
+    // Видаляємо всі символи, крім цифр та "+"
+    let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
+
+    if (cleanValue.startsWith("+32") && cleanValue.length > 3) {
+      // Формат для бельгійського номера: +32 123 45 67 89
+      return cleanValue.replace(
+        /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
+        (_, p1, p2, p3, p4, p5) =>
+          [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
+      );
+    }
+    return cleanValue; // Якщо номер не +32 або не підходить, просто повертаємо як є
+  };
 
   return (
     <div className={styles.page}>
@@ -273,7 +320,7 @@ export default function UserRegistration() {
                   value={formData.student.phoneNumber}
                   onChange={handleInputChange}
                   placeholder="+(landcode) XXX XXX XXX"
-                  pattern="^\+[0-9]{1,3} [0-9]{3} [0-9]{3} [0-9]{3}$"
+                  pattern="^\+[0-9]{1,3}[0-9]{3}[0-9]{3}[0-9]{3}$"
                   title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
                 />
               </div>

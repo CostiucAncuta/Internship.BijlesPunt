@@ -3,25 +3,35 @@
 import { useState, useEffect } from "react";
 import styles from "./Header.module.scss";
 import Image from "next/image";
-import { FiMenu, FiX } from "react-icons/fi"; // Іконки для бургер-меню
+import { FiMenu, FiX } from "react-icons/fi";
+import { useRouter } from "next/navigation";
 
 export default function Header() {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   const logo = "/images/logo_export.png";
-  // Перевіряємо розмір екрану при завантаженні та зміні розміру
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 768);
-      if (window.innerWidth > 768) setMenuOpen(false); // Закриваємо меню на широких екранах
+      if (window.innerWidth > 768) setMenuOpen(false);
     };
 
-    handleResize(); // Викликаємо при завантаженні
+    handleResize();
     window.addEventListener("resize", handleResize);
 
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  const handleLogIn = () => {
+    setMenuOpen(false);
+    router.push("/pages/LogIn");
+  };
+
+  const handleLinkClick = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <header className={styles.header}>
@@ -51,14 +61,24 @@ export default function Header() {
           menuOpen ? styles.open : ""
         }`}
       >
-        <a href="#" className={styles["header__link"]}>
+        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
           BijlesPunt
         </a>
-        <a href="#" className={styles["header__link"]}>
+        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
           Bijles Aanvragen
         </a>
-        <a href="#" className={styles["header__link"]}>
+        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
           Bijles Geven
+        </a>
+        <a
+          className={styles["header__link-login"]}
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            handleLogIn();
+          }}
+        >
+          Inloggen
         </a>
       </nav>
     </header>
