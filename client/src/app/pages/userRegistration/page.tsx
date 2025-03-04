@@ -320,8 +320,6 @@ export default function UserRegistration() {
                   value={formData.student.phoneNumber}
                   onChange={handleInputChange}
                   placeholder="+(landcode) XXX XXX XXX"
-                  pattern="^\+[0-9]{1,3}[0-9]{3}[0-9]{3}[0-9]{3}$"
-                  title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
                 />
               </div>
             </div>
