@@ -164,6 +164,7 @@ export default function CoachRegistration() {
       })
     );
   };
+  
 
   return (
     <div className={styles.page}>
