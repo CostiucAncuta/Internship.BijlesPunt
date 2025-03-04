@@ -137,8 +137,6 @@ export default function ContactPerson({
                 value={contactPerson.phoneNumber}
                 onChange={handleInputChange}
                 placeholder="+(landcode) XXX XXX XXX"
-                pattern="^\+[0-9]{1,3}\s[0-9]{3}\s[0-9]{2}\s[0-9]{2}\s[0-9]{2}$"
-                title="Voer het nummer in het formaat +32 XXX XX XX XX in"
                 required
               />
             </div>
