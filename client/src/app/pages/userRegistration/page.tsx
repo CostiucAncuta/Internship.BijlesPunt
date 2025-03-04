@@ -49,12 +49,17 @@ export default function UserRegistration() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    let formattedValue = value;
+
+    if (name === "phoneNumber") {
+      formattedValue = formatPhoneNumber(value);
+    }
 
     setFormData((prevFormData) => ({
       ...prevFormData,
       student: {
         ...prevFormData.student,
-        [name]: value,
+        [name]: formattedValue,
       },
     }));
     // Clear validation error when user types
@@ -108,10 +113,10 @@ export default function UserRegistration() {
     return Object.keys(validationErrors).length === 0; // Returns true if no errors
   };
 
+  const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    // console.log("Form data being sent:", formData);
 
     // Clear previous backend validation state
     setBackendValidationFailed(false);
@@ -121,13 +126,18 @@ export default function UserRegistration() {
     try {
       let response;
 
+      const studentData = {
+        ...formData.student,
+        phoneNumber: cleanPhoneNumber(formData.student.phoneNumber), // Тут очищаємо номер
+      };
+
       if (showContactPerson) {
         const contactPersonId = await createContactPerson(
           formData.contactPerson
         );
-        response = await createStudent(formData.student, contactPersonId);
+        response = await createStudent(studentData, contactPersonId);
       } else {
-        response = await createStudent(formData.student);
+        response = await createStudent(studentData);
       }
 
       router.push("/");
@@ -174,6 +184,21 @@ export default function UserRegistration() {
       birthdateRef.current.max = today;
     }
   }, []);
+
+  const formatPhoneNumber = (value: string) => {
+    // Видаляємо всі символи, крім цифр та "+"
+    let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
+
+    if (cleanValue.startsWith("+32") && cleanValue.length > 3) {
+      // Формат для бельгійського номера: +32 123 45 67 89
+      return cleanValue.replace(
+        /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
+        (_, p1, p2, p3, p4, p5) =>
+          [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
+      );
+    }
+    return cleanValue; // Якщо номер не +32 або не підходить, просто повертаємо як є
+  };
 
   return (
     <div className={styles.page}>
