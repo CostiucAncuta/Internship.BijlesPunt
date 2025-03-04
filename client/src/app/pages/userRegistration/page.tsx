@@ -13,6 +13,7 @@ export default function UserRegistration() {
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [backendValidationFailed, setBackendValidationFailed] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -64,14 +65,37 @@ export default function UserRegistration() {
     });
 
     //Reset backend validation failure if user is correcting an error
-    if (backendValidationFailed) {
-      setBackendValidationFailed(false);
-    }
+    setBackendValidationFailed(false);
   };
 
   const validateForm = () => {
     let validationErrors: Record<string, string> = {};
 
+    if (
+      !formData.student.postalCode ||
+      !/^\d{4}$/.test(formData.student.postalCode)
+    ) {
+      validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
+    }
+
+    if (
+      !formData.student.email ||
+      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(formData.student.email)
+    ) {
+      validationErrors["studentEmail"] =
+        "Ongeldig e-mailadres voor de student.";
+    }
+
+    if (
+      showContactPerson &&
+      (!formData.contactPerson.email ||
+        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(
+          formData.contactPerson.email
+        ))
+    ) {
+      validationErrors["contactPersonEmail"] =
+        "Ongeldig e-mailadres voor de contactpersoon.";
+    }
     if (
       !showContactPerson &&
       !formData.student.email &&
@@ -80,7 +104,6 @@ export default function UserRegistration() {
       validationErrors.student =
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
-
     setErrors(validationErrors);
     return Object.keys(validationErrors).length === 0; // Returns true if no errors
   };
@@ -461,7 +484,9 @@ export default function UserRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
-              disabled={Object.keys(errors).length > 0} // Disable if errors exist
+              disabled={
+                Object.keys(errors).length > 0 || backendValidationFailed
+              } // Disable if errors exist
             >
               Registreren
             </button>

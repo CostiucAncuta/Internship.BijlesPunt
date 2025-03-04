@@ -1,6 +1,7 @@
 import prisma from "../config/prisma";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
+const { validationResult } = require("express-validator");
 
 // Helper function to handle encryption and hashing for each field
 const encryptAndHash = (field: string) => {
@@ -46,6 +47,14 @@ export const getStudents = async (req: Request, res: Response) => {
 
 export const createStudent = async (req: Request, res: Response) => {
   try {
+    // Check for validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({
+        success: false,
+        errors: errors.array(),
+      });
+    }
     const {
       firstName,
       lastName,
@@ -129,10 +138,13 @@ export const createStudent = async (req: Request, res: Response) => {
       return student;
     });
 
-    res.status(201).json(result);
+    res.status(201).json({
+      success: true,
+      data: result,
+    });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Error creating student." });
+    res.status(500).json({ success: false, error: "Error creating student." });
   }
 };
 
