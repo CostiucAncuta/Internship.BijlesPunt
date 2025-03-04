@@ -11,6 +11,8 @@ export default function UserRegistration() {
   const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
+  const [backendValidationFailed, setBackendValidationFailed] = useState(false);
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -42,9 +44,6 @@ export default function UserRegistration() {
     },
   });
 
-  // State to hold validation errors
-  const [errors, setErrors] = useState<Record<string, string>>({});
-
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -63,6 +62,11 @@ export default function UserRegistration() {
       delete updateErrors[name];
       return updateErrors;
     });
+
+    //Reset backend validation failure if user is correcting an error
+    if (backendValidationFailed) {
+      setBackendValidationFailed(false);
+    }
   };
 
   const validateForm = () => {
@@ -76,6 +80,7 @@ export default function UserRegistration() {
       validationErrors.student =
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
+
     setErrors(validationErrors);
     return Object.keys(validationErrors).length === 0; // Returns true if no errors
   };
@@ -85,21 +90,39 @@ export default function UserRegistration() {
 
     // console.log("Form data being sent:", formData);
 
+    // Clear previous backend validation state
+    setBackendValidationFailed(false);
+
     if (!validateForm()) return;
 
     try {
+      let response;
+
       if (showContactPerson) {
         const contactPersonId = await createContactPerson(
           formData.contactPerson
         );
-        await createStudent(formData.student, contactPersonId);
+        response = await createStudent(formData.student, contactPersonId);
       } else {
-        await createStudent(formData.student);
+        response = await createStudent(formData.student);
       }
 
       router.push("/");
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error submitting the form:", error);
+
+      // If backend returns validation errors
+      if (error.response && error.response.data && error.response.data.errors) {
+        const backendErrors: Record<string, string> = {};
+
+        error.response.data.errors.forEach(
+          (err: { path: string; msg: string }) => {
+            backendErrors[err.path] = err.msg; // Store errors using field names
+          }
+        );
+
+        setErrors(backendErrors); // Update state with backend validation errors
+      }
     }
   };
 
@@ -438,6 +461,7 @@ export default function UserRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
+              disabled={Object.keys(errors).length > 0} // Disable if errors exist
             >
               Registreren
             </button>
