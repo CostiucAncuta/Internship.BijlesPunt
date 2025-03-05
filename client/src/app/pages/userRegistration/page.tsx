@@ -41,29 +41,77 @@ export default function UserRegistration() {
       city: "",
     },
   });
+  const [phoneError, setPhoneError] = useState("");
 
   // State to hold validation errors
   const [errors, setErrors] = useState<{ student?: string }>({});
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+  const validatePhoneNumber = (value: string) => {
+    const phoneRegex = /^\+32\d{9}$/; // Дозволяє лише +32 і рівно 9 цифр після нього
+    return phoneRegex.test(value.replace(/\s+/g, ""));
+  };
+
+  const formatPhoneNumber = (value: string) => {
+    // Видаляємо всі символи, крім цифр та "+"
+    let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
+
+    if (cleanValue.startsWith("+32")) {
+      cleanValue = cleanValue.slice(0, 12); // Обмежуємо довжину +32 + 9 цифр (12 символів)
+
+      if (cleanValue.length > 3) {
+        return cleanValue.replace(
+          /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
+          (_, p1, p2, p3, p4, p5) =>
+            [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
+        );
+      }
+    }
+    return cleanValue; // Якщо номер не +32 або не підходить, просто повертаємо як є
+  };
+
+  // const formatPhoneNumber = (value: string) => {
+  //   const numbers = value.replace(/\D/g, ""); // Видаляємо все, крім цифр
+  //   if (numbers.startsWith("32")) {
+  //     value = "+32" + numbers.slice(2); // Переконуємося, що номер починається з +32
+  //   }
+  //   if (numbers.length > 3) {
+  //     return `${value.slice(0, 3)} ${value.slice(3, 6)} ${value.slice(
+  //       6,
+  //       8
+  //     )} ${value.slice(8, 10)}`;
+  //   }
+  //   return value;
+  // };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    let formattedValue = value;
 
     if (name === "phoneNumber") {
-      formattedValue = formatPhoneNumber(value);
+      const formattedValue = formatPhoneNumber(value);
+      setFormData((prev) => ({
+        ...prev,
+        student: {
+          ...prev.student,
+          [name]: formattedValue,
+        },
+      }));
+
+      if (!validatePhoneNumber(formattedValue)) {
+        setPhoneError(
+          "Het telefoonnummer moet beginnen met +32 en precies 9 cijfers bevatten"
+        );
+      } else {
+        setPhoneError("");
+      }
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        student: {
+          ...prev.student,
+          [name]: value,
+        },
+      }));
     }
-
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      student: {
-        ...prevFormData.student,
-        [name]: formattedValue,
-      },
-    }));
-
-    setErrors((prevErrors) => ({ ...prevErrors, student: "" }));
   };
 
   const validateForm = () => {
@@ -85,22 +133,24 @@ export default function UserRegistration() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-  
+
     if (!validateForm()) return;
-  
+
     try {
       const studentData = {
         ...formData.student,
         phoneNumber: cleanPhoneNumber(formData.student.phoneNumber), // Тут очищаємо номер
       };
-  
+
       if (showContactPerson) {
-        const contactPersonId = await createContactPerson(formData.contactPerson);
+        const contactPersonId = await createContactPerson(
+          formData.contactPerson
+        );
         await createStudent(studentData, contactPersonId);
       } else {
         await createStudent(studentData);
       }
-  
+
       router.push("/");
     } catch (error) {
       console.error("Error submitting the form:", error);
@@ -132,21 +182,6 @@ export default function UserRegistration() {
       birthdateRef.current.max = today;
     }
   }, []);
-
-  const formatPhoneNumber = (value: string) => {
-    // Видаляємо всі символи, крім цифр та "+"
-    let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
-
-    if (cleanValue.startsWith("+32") && cleanValue.length > 3) {
-      // Формат для бельгійського номера: +32 123 45 67 89
-      return cleanValue.replace(
-        /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
-        (_, p1, p2, p3, p4, p5) =>
-          [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
-      );
-    }
-    return cleanValue; // Якщо номер не +32 або не підходить, просто повертаємо як є
-  };
 
   return (
     <div className={styles.page}>
@@ -320,9 +355,12 @@ export default function UserRegistration() {
                   value={formData.student.phoneNumber}
                   onChange={handleInputChange}
                   placeholder="+(landcode) XXX XXX XXX"
-                  pattern="^\+[0-9]{1,3}[0-9]{3}[0-9]{3}[0-9]{3}$"
-                  title="Voer het nummer in het formaat + (landcode) XXX XXX XXX in"
                 />
+                {phoneError && (
+                  <p className={styles["registration-form__error"]}>
+                    {phoneError}
+                  </p>
+                )}
               </div>
             </div>
             <h3 className={styles["registration-form__subheading"]}>Adres</h3>
