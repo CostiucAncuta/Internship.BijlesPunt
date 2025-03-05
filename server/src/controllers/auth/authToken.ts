@@ -9,24 +9,24 @@ const SECRET_KEY = process.env.JWT_SECRET;
 
 async function login(email: string) {
   try {
-    // Busca el admin en la base de datos
+    // Look for the admin in the DB
     const admin = await prisma.admin.findUnique({
       where: { email },
     });
 
-    // Verifica si el admin no existe
+    // Verify if the admin does not exists.
     if (!admin) {
       throw new Error("Admin not found.");
     }
 
-    // Payload del JWT
+    // JWT payload
     const payload: JwtPayload = {
       id: admin.id,
       email: admin.email,
       exp: Math.floor(Date.now() / 1000) + 60 * 60, // Expira en 1 hora
     };
 
-    // Firmar el JWT
+    // JWT sign
     const token = jwt.sign(payload, SECRET_KEY!);
 
     return token;
