@@ -45,8 +45,36 @@
     background-color: #f9f9f9;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    .description-page__heading {
+      font-family: "Staatliches", sans-serif;
+      font-size: 30px;
+      padding-bottom: 20px;
+      padding-top: 0;
+    }
+    .description-page__content {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-around;
+      align-items: center;
+      gap: 60px;
+      .description-page__item {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        width: 320px;
+        .description-page__subheading {
+          font-family: "Staatliches", sans-serif;
+          font-size: 24px;
+          margin-bottom: 0;
+        }
+        .description-page__text {
+          text-align: center;
+          font-size: 16px;
+        }
+      }
+    }
   }
   // gap: 50px;
   // .student__link {
