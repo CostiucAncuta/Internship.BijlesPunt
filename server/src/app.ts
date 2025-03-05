@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import studentRoutes from "./routes/studentRoutes";
 import contactPersonRoutes from "./routes/contactPersonRoutes";
+import authRoutes from "./routes/authRoutes"
 
 const app = express();
 
@@ -17,5 +18,6 @@ app.use(express.json());
 
 app.use("/students", studentRoutes);
 app.use("/contact", contactPersonRoutes);
+app.use("/admin", authRoutes);
 
 export default app;
