@@ -138,13 +138,10 @@ export const createStudent = async (req: Request, res: Response) => {
       return student;
     });
 
-    res.status(201).json({
-      success: true,
-      data: result,
-    });
+    res.status(201).json(result);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, error: "Error creating student." });
+    res.status(500).json({ error: "Error creating student." });
   }
 };
 

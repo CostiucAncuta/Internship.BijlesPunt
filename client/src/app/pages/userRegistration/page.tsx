@@ -49,6 +49,7 @@ export default function UserRegistration() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+
     let formattedValue = value;
 
     if (name === "phoneNumber") {
@@ -62,6 +63,7 @@ export default function UserRegistration() {
         [name]: formattedValue,
       },
     }));
+
     // Clear validation error when user types
     setErrors((prevErrors) => {
       const updateErrors = { ...prevErrors };
@@ -77,31 +79,6 @@ export default function UserRegistration() {
     let validationErrors: Record<string, string> = {};
 
     if (
-      !formData.student.postalCode ||
-      !/^\d{4}$/.test(formData.student.postalCode)
-    ) {
-      validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
-    }
-
-    if (
-      !formData.student.email ||
-      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(formData.student.email)
-    ) {
-      validationErrors["studentEmail"] =
-        "Ongeldig e-mailadres voor de student.";
-    }
-
-    if (
-      showContactPerson &&
-      (!formData.contactPerson.email ||
-        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(
-          formData.contactPerson.email
-        ))
-    ) {
-      validationErrors["contactPersonEmail"] =
-        "Ongeldig e-mailadres voor de contactpersoon.";
-    }
-    if (
       !showContactPerson &&
       !formData.student.email &&
       !formData.student.phoneNumber
@@ -109,8 +86,37 @@ export default function UserRegistration() {
       validationErrors.student =
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
+
+    // Validate postal code
+    if (
+      !formData.student.postalCode ||
+      !/^\d{4}$/.test(formData.student.postalCode)
+    ) {
+      validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
+    }
+
+    // If no contact person is provided, student email & phone are required
+    if (!showContactPerson) {
+      if (!formData.student.email || !formData.student.phoneNumber) {
+        validationErrors["student"] =
+          "E-mailadres en telefoonnummer van de student zijn verplicht.";
+      }
+    }
+
+    // If a contact person is provided, validate their email
+    if (showContactPerson && formData.contactPerson.email) {
+      if (
+        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(
+          formData.contactPerson.email
+        )
+      ) {
+        validationErrors["contactPersonEmail"] =
+          "Ongeldig e-mailadres voor de contactpersoon.";
+      }
+    }
+
     setErrors(validationErrors);
-    return Object.keys(validationErrors).length === 0; // Returns true if no errors
+    return Object.keys(validationErrors).length === 0;
   };
 
   const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
@@ -128,13 +134,13 @@ export default function UserRegistration() {
 
       const studentData = {
         ...formData.student,
-        phoneNumber: cleanPhoneNumber(formData.student.phoneNumber), // Тут очищаємо номер
+        phoneNumber: cleanPhoneNumber(formData.student.phoneNumber),
       };
 
       if (showContactPerson) {
-        const contactPersonId = await createContactPerson(
-          formData.contactPerson
-        );
+        const contactPerson = await createContactPerson(formData.contactPerson);
+        console.log("Contact Person Response:", contactPerson);
+        const contactPersonId = contactPerson?.contactPersonId;
         response = await createStudent(studentData, contactPersonId);
       } else {
         response = await createStudent(studentData);
@@ -186,18 +192,16 @@ export default function UserRegistration() {
   }, []);
 
   const formatPhoneNumber = (value: string) => {
-    // Видаляємо всі символи, крім цифр та "+"
     let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
 
     if (cleanValue.startsWith("+32") && cleanValue.length > 3) {
-      // Формат для бельгійського номера: +32 123 45 67 89
       return cleanValue.replace(
         /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
         (_, p1, p2, p3, p4, p5) =>
           [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
       );
     }
-    return cleanValue; // Якщо номер не +32 або не підходить, просто повертаємо як є
+    return cleanValue;
   };
 
   return (
