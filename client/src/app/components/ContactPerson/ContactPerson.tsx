@@ -15,12 +15,18 @@ const formatPhoneNumber = (value: string) => {
   return cleanValue;
 };
 
+const validatePhoneNumber = (value: string) => {
+  const phoneRegex = /^\+32\d{9}$/; // Дозволяє лише +32 і рівно 9 цифр після нього
+  return phoneRegex.test(value);
+};
+
 export default function ContactPerson({
   contactPerson,
   setFormData,
   student,
 }: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
+  const [phoneError, setPhoneError] = useState("");
 
   useEffect(() => {
     // When the useStudentAddress is checked, copy the student's address to the contact person's address
@@ -57,16 +63,44 @@ export default function ContactPerson({
     let formattedValue = value;
 
     if (name === "phoneNumber") {
-      formattedValue = formatPhoneNumber(value);
-    }
+      // Спочатку видаляємо всі непотрібні символи
+      let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
 
-    setFormData((prevFormData: any) => ({
-      ...prevFormData,
-      contactPerson: {
-        ...prevFormData.contactPerson,
-        [name]: formattedValue,
-      },
-    }));
+      // Обмежуємо кількість символів до 12 (для формату +32 та 9 цифр)
+      if (cleanValue.length > 12) {
+        cleanValue = cleanValue.slice(0, 12);
+      }
+
+      // Форматуємо значення номера телефону
+      formattedValue = formatPhoneNumber(cleanValue);
+
+      // Перевіряємо, чи номер телефону є валідним
+      if (!validatePhoneNumber(formattedValue)) {
+        setPhoneError(
+          "Het telefoonnummer moet beginnen met +32 en precies 9 cijfers bevatten"
+        );
+      } else {
+        setPhoneError(""); // Очистимо помилку, якщо номер телефону валідний
+      }
+
+      // Оновлюємо значення в formData
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          [name]: formattedValue,
+        },
+      }));
+    } else {
+      // Якщо не телефон, просто оновлюємо значення
+      setFormData((prevFormData: any) => ({
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          [name]: value,
+        },
+      }));
+    }
   };
 
   return (
@@ -137,10 +171,9 @@ export default function ContactPerson({
                 value={contactPerson.phoneNumber}
                 onChange={handleInputChange}
                 placeholder="+(landcode) XXX XXX XXX"
-                pattern="^\+[0-9]{1,3}\s[0-9]{3}\s[0-9]{2}\s[0-9]{2}\s[0-9]{2}$"
-                title="Voer het nummer in het formaat +32 XXX XX XX XX in"
                 required
               />
+              {phoneError && <div className="error-message">{phoneError}</div>}
             </div>
           </div>
           <h3 className="registration-form__subheading">Adres</h3>

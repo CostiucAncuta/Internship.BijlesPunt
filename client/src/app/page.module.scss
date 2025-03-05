@@ -2,30 +2,253 @@
 
 .page {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 50px;
-  .student__link {
-    background-color: $blue-color;
-    color: #f5f5f5;
-    text-decoration: none;
-    padding: 40px 30px;
-    text-transform: uppercase;
-    font-size: 26px;
-    &:hover {
-      background-color: darken($blue-color, 10%);
+  .title-page {
+    background-image: url(https://cdn.pixabay.com/photo/2017/07/31/11/21/people-2557396_1280.jpg);
+    color: #f9f9f9;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    background-size: cover;
+    .title-page__heading {
+      font-family: "Staatliches", sans-serif;
+      font-size: 80px;
+      margin-bottom: 0;
+    }
+    .title-page__moto {
+      font-family: "Staatliches", sans-serif;
+      font-size: 32px;
+      margin-top: 0;
+    }
+    .title-page__link {
+      text-decoration: none;
+      color: #f9f9f9;
+      text-transform: uppercase;
+      background-color: $orange-color;
+      padding: 11px 14px 10px;
+      border-radius: 10px;
+      font-size: 18px;
+      &:hover {
+        background-color: $blue-color;
+        color: $orange-color;
+      }
     }
   }
-  .coach__link {
-    background-color: $orange-color;
-    color: #f5f5f5;
-    text-decoration: none;
-    padding: 40px 30px;
-    text-transform: uppercase;
-    font-size: 26px;
-    &:hover {
-      background-color: darken($orange-color, 10%);
+  .description-page {
+    height: auto;
+    width: 100%;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .description-page__heading {
+      font-family: "Staatliches", sans-serif;
+      font-size: 30px;
+      padding-bottom: 20px;
+      padding-top: 0;
+    }
+    .description-page__content {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-around;
+      align-items: center;
+      gap: 80px;
+      margin-bottom: 60px;
+      .description-page__item {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        width: 320px;
+        .description-page__subheading {
+          font-family: "Staatliches", sans-serif;
+          font-size: 24px;
+          margin-bottom: 0;
+        }
+        .description-page__text {
+          text-align: center;
+          font-size: 16px;
+        }
+      }
     }
   }
+  .contact-page {
+    position: relative;
+    background-image: url(https://cdn.pixabay.com/photo/2016/07/29/18/42/operations-1555218_1280.jpg);
+    background-size: cover;
+    background-position: center;
+    color: #f9f9f9;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 180px;
+    height: 80vh;
+    overflow: hidden;
+    .contact-page__info {
+      position: relative;
+      z-index: 2;
+      margin-top: 40px;
+      .contact-page__info--heading {
+        font-family: "Staatliches", sans-serif;
+        font-size: 36px;
+        padding-bottom: 10px;
+        padding-top: 0;
+      }
+      .contact-page__info--container {
+        margin-bottom: 12px;
+        .contact-page__info--subheading {
+          margin-bottom: 6px;
+          font-size: 22px;
+        }
+        .contact-page__info--text {
+          margin: 1px;
+        }
+        .contact-page__info--link {
+          text-decoration: none;
+          color: $orange-color;
+          &:hover {
+            color: #f9f9f9;
+          }
+        }
+      }
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80vh;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+    .contact-page__form {
+      position: relative;
+      z-index: 2;
+      margin-top: 80px;
+      width: 400px;
+      height: auto;
+      .contact-page__form--container {
+        background-color: #f9f9f9;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 8px;
+        .contact-page__form--heading {
+          font-size: 20px;
+          background-color: $orange-color;
+          text-align: center;
+          width: 85%;
+          margin-top: -18px;
+          padding: 15px;
+          border-radius: 6px;
+        }
+        .contact-page__form--content {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          width: 360px;
+          gap: 10px;
+          margin-bottom: 30px;
+          .contact-page__form--name {
+            display: flex;
+            flex-direction: row;
+            gap: 34px;
+            .contact-page__form--input {
+              font-family: "Cuprum", sans-serif;
+              font-size: 16px;
+              color: $text-color;
+              width: 160px;
+              height: 30px;
+              border: none;
+              border-bottom: 1px solid $text-color;
+              background-color: #f9f9f9;
+              outline: none;
+              &:hover {
+                border-bottom: 2px solid $orange-color;
+              }
+            }
+          }
+          .contact-page__form--input {
+            font-family: "Cuprum", sans-serif;
+            font-size: 16px;
+            color: $text-color;
+            width: 360px;
+            height: 30px;
+            border: none;
+            border-bottom: 1px solid $text-color;
+            background-color: #f9f9f9;
+            outline: none;
+            &:hover {
+              border-bottom: 2px solid $orange-color;
+            }
+          }
+          .contact-page__form--textarea {
+            font-family: "Cuprum", sans-serif;
+            font-size: 16px;
+            color: $text-color;
+            width: 360px;
+            height: 90px;
+            border: none;
+            border-bottom: 1px solid $text-color;
+            background-color: #f9f9f9;
+            outline: none;
+            &:hover {
+              border-bottom: 2px solid $orange-color;
+            }
+          }
+        }
+        .contact-page__button-wrapper {
+          margin-bottom: 25px;
+          .contact-page____button {
+            font-family: "Cuprum", sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            background-color: $orange-color;
+            color: #f9f9f9;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 10px;
+            cursor: pointer;
+            &:hover {
+              background-color: $blue-color;
+              color: $orange-color;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // gap: 50px;
+  // .student__link {
+  //   background-color: $blue-color;
+  //   color: #f5f5f5;
+  //   text-decoration: none;
+  //   padding: 40px 30px;
+  //   text-transform: uppercase;
+  //   font-size: 26px;
+  //   &:hover {
+  //     background-color: darken($blue-color, 10%);
+  //   }
+  // }
+  // .coach__link {
+  //   background-color: $orange-color;
+  //   color: #f5f5f5;
+  //   text-decoration: none;
+  //   padding: 40px 30px;
+  //   text-transform: uppercase;
+  //   font-size: 26px;
+  //   &:hover {
+  //     background-color: darken($orange-color, 10%);
+  //   }
+  // }
 }
