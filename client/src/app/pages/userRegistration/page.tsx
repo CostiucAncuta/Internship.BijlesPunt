@@ -12,8 +12,6 @@ export default function UserRegistration() {
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [backendValidationFailed, setBackendValidationFailed] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
-
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -45,6 +43,9 @@ export default function UserRegistration() {
     },
   });
 
+  // State to hold validation errors
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -63,16 +64,31 @@ export default function UserRegistration() {
         [name]: formattedValue,
       },
     }));
-
-    // Clear validation error when user types
+    // Clear only the specific field error
     setErrors((prevErrors) => {
-      const updateErrors = { ...prevErrors };
-      delete updateErrors[name];
-      return updateErrors;
+      const updatedErrors = { ...prevErrors };
+      if (name === "email" || name === "phoneNumber" || showContactPerson) {
+        // Remove the grouped "student" error when either field is corrected
+        delete updatedErrors["student"];
+      }
+      return updatedErrors;
     });
 
-    //Reset backend validation failure if user is correcting an error
     setBackendValidationFailed(false);
+  };
+
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { checked } = e.target;
+    setShowContactPerson(checked);
+
+    // Clear student error if showContactPerson is checked
+    setErrors((prevErrors: any) => {
+      if (checked) {
+        const { student, ...restErrors } = prevErrors;
+        return restErrors; // Removes 'student' error from the state
+      }
+      return prevErrors;
+    });
   };
 
   const validateForm = () => {
@@ -93,14 +109,6 @@ export default function UserRegistration() {
       !/^\d{4}$/.test(formData.student.postalCode)
     ) {
       validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
-    }
-
-    // If no contact person is provided, student email & phone are required
-    if (!showContactPerson) {
-      if (!formData.student.email || !formData.student.phoneNumber) {
-        validationErrors["student"] =
-          "E-mailadres en telefoonnummer van de student zijn verplicht.";
-      }
     }
 
     // If a contact person is provided, validate their email
@@ -138,9 +146,9 @@ export default function UserRegistration() {
       };
 
       if (showContactPerson) {
-        const contactPerson = await createContactPerson(formData.contactPerson);
-        console.log("Contact Person Response:", contactPerson);
-        const contactPersonId = contactPerson?.contactPersonId;
+        const contactPersonId = await createContactPerson(
+          formData.contactPerson
+        );
         response = await createStudent(studentData, contactPersonId);
       } else {
         response = await createStudent(studentData);
@@ -489,8 +497,10 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="checkbox"
                 type="checkbox"
-                onChange={(e) => setShowContactPerson(e.target.checked)}
+                checked={showContactPerson}
+                onChange={handleCheckboxChange}
               />
+
               <label
                 className={styles["registration-form__label"]}
                 htmlFor="checkbox"
