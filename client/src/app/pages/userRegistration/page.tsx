@@ -50,18 +50,23 @@ export default function UserRegistration() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-
-    let formattedValue = value;
+    let updatedValue = value;
 
     if (name === "phoneNumber") {
-      formattedValue = formatPhoneNumber(value);
+      // Allow only digits and "+"
+      updatedValue = value.replace(/[^0-9+]/g, "");
+
+      // Limit the length to 15 characters
+      if (updatedValue.length > 15) {
+        return;
+      }
     }
 
     setFormData((prevFormData) => ({
       ...prevFormData,
       student: {
         ...prevFormData.student,
-        [name]: formattedValue,
+        [name]: updatedValue,
       },
     }));
 
@@ -151,7 +156,7 @@ export default function UserRegistration() {
     return Object.keys(validationErrors).length === 0;
   };
 
-  const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
+  // const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -166,7 +171,6 @@ export default function UserRegistration() {
 
       const studentData = {
         ...formData.student,
-        phoneNumber: cleanPhoneNumber(formData.student.phoneNumber),
       };
 
       if (showContactPerson) {
@@ -222,19 +226,6 @@ export default function UserRegistration() {
       birthdateRef.current.max = today;
     }
   }, []);
-
-  const formatPhoneNumber = (value: string) => {
-    let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
-
-    if (cleanValue.startsWith("+32") && cleanValue.length > 3) {
-      return cleanValue.replace(
-        /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
-        (_, p1, p2, p3, p4, p5) =>
-          [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
-      );
-    }
-    return cleanValue;
-  };
 
   return (
     <div className={styles.page}>
