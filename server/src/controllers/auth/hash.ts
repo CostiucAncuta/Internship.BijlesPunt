@@ -1,5 +1,4 @@
 import bcrypt from 'bcryptjs';
-import { error } from 'console';
 
 const saltRounds = 10;
 
@@ -10,7 +9,7 @@ bcrypt.genSalt(saltRounds, (error, salt) => {
     }
 });
 
-const userPassword = "upassw";
+const userPassword = "";
 bcrypt.hash(userPassword, saltRounds, (error, hash) => {
     if (error){
         console.log("Error hashing: ", error)
