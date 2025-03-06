@@ -64,13 +64,29 @@ export default function UserRegistration() {
         [name]: formattedValue,
       },
     }));
+
     // Clear only the specific field error
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
-      if (name === "email" || name === "phoneNumber" || showContactPerson) {
-        // Remove the grouped "student" error when either field is corrected
+
+      // Remove the grouped "student" error if the contact person checkbox is checked
+      if (showContactPerson) {
         delete updatedErrors["student"];
       }
+
+      // Remove the grouped "student" error when email or phone number is valid
+      if (
+        (name === "email" || name === "phoneNumber") &&
+        (formData.student.email || formData.student.phoneNumber)
+      ) {
+        delete updatedErrors["student"];
+      }
+
+      // Remove postal code error when it's valid
+      if (name === "postalCode" && /^\d{4}$/.test(value)) {
+        delete updatedErrors["postalCode"];
+      }
+
       return updatedErrors;
     });
 
