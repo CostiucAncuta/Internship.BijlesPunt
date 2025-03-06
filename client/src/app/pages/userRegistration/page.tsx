@@ -8,7 +8,7 @@ import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
 export default function UserRegistration() {
-  const router = useRouter();
+  // const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [formData, setFormData] = useState({
@@ -41,77 +41,65 @@ export default function UserRegistration() {
       city: "",
     },
   });
-  const [phoneError, setPhoneError] = useState("");
+  // const [phoneError, setPhoneError] = useState("");
 
   // State to hold validation errors
   const [errors, setErrors] = useState<{ student?: string }>({});
 
-  const validatePhoneNumber = (value: string) => {
-    const phoneRegex = /^\+32\d{9}$/; // Дозволяє лише +32 і рівно 9 цифр після нього
-    return phoneRegex.test(value.replace(/\s+/g, ""));
-  };
-
-  const formatPhoneNumber = (value: string) => {
-    // Видаляємо всі символи, крім цифр та "+"
-    let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
-
-    if (cleanValue.startsWith("+32")) {
-      cleanValue = cleanValue.slice(0, 12); // Обмежуємо довжину +32 + 9 цифр (12 символів)
-
-      if (cleanValue.length > 3) {
-        return cleanValue.replace(
-          /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
-          (_, p1, p2, p3, p4, p5) =>
-            [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
-        );
-      }
-    }
-    return cleanValue; // Якщо номер не +32 або не підходить, просто повертаємо як є
-  };
-
-  // const formatPhoneNumber = (value: string) => {
-  //   const numbers = value.replace(/\D/g, ""); // Видаляємо все, крім цифр
-  //   if (numbers.startsWith("32")) {
-  //     value = "+32" + numbers.slice(2); // Переконуємося, що номер починається з +32
-  //   }
-  //   if (numbers.length > 3) {
-  //     return `${value.slice(0, 3)} ${value.slice(3, 6)} ${value.slice(
-  //       6,
-  //       8
-  //     )} ${value.slice(8, 10)}`;
-  //   }
-  //   return value;
+  // const validatePhoneNumber = (value: string) => {
+  //   const phoneRegex = /^\+32\d{9}$/; // Дозволяє лише +32 і рівно 9 цифр після нього
+  //   return phoneRegex.test(value.replace(/\s+/g, ""));
   // };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // const formatPhoneNumber = (value: string) => {
+  //   // Видаляємо всі символи, крім цифр та "+"
+  //   let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
+
+  //   if (cleanValue.startsWith("+32")) {
+  //     cleanValue = cleanValue.slice(0, 12); // Обмежуємо довжину +32 + 9 цифр (12 символів)
+
+  //     if (cleanValue.length > 3) {
+  //       return cleanValue.replace(
+  //         /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
+  //         (_, p1, p2, p3, p4, p5) =>
+  //           [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
+  //       );
+  //     }
+  //   }
+  //   return cleanValue; // Якщо номер не +32 або не підходить, просто повертаємо як є
+  // };
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
 
     if (name === "phoneNumber") {
-      const formattedValue = formatPhoneNumber(value);
-      setFormData((prev) => ({
-        ...prev,
-        student: {
-          ...prev.student,
-          [name]: formattedValue,
-        },
-      }));
-
-      if (!validatePhoneNumber(formattedValue)) {
-        setPhoneError(
-          "Het telefoonnummer moet beginnen met +32 en precies 9 cijfers bevatten"
-        );
-      } else {
-        setPhoneError("");
+      // Дозволяємо тільки цифри та знак "+"
+      const filteredValue = value.replace(/[^0-9+]/g, ""); // Залишає тільки цифри та "+"
+  
+      // Додаткова перевірка на довжину (не більше 15 символів)
+      if (filteredValue.length > 15) {
+        return;
       }
-    } else {
-      setFormData((prev) => ({
-        ...prev,
+  
+      setFormData((prevFormData) => ({
+        ...prevFormData,
         student: {
-          ...prev.student,
-          [name]: value,
+          ...prevFormData.student,
+          [name]: filteredValue,
         },
       }));
+      return;
     }
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      student: {
+        ...prevFormData.student,
+        [name]: value,
+      },
+    }));
   };
 
   const validateForm = () => {
@@ -129,31 +117,26 @@ export default function UserRegistration() {
     return Object.keys(validationErrors).length === 0; // Returns true if no errors
   };
 
-  const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
+  // const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!validateForm()) return;
+    console.log("Form data being sent:", formData);
 
-    try {
-      const studentData = {
-        ...formData.student,
-        phoneNumber: cleanPhoneNumber(formData.student.phoneNumber), // Тут очищаємо номер
-      };
+    if (
+      !showContactPerson &&
+      (!formData.student.email || !formData.student.phoneNumber)
+    ) {
+      alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
+      return; // Stop the submission
+    }
 
-      if (showContactPerson) {
-        const contactPersonId = await createContactPerson(
-          formData.contactPerson
-        );
-        await createStudent(studentData, contactPersonId);
-      } else {
-        await createStudent(studentData);
-      }
-
-      router.push("/");
-    } catch (error) {
-      console.error("Error submitting the form:", error);
+    if (showContactPerson) {
+      const contactPersonId = await createContactPerson(formData.contactPerson);
+      await createStudent(formData.student, contactPersonId);
+    } else {
+      await createStudent(formData.student);
     }
   };
 
@@ -355,12 +338,14 @@ export default function UserRegistration() {
                   value={formData.student.phoneNumber}
                   onChange={handleInputChange}
                   placeholder="+(landcode) XXX XXX XXX"
+                  pattern="[0-9+]*"
+                  maxLength={15}
                 />
-                {phoneError && (
+                {/* {phoneError && (
                   <p className={styles["registration-form__error"]}>
                     {phoneError}
                   </p>
-                )}
+                )} */}
               </div>
             </div>
             <h3 className={styles["registration-form__subheading"]}>Adres</h3>
