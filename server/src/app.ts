@@ -10,10 +10,10 @@ const corsOptions = {
   origin: "http://localhost:3000",
   methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type"],
+  credentials: true,
 };
 
 app.use(cors(corsOptions));
-
 app.use(express.json());
 
 app.use("/students", studentRoutes);

@@ -14,14 +14,14 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
         });
 
         if (!admin) {
-            res.status(401).json({ message: "Admin not found." });
+            res.status(401).json({ ok: false, message: "Ongeldige gebruikersnaam" });
             return;
         }
 
         const isPasswordValid = await bcrypt.compare(password, admin.password);
 
         if (!isPasswordValid) {
-            res.status(401).json({ message: "Wrong password." });
+            res.status(401).json({ message: "Ongeldige wachtwoord" });
             return;
         }
 
@@ -33,8 +33,14 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
 
         const token = generateToken(payload)
 
-        res.json({ token });
+        res.cookie('jwt', token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            maxAge: 60 * 60 * 1000, 
+          });
+
+        res.json({ ok: true, token, message: "U bent ingelogd!" });
     } catch (error) {
-        res.status(500).json({ error: "Login failed" });
+        res.status(500).json({ error: "Inloggen mislukt" });
     }
 }
