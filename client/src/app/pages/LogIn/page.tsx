@@ -23,14 +23,14 @@ export default function LogIn() {
 
       if (result.ok) {
         setSuccessMessage(result.message || "U bent ingelogd!");
-        setTimeout(() => router.push("/pages/userRegistration"), 3000);
+        setTimeout(() => router.push("/pages/userRegistration"), 1000);
       } else {
         setErrorMessage(
           result.message || "Ongeldige gebruikersnaam of wachtwoord."
         );
       }
     } catch (error) {
-      console.log("Something went wrong:", error);
+      console.log("Er ging iets mis", error);
     }
   };
 
