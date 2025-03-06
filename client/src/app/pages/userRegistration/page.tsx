@@ -112,14 +112,29 @@ export default function UserRegistration() {
 
     if (
       !showContactPerson &&
-      !formData.student.email &&
-      !formData.student.phoneNumber
+      (!formData.student.email || !formData.student.phoneNumber)
     ) {
       validationErrors.student =
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
 
-    // Validate postal code
+    // Validate student postal code if it's provided
+    if (
+      !formData.student.email &&
+      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(formData.student.email)
+    ) {
+      validationErrors["Email"] = "Ongeldig e-mailadres.";
+    }
+
+    // Validate student phone number if it's provided
+    if (
+      formData.student.phoneNumber &&
+      !/^\d+$/.test(formData.student.phoneNumber)
+    ) {
+      validationErrors.phoneNumber = "Ongeldig telefoonnummer.";
+    }
+
+    // Validate student postal code
     if (
       !formData.student.postalCode ||
       !/^\d{4}$/.test(formData.student.postalCode)
@@ -384,6 +399,15 @@ export default function UserRegistration() {
                   onChange={handleInputChange}
                   placeholder="Uw email"
                 />
+                {errors.email && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.email}
+                  </p>
+                )}
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
@@ -401,6 +425,15 @@ export default function UserRegistration() {
                   onChange={handleInputChange}
                   placeholder="+(landcode) XXX XXX XXX"
                 />
+                {errors.phoneNumber && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.phoneNumber}
+                  </p>
+                )}
               </div>
               {errors.student && (
                 <p
@@ -433,7 +466,17 @@ export default function UserRegistration() {
                   onChange={handleInputChange}
                   required
                 />
+                {errors.postalCode && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.postalCode}
+                  </p>
+                )}
               </div>
+
               <div className={styles["registration-form__field"]}>
                 <label
                   className={styles["registration-form__label"]}

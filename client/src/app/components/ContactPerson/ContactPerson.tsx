@@ -124,6 +124,15 @@ export default function ContactPerson({
                 placeholder="Vul het e-mailadres van de contactpersoon in"
                 required
               />
+              {errors.ontactPersonEmail && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.ontactPersonEmail}
+                </p>
+              )}
             </div>
             <div className="registration-form__field">
               <label className="registration-form__label" htmlFor="phone">
