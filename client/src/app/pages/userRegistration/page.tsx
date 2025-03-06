@@ -119,13 +119,13 @@ export default function UserRegistration() {
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
 
-    // Validate student email if it's provided
-    if (
-      !formData.student.email &&
-      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(formData.student.email)
-    ) {
-      validationErrors["Email"] = "Ongeldig e-mailadres.";
-    }
+    // // Validate student email if it's provided
+    // if (
+    //   !formData.student.email &&
+    //   !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(formData.student.email)
+    // ) {
+    //   validationErrors["Email"] = "Ongeldig e-mailadres.";
+    // }
 
     // Validate student postal code
     if (
