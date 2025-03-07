@@ -88,6 +88,11 @@ export default function UserRegistration() {
       }
 
       // Remove postal code error when it's valid
+      if (name === "email" && formData.student.email) {
+        delete updatedErrors["email"];
+      }
+
+      // Remove postal code error when it's valid
       if (name === "postalCode" && /^\d{4}$/.test(value)) {
         delete updatedErrors["postalCode"];
       }
@@ -116,21 +121,23 @@ export default function UserRegistration() {
     let validationErrors: Record<string, string> = {};
 
     if (
-      !showContactPerson &&
-      !formData.student.email &&
-      !formData.student.phoneNumber
+      (!showContactPerson &&
+        !formData.student.email &&
+        !formData.student.phoneNumber) ||
+      (!showContactPerson && !formData.student.email) ||
+      (!showContactPerson && !formData.student.phoneNumber)
     ) {
       validationErrors.student =
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
 
-    // // Validate student email if it's provided
-    // if (
-    //   !formData.student.email &&
-    //   !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(formData.student.email)
-    // ) {
-    //   validationErrors["Email"] = "Ongeldig e-mailadres.";
-    // }
+    // Validate student email if it's provided
+    if (
+      !formData.student.email ||
+      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(formData.student.email)
+    ) {
+      validationErrors["email"] = "Ongeldig e-mailadres.";
+    }
 
     // Validate student postal code
     if (
@@ -143,7 +150,7 @@ export default function UserRegistration() {
     // If a contact person is provided, validate their email
     if (showContactPerson && formData.contactPerson.email) {
       if (
-        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z]{2,}$/.test(
+        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(
           formData.contactPerson.email
         )
       ) {
@@ -182,7 +189,7 @@ export default function UserRegistration() {
         response = await createStudent(studentData);
       }
 
-      router.push("/");
+      router.push("/pages/userRegistration");
     } catch (error: any) {
       console.error("Error submitting the form:", error);
 
