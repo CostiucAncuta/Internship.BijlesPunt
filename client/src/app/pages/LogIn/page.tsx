@@ -6,8 +6,8 @@ import { adminLog } from "@/app/api/adminApi";
 import { useRouter } from "next/navigation";
 
 export default function LogIn() {
-  const [successMessage, setSuccessMessage] = useState(null);
-  const [errorMessage, setErrorMessage] = useState(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -19,18 +19,20 @@ export default function LogIn() {
 
     try {
       const result = await adminLog({ email, password });
-      console.log(result);
 
       if (result.ok) {
         setSuccessMessage(result.message || "U bent ingelogd!");
         setTimeout(() => router.push("/pages/userRegistration"), 1000);
       } else {
         setErrorMessage(
-          result.message || "Ongeldige gebruikersnaam of wachtwoord."
+          result.error || "Ongeldige gebruikersnaam of wachtwoord."
         );
       }
     } catch (error) {
       console.log("Er ging iets mis", error);
+      setErrorMessage(
+        "Er ging iets mis bij het inloggen, probeer het later opnieuw."
+      );
     }
   };
 
