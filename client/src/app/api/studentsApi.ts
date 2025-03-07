@@ -10,6 +10,7 @@ export const createStudent = async (
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...studentData, contactPersonId }),
+      credentials: 'include',
     });
 
     // console.log("API response:", response);

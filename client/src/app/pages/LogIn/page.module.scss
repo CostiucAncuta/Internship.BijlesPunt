@@ -68,6 +68,24 @@
       }
     }
   }
+//Validation messages style
+  .successMessage {
+    color: green;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 16px;
+  }
+  
+  .errorMessage { 
+    color: red;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    text-align: center;
+    font-size: 16px;
+  }
 }
 
 @media (max-width: 767px) {
