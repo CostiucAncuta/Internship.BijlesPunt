@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import studentRoutes from "./routes/studentRoutes";
 import contactPersonRoutes from "./routes/contactPersonRoutes";
-import authRoutes from "./routes/authRoutes"
+import authRoutes from "./routes/adminRoute"
 
 const app = express();
 

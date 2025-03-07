@@ -6,6 +6,7 @@ export const createContactPerson = async (contactPersonData: any) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(contactPersonData),
+      credentials: 'include',
     });
 
     // console.log("API response:", response);
