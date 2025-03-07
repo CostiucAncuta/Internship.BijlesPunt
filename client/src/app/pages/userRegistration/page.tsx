@@ -89,9 +89,9 @@ export default function UserRegistration() {
       }
 
       // Remove email error when it's valid
-      // if (name === "email" && formData.student.email) {
-      //   delete updatedErrors["email"];
-      // }
+      if (name === "email" && formData.student.email) {
+        delete updatedErrors["email"];
+      }
 
       // Remove postal code error when it's valid
       if (name === "postalCode" && /^\d{4}$/.test(value)) {
