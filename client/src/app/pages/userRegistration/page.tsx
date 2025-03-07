@@ -77,6 +77,7 @@ export default function UserRegistration() {
       // Remove the grouped "student" error if the contact person checkbox is checked
       if (showContactPerson) {
         delete updatedErrors["student"];
+        delete updatedErrors["email"];
       }
 
       // Remove the grouped "student" error when email or phone number is valid
@@ -87,10 +88,10 @@ export default function UserRegistration() {
         delete updatedErrors["student"];
       }
 
-      // Remove postal code error when it's valid
-      if (name === "email" && formData.student.email) {
-        delete updatedErrors["email"];
-      }
+      // Remove email error when it's valid
+      // if (name === "email" && formData.student.email) {
+      //   delete updatedErrors["email"];
+      // }
 
       // Remove postal code error when it's valid
       if (name === "postalCode" && /^\d{4}$/.test(value)) {
@@ -120,6 +121,7 @@ export default function UserRegistration() {
   const validateForm = () => {
     let validationErrors: Record<string, string> = {};
 
+    // Require both student email and phone number only if showContactPerson is false
     if (
       (!showContactPerson &&
         !formData.student.email &&
@@ -133,7 +135,7 @@ export default function UserRegistration() {
 
     // Validate student email if it's provided
     if (
-      !formData.student.email ||
+      formData.student.email &&
       !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(formData.student.email)
     ) {
       validationErrors["email"] = "Ongeldig e-mailadres.";
