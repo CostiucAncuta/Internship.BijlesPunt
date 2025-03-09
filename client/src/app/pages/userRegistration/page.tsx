@@ -8,7 +8,7 @@ import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
 export default function UserRegistration() {
-  // const router = useRouter();
+  const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [formData, setFormData] = useState({

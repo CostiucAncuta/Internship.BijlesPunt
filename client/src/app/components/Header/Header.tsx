@@ -29,6 +29,16 @@ export default function Header() {
     router.push("/pages/LogIn");
   };
 
+  const handleGiveLessons = () => {
+    setMenuOpen(false);
+    router.push("/pages/GiveLessons");
+  };
+
+  const handleAskLessons = () => {
+    setMenuOpen(false);
+    router.push("/pages/AskLessons");
+  };
+
   const handleLinkClick = () => {
     setMenuOpen(false);
   };
@@ -61,13 +71,31 @@ export default function Header() {
           menuOpen ? styles.open : ""
         }`}
       >
-        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
+        <a
+          href="#"
+          className={styles["header__link"]}
+          onClick={handleLinkClick}
+        >
           BijlesPunt
         </a>
-        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
+        <a
+          href="#"
+          className={styles["header__link"]}
+          onClick={(e) => {
+            e.preventDefault();
+            handleAskLessons();
+          }}
+        >
           Bijles Aanvragen
         </a>
-        <a href="#" className={styles["header__link"]} onClick={handleLinkClick}>
+        <a
+          href="#"
+          className={styles["header__link"]}
+          onClick={(e) => {
+            e.preventDefault();
+            handleGiveLessons();
+          }}
+        >
           Bijles Geven
         </a>
         <a
