@@ -183,26 +183,6 @@ export default function Home() {
           </form>
         </div>
       </section>
-      {/* <a
-        className={styles["student__link"]}
-        href="#"
-        onClick={(e) => {
-          e.preventDefault();
-          handleStudentRegistration();
-        }}
-      >
-        Student Registreren
-      </a>
-      <a
-        className={styles["coach__link"]}
-        href="#"
-        onClick={(e) => {
-          e.preventDefault();
-          handleCoachRegistration();
-        }}
-      >
-        Coach Registreren
-      </a> */}
     </div>
   );
 }
