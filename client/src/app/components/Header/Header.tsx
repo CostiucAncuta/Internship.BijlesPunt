@@ -39,9 +39,14 @@ export default function Header() {
     router.push("/pages/AskLessons");
   };
 
-  const handleLinkClick = () => {
+  const handleForms = () => {
     setMenuOpen(false);
+    router.push("/pages/formLinks");
   };
+
+  // const handleLinkClick = () => {
+  //   setMenuOpen(false);
+  // };
 
   return (
     <header className={styles.header}>
@@ -74,7 +79,10 @@ export default function Header() {
         <a
           href="#"
           className={styles["header__link"]}
-          onClick={handleLinkClick}
+          onClick={(e) => {
+            e.preventDefault();
+            handleForms();
+          }}
         >
           BijlesPunt
         </a>

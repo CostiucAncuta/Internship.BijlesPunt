@@ -1,0 +1,39 @@
+@import "@/app/globals.scss";
+
+.page {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 70vh;
+  flex: 1;
+  .page__link--student {
+    font-family: "Staatliches", sans-serif;
+    font-size: 40px;
+    text-decoration: none;
+    color: #f9f9f9;
+    background-color: $blue-color;
+    width: 200px;
+    text-align: center;
+    border-radius: 12px;
+    padding: 10px 14px;
+    &:hover {
+        background-color: darken($orange-color, 10%);
+        color: darken($blue-color, 20%);
+    }
+  }
+  .page__link--coach {
+    font-family: "Staatliches", sans-serif;
+    font-size: 40px;
+    text-decoration: none;
+    color: #f9f9f9;
+    background-color: $orange-color;
+    width: 200px;
+    text-align: center;
+    border-radius: 12px;
+    padding: 10px 14px;
+    &:hover {
+        background-color: darken($blue-color, 10%);
+        color: $orange-color;
+    }
+  }
+}

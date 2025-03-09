@@ -7,14 +7,6 @@ import styles from "./page.module.scss";
 export default function Home() {
   const router = useRouter();
 
-  const handleStudentRegistration = () => {
-    router.push("/pages/userRegistration");
-  };
-
-  const handleCoachRegistration = () => {
-    router.push("/pages/coachRegistration");
-  };
-
   const handleAskLessons = () => {
     router.push("/pages/AskLessons");
   };

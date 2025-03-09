@@ -252,3 +252,158 @@
   //   }
   // }
 }
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .page {
+    .title-page {
+      .title-page__heading {
+        font-size: 70px;
+      }
+      .title-page__moto {
+        font-size: 27px;
+      }
+    }
+    .description-page {
+      .description-page__heading {
+        font-size: 24px;
+      }
+      .description-page__content {
+        flex-wrap: wrap;
+        gap: 60px;
+        margin-bottom: 40px;
+        .description-page__item {
+          width: 280px;
+          .description-page__subheading {
+            font-size: 20px;
+          }
+        }
+      }
+    }
+    .contact-page {
+      gap: 50px;
+      height: 65vh;
+      .contact-page__info {
+        .contact-page__info--heading {
+          font-size: 28px;
+          padding-bottom: 6px;
+        }
+        .contact-page__info--container {
+          margin-bottom: 0px;
+          .contact-page__info--subheading {
+            margin-bottom: 4px;
+            font-size: 18px;
+          }
+        }
+      }
+      .contact-page__form {
+        width: 340px;
+        .contact-page__form--container {
+          .contact-page__form--heading {
+            font-size: 18px;
+            width: 85%;
+          }
+          .contact-page__form--content {
+            width: 300px;
+            .contact-page__form--name {
+              gap: 24px;
+              .contact-page__form--input {
+                width: 120px;
+                height: 24px;
+              }
+            }
+            .contact-page__form--input {
+              width: 268px;
+              height: 24px;
+            }
+            .contact-page__form--textarea {
+              width: 268px;
+              height: 70px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    .title-page {
+      .title-page__heading {
+        font-size: 70px;
+      }
+      .title-page__moto {
+        font-size: 27px;
+      }
+    }
+    .description-page {
+      .description-page__heading {
+        font-size: 20px;
+        text-align: center;
+      }
+      .description-page__content {
+        flex-wrap: wrap;
+        gap: 60px;
+        margin-bottom: 40px;
+        .description-page__item {
+          width: 280px;
+          .description-page__subheading {
+            font-size: 26px;
+          }
+        }
+      }
+    }
+    .contact-page {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      height: auto;
+      justify-content: center;
+      align-items: center;
+      .contact-page__info {
+        .contact-page__info--heading {
+          font-size: 30px;
+          padding-bottom: 6px;
+        }
+        .contact-page__info--container {
+          margin-bottom: 0px;
+          .contact-page__info--subheading {
+            margin-bottom: 4px;
+            font-size: 18px;
+          }
+        }
+      }
+      &::before {
+        height: 100%;
+      }
+      .contact-page__form {
+        width: 360px;
+        margin-bottom: 40px;
+        .contact-page__form--container {
+          .contact-page__form--heading {
+            font-size: 18px;
+            width: 85%;
+          }
+          .contact-page__form--content {
+            width: 305px;
+            .contact-page__form--name {
+              gap: 24px;
+              .contact-page__form--input {
+                width: 125px;
+                height: 24px;
+              }
+            }
+            .contact-page__form--input {
+              width: 278px;
+              height: 24px;
+            }
+            .contact-page__form--textarea {
+              width: 278px;
+              height: 70px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

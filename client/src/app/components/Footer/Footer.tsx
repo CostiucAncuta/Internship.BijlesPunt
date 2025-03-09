@@ -14,6 +14,10 @@ export default function Footer() {
     router.push("/pages/AskLessons");
   };
 
+  const handleForms = () => {
+    router.push("/pages/formLinks");
+  };
+
   return (
     <footer className={styles.footer}>
       <div className={styles["footer__top"]}>
@@ -54,7 +58,14 @@ export default function Footer() {
           >
             Bijles Geven
           </a>
-          <a href="#" className={styles["footer__link"]}>
+          <a
+            href="#"
+            className={styles["footer__link"]}
+            onClick={(e) => {
+              e.preventDefault();
+              handleForms();
+            }}
+          >
             BijlesPunt
           </a>
         </div>
