@@ -1,6 +1,7 @@
 import prisma from "../config/prisma";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
+const { validationResult } = require("express-validator");
 
 // Helper function to handle encryption and hashing for each field
 const encryptAndHash = (field: string) => {
@@ -37,6 +38,14 @@ export const getContactPerson = async (req: Request, res: Response) => {
 
 export const createContactPerson = async (req: Request, res: Response) => {
   try {
+    // Check for validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({
+        success: false,
+        errors: errors.array(),
+      });
+    }
     const {
       firstName,
       lastName,

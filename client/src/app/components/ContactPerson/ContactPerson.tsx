@@ -138,6 +138,8 @@ export default function ContactPerson({
                 value={contactPerson.phoneNumber}
                 onChange={handleInputChange}
                 placeholder="+(landcode) XXX XXX XXX"
+                pattern="[0-9+]*"
+                maxLength={15}
                 required
               />
               {/* {phoneError && <div className="error-message">{phoneError}</div>} */}
