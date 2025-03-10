@@ -2,7 +2,7 @@
 
 import styles from "./page.module.scss";
 import { useState } from "react";
-import { adminLog } from "@/app/api/adminApi";
+import { adminLog } from "@/app/api/auth";
 import { useRouter } from "next/navigation";
 
 export default function LogIn() {
