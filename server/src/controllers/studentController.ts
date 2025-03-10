@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
+const { validationResult } = require("express-validator");
 
 const prisma = new PrismaClient();
 // Helper function to handle encryption and hashing for each field
@@ -49,6 +50,14 @@ export const createStudent = async (req: Request, res: Response) => {
   try {
     const user = req.user; 
     console.log("Authenticated admin:", user)
+    // Check for validation errors
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) {
+      res.status(400).json({
+        success: false,
+        errors: errors.array(),
+      });
+    }
     const {
       firstName,
       lastName,
@@ -66,6 +75,7 @@ export const createStudent = async (req: Request, res: Response) => {
       bus,
       contactPersonId,
       contactPersonData,
+      showContactPerson, // Include this field
     } = req.body;
 
     const birthDateFormatted = new Date(birthDate);
@@ -84,12 +94,16 @@ export const createStudent = async (req: Request, res: Response) => {
       encryptAndHash(street);
     const { encrypted: encryptedHouseNumber, hashed: houseNumberHash } =
       encryptAndHash(houseNumber);
+    // Convert showContactPerson to a Boolean
+
+    const hasContactPerson =
+      showContactPerson === "true" || showContactPerson === "on";
 
     const result = await prisma.$transaction(async (tx) => {
       let contactPerson = null;
 
       // Create the contact person if there is contact person data
-      if (contactPersonData) {
+      if (hasContactPerson && contactPersonData) {
         contactPerson = await tx.contactPerson.create({
           data: contactPersonData,
         });

@@ -8,9 +8,10 @@ import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
 export default function UserRegistration() {
-  // const router = useRouter();
+  const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
+  const [backendValidationFailed, setBackendValidationFailed] = useState(false);
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -41,80 +42,127 @@ export default function UserRegistration() {
       city: "",
     },
   });
-  // const [phoneError, setPhoneError] = useState("");
 
   // State to hold validation errors
-  const [errors, setErrors] = useState<{ student?: string }>({});
-
-  // const validatePhoneNumber = (value: string) => {
-  //   const phoneRegex = /^\+32\d{9}$/; // Дозволяє лише +32 і рівно 9 цифр після нього
-  //   return phoneRegex.test(value.replace(/\s+/g, ""));
-  // };
-
-  // const formatPhoneNumber = (value: string) => {
-  //   // Видаляємо всі символи, крім цифр та "+"
-  //   let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
-
-  //   if (cleanValue.startsWith("+32")) {
-  //     cleanValue = cleanValue.slice(0, 12); // Обмежуємо довжину +32 + 9 цифр (12 символів)
-
-  //     if (cleanValue.length > 3) {
-  //       return cleanValue.replace(
-  //         /^(\+32)(\d{3})(\d{2})?(\d{2})?(\d{2})?$/,
-  //         (_, p1, p2, p3, p4, p5) =>
-  //           [p1, p2, p3, p4, p5].filter(Boolean).join(" ")
-  //       );
-  //     }
-  //   }
-  //   return cleanValue; // Якщо номер не +32 або не підходить, просто повертаємо як є
-  // };
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
+    let updatedValue = value;
 
     if (name === "phoneNumber") {
-      // Дозволяємо тільки цифри та знак "+"
-      const filteredValue = value.replace(/[^0-9+]/g, ""); // Залишає тільки цифри та "+"
-  
-      // Додаткова перевірка на довжину (не більше 15 символів)
-      if (filteredValue.length > 15) {
+      // Allow only digits and "+"
+      updatedValue = value.replace(/[^0-9+]/g, "");
+
+      // Limit the length to 15 characters
+      if (updatedValue.length > 15) {
         return;
       }
-  
-      setFormData((prevFormData) => ({
-        ...prevFormData,
-        student: {
-          ...prevFormData.student,
-          [name]: filteredValue,
-        },
-      }));
-      return;
     }
 
     setFormData((prevFormData) => ({
       ...prevFormData,
       student: {
         ...prevFormData.student,
-        [name]: value,
+        [name]: updatedValue,
       },
     }));
+
+    // Clear only the specific field error
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      // Remove the grouped "student" error if the contact person checkbox is checked
+      if (showContactPerson) {
+        delete updatedErrors["student"];
+        delete updatedErrors["email"];
+      }
+
+      // Remove the grouped "student" error when email or phone number is valid
+      if (
+        (name === "email" || name === "phoneNumber") &&
+        (formData.student.email || formData.student.phoneNumber)
+      ) {
+        delete updatedErrors["student"];
+      }
+
+      // Remove email error when it's valid
+      if (name === "email" && formData.student.email) {
+        delete updatedErrors["email"];
+      }
+
+      // Remove postal code error when it's valid
+      if (name === "postalCode" && /^\d{4}$/.test(value)) {
+        delete updatedErrors["postalCode"];
+      }
+
+      return updatedErrors;
+    });
+
+    setBackendValidationFailed(false);
+  };
+
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { checked } = e.target;
+    setShowContactPerson(checked);
+
+    // Clear student error if showContactPerson is checked
+    setErrors((prevErrors: any) => {
+      if (checked) {
+        const { student, ...restErrors } = prevErrors;
+        return restErrors; // Removes 'student' error from the state
+      }
+      return prevErrors;
+    });
   };
 
   const validateForm = () => {
-    let validationErrors: { student?: string } = {};
+    let validationErrors: Record<string, string> = {};
 
+    // Require both student email and phone number only if showContactPerson is false
     if (
-      !showContactPerson &&
-      !formData.student.email &&
-      !formData.student.phoneNumber
+      (!showContactPerson &&
+        !formData.student.email &&
+        !formData.student.phoneNumber) ||
+      (!showContactPerson && !formData.student.email) ||
+      (!showContactPerson && !formData.student.phoneNumber)
     ) {
       validationErrors.student =
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
+
+    // Validate student email if it's provided
+    if (
+      formData.student.email &&
+      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(formData.student.email)
+    ) {
+      validationErrors["email"] = "Ongeldig e-mailadres.";
+    }
+
+    // Validate student postal code
+    if (
+      !formData.student.postalCode ||
+      !/^\d{4}$/.test(formData.student.postalCode)
+    ) {
+      validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
+    }
+
+    // If a contact person is provided, validate their email
+    if (showContactPerson && formData.contactPerson.email) {
+      if (
+        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(
+          formData.contactPerson.email
+        )
+      ) {
+        validationErrors["contactPersonEmail"] =
+          "Ongeldig e-mailadres voor de contactpersoon.";
+      }
+    }
+
     setErrors(validationErrors);
-    return Object.keys(validationErrors).length === 0; // Returns true if no errors
+    return Object.keys(validationErrors).length === 0;
   };
 
   // const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
@@ -122,21 +170,43 @@ export default function UserRegistration() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    console.log("Form data being sent:", formData);
+    // Clear previous backend validation state
+    setBackendValidationFailed(false);
 
-    if (
-      !showContactPerson &&
-      (!formData.student.email || !formData.student.phoneNumber)
-    ) {
-      alert("E-mailadres van de student en Telefoonnummer zijn verplicht.");
-      return; // Stop the submission
-    }
+    if (!validateForm()) return;
 
-    if (showContactPerson) {
-      const contactPersonId = await createContactPerson(formData.contactPerson);
-      await createStudent(formData.student, contactPersonId);
-    } else {
-      await createStudent(formData.student);
+    try {
+      let response;
+
+      const studentData = {
+        ...formData.student,
+      };
+
+      if (showContactPerson) {
+        const contactPersonId = await createContactPerson(
+          formData.contactPerson
+        );
+        response = await createStudent(studentData, contactPersonId);
+      } else {
+        response = await createStudent(studentData);
+      }
+
+      router.push("/pages/userRegistration");
+    } catch (error: any) {
+      console.error("Error submitting the form:", error);
+
+      // If backend returns validation errors
+      if (error.response && error.response.data && error.response.data.errors) {
+        const backendErrors: Record<string, string> = {};
+
+        error.response.data.errors.forEach(
+          (err: { path: string; msg: string }) => {
+            backendErrors[err.path] = err.msg; // Store errors using field names
+          }
+        );
+
+        setErrors(backendErrors); // Update state with backend validation errors
+      }
     }
   };
 
@@ -322,6 +392,15 @@ export default function UserRegistration() {
                   onChange={handleInputChange}
                   placeholder="Uw email"
                 />
+                {errors.email && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.email}
+                  </p>
+                )}
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
@@ -338,15 +417,28 @@ export default function UserRegistration() {
                   value={formData.student.phoneNumber}
                   onChange={handleInputChange}
                   placeholder="+(landcode) XXX XXX XXX"
-                  pattern="[0-9+]*"
-                  maxLength={15}
                 />
-                {/* {phoneError && (
-                  <p className={styles["registration-form__error"]}>
-                    {phoneError}
+                {errors.phoneNumber && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.phoneNumber}
                   </p>
-                )} */}
+                )}
               </div>
+              {errors.student && (
+                <p
+                  style={{
+                    color: "red",
+                    marginLeft: "40px",
+                    marginTop: "10px",
+                  }}
+                >
+                  {errors.student}
+                </p>
+              )}
             </div>
             <h3 className={styles["registration-form__subheading"]}>Adres</h3>
             <div className={styles["registration-form__address"]}>
@@ -367,7 +459,17 @@ export default function UserRegistration() {
                   onChange={handleInputChange}
                   required
                 />
+                {errors.postalCode && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.postalCode}
+                  </p>
+                )}
               </div>
+
               <div className={styles["registration-form__field"]}>
                 <label
                   className={styles["registration-form__label"]}
@@ -447,8 +549,10 @@ export default function UserRegistration() {
                 className={styles["registration-form__input"]}
                 id="checkbox"
                 type="checkbox"
-                onChange={(e) => setShowContactPerson(e.target.checked)}
+                checked={showContactPerson}
+                onChange={handleCheckboxChange}
               />
+
               <label
                 className={styles["registration-form__label"]}
                 htmlFor="checkbox"
@@ -469,6 +573,9 @@ export default function UserRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
+              disabled={
+                Object.keys(errors).length > 0 || backendValidationFailed
+              } // Disable if errors exist
             >
               Registreren
             </button>
