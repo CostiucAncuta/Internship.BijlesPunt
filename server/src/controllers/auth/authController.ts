@@ -21,14 +21,14 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
         });
 
         if (!user) {
-            res.status(401).json({ ok: false, message: "Ongeldige gebruikersnaam" });
+            res.status(401).json({ ok: false, message: "Ongeldige gebruikersnaam of wachtwoord." });
             return;
         }
 
         const isPasswordValid = await bcrypt.compare(password, user.password);
 
         if (!isPasswordValid) {
-            res.status(401).json({ ok: false, message: "Ongeldige wachtwoord" });
+            res.status(401).json({ ok: false, message: "Ongeldige gebruikersnaam of wachtwoord." });
             return;
         }
 
@@ -52,7 +52,7 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
         // }
 
         const accessToken = generateToken({ id: user.id, email: user.email, role: user.role });
-        const refreshToken = generateRefreshToken({ id: user.id });
+        const refreshToken = generateRefreshToken({ id: user.id, email: user.email, role: user.role });
 
         // const token = generateToken(payload)
 

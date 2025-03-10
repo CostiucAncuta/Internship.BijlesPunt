@@ -20,8 +20,9 @@ export const adminLog = async (user: { email: string, password: string }) => {
 
         if (result.role === 'ADMIN') {
             console.log("Aanmelden gelukt. Gebruiker is admin.");
-            sessionStorage.setItem('token', result.accessToken);
-            return { ok: true, message: "Aanmelden gelukt als admin", accessToken: result.token }
+            sessionStorage.setItem('accessToken', result.accessToken);
+            sessionStorage.setItem('refreshToken', result.refreshToken)
+            return { ok: true, message: "Aanmelden gelukt als admin", accessToken: result.accessToken }
         } else {
             console.log("Toegang geweigerd. Gebruiker is geen admin.")
             return { ok: false, error: "Toegang geweigerd. Allen admins zijn toegestaan."}
@@ -32,13 +33,23 @@ export const adminLog = async (user: { email: string, password: string }) => {
     }
 };
 
-// auth.ts o authApi.ts (este archivo puede llamarse como prefieras)
+const getCookie = (name: string): string | null => {
+    const value = `; ${document.cookie}`; // Asegúrate de agregar un `;` al principio para manejar cookies al principio.
+    const parts: string[] = value.split(`; ${name}=`); // Dividimos por el nombre de la cookie
+  
+    if (parts.length === 2) {
+      return parts[1].split(';')[0]; // Devuelve el valor de la cookie
+    }
+  
+    return null; // Si no encontramos la cookie, retornamos null
+  };
+  
 export const refreshAccessToken = async () => {
-    const refreshToken = sessionStorage.getItem("refreshToken");
+    const refreshToken = getCookie("refreshToken");
     
     if (!refreshToken) {
       console.log("No refresh token found");
-      return null; // Si no hay refresh token, retornamos null
+      return null;
     }
   
     try {
@@ -50,15 +61,15 @@ export const refreshAccessToken = async () => {
   
       if (response.ok) {
         const data = await response.json();
-        sessionStorage.setItem("accessToken", data.accessToken); // Guardamos el nuevo access token
-        return data.accessToken; // Retornamos el nuevo token de acceso
+        sessionStorage.setItem("accessToken", data.accessToken); 
+        return data.accessToken; 
       } else {
         console.log("Failed to refresh token");
-        return null; // Si falla la renovación del token, retornamos null
+        return null;
       }
     } catch (error) {
       console.log("Error while refreshing access token", error);
-      return null; // Si ocurre un error en la solicitud, retornamos null
+      return null; 
     }
   };
   
