@@ -7,6 +7,20 @@ import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
+const checkAdminRole = () => {
+  const token = sessionStorage.getItem("accessToken");
+  if (token) {
+    try {
+      const decodedToken = JSON.parse(atob(token.split(".")[1]));
+      return decodedToken.role === "ADMIN";
+    } catch (error) {
+      console.log("Error:", error);
+      return false;
+    }
+  }
+  return false;
+};
+
 export default function UserRegistration() {
   const router = useRouter();
   const birthdateRef = useRef(null);
@@ -45,6 +59,20 @@ export default function UserRegistration() {
 
   // State to hold validation errors
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    if (!checkAdminRole()) {
+      router.push("/pages/no-access");
+    } else {
+      setIsAdmin(true);
+    }
+  }, [router]);
+
+  if (!isAdmin) {
+    alert("Only admins can access!");
+    return null;
+  }
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>

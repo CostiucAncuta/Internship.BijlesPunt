@@ -17,6 +17,7 @@ export const verifyAdmin = (req: Request, res: Response, next: NextFunction): vo
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     // Enviar respuesta sin retornar nada
     res.status(401).json({ error: "Ongeautoriseerd, ontbrekend token" });
+    res.redirect("/admin/login")
     return; // Aquí se usa `return` para evitar que siga ejecutándose el código posterior, pero **no se debe retornar un valor**
   }
 
@@ -33,6 +34,7 @@ export const verifyAdmin = (req: Request, res: Response, next: NextFunction): vo
       res.status(403).json({
         error: "Toegang geweigerd, alleen beheerders kunnen deze actie uitvoeren",
       });
+      res.redirect("/admin/login")
       return; // Evitar que el código continúe después de enviar una respuesta
     }
 
