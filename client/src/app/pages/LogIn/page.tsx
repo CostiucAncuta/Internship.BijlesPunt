@@ -22,7 +22,16 @@ export default function LogIn() {
 
       if (result.ok) {
         setSuccessMessage(result.message || "U bent ingelogd!");
-        setTimeout(() => router.push("/pages/userRegistration"), 1000);
+
+        setTimeout(() => {
+          if (result.role === "ADMIN") {
+            router.push("/pages/userRegistration"); // Redirección para admins
+          } else if (result.role === "COACH" || result.role === "STUDENT") {
+            router.push("/pages/UsersPage"); // Redirección para coaches
+          } else {
+            setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
+          }
+        }, 1000);
       } else {
         setErrorMessage(
           result.error || "Ongeldige gebruikersnaam of wachtwoord."

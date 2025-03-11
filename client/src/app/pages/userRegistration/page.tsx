@@ -69,10 +69,10 @@ export default function UserRegistration() {
     }
   }, [router]);
 
-  if (!isAdmin) {
-    alert("Only admins can access!");
-    return null;
-  }
+  // if (!isAdmin) {
+  //   alert("Only admins can access!");
+  //   return null;
+  // }
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>

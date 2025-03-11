@@ -31,10 +31,7 @@ export const verifyAdmin = (req: Request, res: Response, next: NextFunction): vo
 
     // Verificar si el rol es ADMIN
     if (decoded.role !== "ADMIN") {
-      res.status(403).json({
-        error: "Toegang geweigerd, alleen beheerders kunnen deze actie uitvoeren",
-      });
-      res.redirect("/admin/login")
+      res.redirect("/pages/UsersPage")
       return; // Evitar que el código continúe después de enviar una respuesta
     }
 

@@ -32,10 +32,10 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
             return;
         }
 
-        if (user.role !== "ADMIN") {
-            res.status(403).json({ ok: false, message: "Je hebt geen toegang, allen admins toegestaan" });
-            return;
-        }
+        // if (user.role !== "ADMIN") {
+        //     res.status(403).json({ ok: false, message: "Je hebt geen toegang, allen admins toegestaan" });
+        //     return;
+        // }
 
         // const payload = {
         //     id: user.id,
@@ -63,7 +63,7 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
             maxAge: cookieAge, 
           });
 
-        res.json({ ok: true, accessToken, role: user.role, message: "Je bent ingelogd als admin!" });
+        res.json({ ok: true, accessToken, role: user.role, message: "Je bent ingelogd!" });
     } catch (error) {
         console.error("Inloggen mislukt:", error);
         res.status(500).json({ ok: false, message: "Inloggen mislukt. Probeer het later opnieuw." });

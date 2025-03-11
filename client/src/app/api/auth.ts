@@ -18,15 +18,10 @@ export const adminLog = async (user: { email: string, password: string }) => {
 
         const result = await response.json();
 
-        if (result.role === 'ADMIN') {
-            console.log("Aanmelden gelukt. Gebruiker is admin.");
-            sessionStorage.setItem('accessToken', result.accessToken);
-            sessionStorage.setItem('refreshToken', result.refreshToken)
-            return { ok: true, message: "Aanmelden gelukt als admin", accessToken: result.accessToken }
-        } else {
-            console.log("Toegang geweigerd. Gebruiker is geen admin.")
-            return { ok: false, error: "Toegang geweigerd. Allen admins zijn toegestaan."}
-        }
+        sessionStorage.setItem('accessToken', result.accessToken);
+        sessionStorage.setItem('refreshToken', result.refreshAccessToken);
+
+        return { ok: true, role: result.role, message: "Aanmelden gelukt als " + result.role }
     } catch (error) {
         console.error('Error:', error);
         return { ok: false, error: "Er ging iets mis, probeer het later opnieuw." };
