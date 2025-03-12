@@ -7,20 +7,6 @@ import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 
-const checkAdminRole = () => {
-  const token = sessionStorage.getItem("accessToken");
-  if (token) {
-    try {
-      const decodedToken = JSON.parse(atob(token.split(".")[1]));
-      return decodedToken.role === "ADMIN";
-    } catch (error) {
-      console.log("Error:", error);
-      return false;
-    }
-  }
-  return false;
-};
-
 export default function UserRegistration() {
   const router = useRouter();
   const birthdateRef = useRef(null);
@@ -62,17 +48,22 @@ export default function UserRegistration() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    if (!checkAdminRole()) {
-      router.push("/pages/no-access");
+    const userRole = sessionStorage.getItem("role");
+    console.log("User role: ", userRole);
+
+    if (!userRole) {
+      router.push("/pages/LogIn");
+      return;
+    }
+
+    if (userRole !== "ADMIN") {
+      console.log("Not admin, redirecting...");
+      router.push("/pages/UsersPage");
     } else {
+      console.log("Admin, continuing...");
       setIsAdmin(true);
     }
   }, [router]);
-
-  // if (!isAdmin) {
-  //   alert("Only admins can access!");
-  //   return null;
-  // }
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -263,6 +254,9 @@ export default function UserRegistration() {
       birthdateRef.current.max = today;
     }
   }, []);
+
+  if (isAdmin === null) return <p>Loading...</p>;
+  if (!isAdmin) return <p>You don't have access to this page.</p>;
 
   return (
     <div className={styles.page}>

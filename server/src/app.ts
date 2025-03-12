@@ -21,6 +21,6 @@ app.use(cookieParser());
 
 app.use("/students", studentRoutes);
 app.use("/contact", contactPersonRoutes);
-app.use("/admin", authRoutes);
+app.use("/auth", authRoutes);
 
 export default app;
