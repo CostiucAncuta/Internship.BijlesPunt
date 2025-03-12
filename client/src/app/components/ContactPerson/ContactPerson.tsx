@@ -60,12 +60,23 @@ export default function ContactPerson({
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    let updatedValue = value;
+
+    if (name === "phoneNumber") {
+      // Allow only digits and "+"
+      updatedValue = value.replace(/[^0-9+]/g, "");
+
+      // Limit the length to 15 characters
+      if (updatedValue.length > 15) {
+        return;
+      }
+    }
 
     setFormData((prevFormData: any) => ({
       ...prevFormData,
       contactPerson: {
         ...prevFormData.contactPerson,
-        [name]: value,
+        [name]: updatedValue,
       },
     }));
   };
@@ -142,7 +153,6 @@ export default function ContactPerson({
                 maxLength={15}
                 required
               />
-              {/* {phoneError && <div className="error-message">{phoneError}</div>} */}
             </div>
           </div>
           <h3 className="registration-form__subheading">Adres</h3>
