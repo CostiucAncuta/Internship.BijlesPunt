@@ -25,7 +25,7 @@ export default function LogIn() {
 
         setTimeout(() => {
           if (result.role === "ADMIN") {
-            router.push("/pages/userRegistration"); // Redirección para admins
+            router.push("/pages/formLinks"); // Redirección para admins
           } else if (result.role === "COACH" || result.role === "STUDENT") {
             router.push("/pages/UsersPage"); // Redirección para coaches
           } else {
