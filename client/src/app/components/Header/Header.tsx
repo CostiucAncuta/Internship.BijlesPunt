@@ -44,10 +44,6 @@ export default function Header() {
     router.push("/pages/formLinks");
   };
 
-  // const handleLinkClick = () => {
-  //   setMenuOpen(false);
-  // };
-
   return (
     <header className={styles.header}>
       <div className={styles["header__left-side"]}>

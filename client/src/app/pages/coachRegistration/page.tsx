@@ -164,7 +164,6 @@ export default function CoachRegistration() {
       })
     );
   };
-  
 
   return (
     <div className={styles.page}>
@@ -360,6 +359,8 @@ export default function CoachRegistration() {
                     id="phone"
                     name="phoneNumber"
                     placeholder="+(landcode) XXX XXX XXX"
+                    pattern="[0-9+]*"
+                    maxLength={15}
                   />
                 </div>
               </div>
