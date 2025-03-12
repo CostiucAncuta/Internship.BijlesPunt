@@ -1,27 +1,36 @@
 //API create
+
+import { refreshAccessToken } from "./auth";
 export const createStudent = async (
   studentData: any,
   contactPersonId?: number
 ) => {
-  // console.log("Data to send:", studentData); // Verify that the sent data is accurated
+  let accessToken = sessionStorage.getItem("accessToken");
 
   try {
     const response = await fetch("http://localhost:4000/students/add", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}` },
       body: JSON.stringify({ ...studentData, contactPersonId }),
+      credentials: 'include',
     });
 
-    // console.log("API response:", response);
+    if (response.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        return createStudent(studentData, contactPersonId);
+      }
+      return { error: "Sessie verlopen, log opnieuw in."}
+    }
 
     if (response.ok) {
       const result = await response.json();
       return result;
     } else {
-      throw new Error("Error with the API response");
+      throw new Error("API fout");
     }
   } catch (error) {
-    console.log(error);
+    console.log("Fout bij het aanmaken van student", error);
   }
 };
 
