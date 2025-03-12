@@ -1,10 +1,31 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import styles from "./page.module.scss";
 import { useRouter } from "next/navigation";
 
 export default function formLinks() {
   const router = useRouter();
+
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const userRole = sessionStorage.getItem("role");
+    console.log("User role: ", userRole);
+
+    if (!userRole) {
+      router.push("/pages/LogIn");
+      return;
+    }
+
+    if (userRole !== "ADMIN") {
+      console.log("Not admin, redirecting...");
+      router.push("/pages/UsersPage");
+    } else {
+      console.log("Admin, continuing...");
+      setIsAdmin(true);
+    }
+  }, [router]);
 
   const handleStudentRegistration = () => {
     router.push("/pages/userRegistration");
@@ -13,6 +34,9 @@ export default function formLinks() {
   const handleCoachRegistration = () => {
     router.push("/pages/coachRegistration");
   };
+
+  if (isAdmin === null) return <p>Loading...</p>;
+  if (!isAdmin) return <p>You don't have access to this page.</p>;
 
   return (
     <div className={styles.page}>
