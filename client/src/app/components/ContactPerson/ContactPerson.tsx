@@ -1,24 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useValidation } from "@/app/hooks/useValidation";
 import "@/app/globals.scss";
-
-// const formatPhoneNumber = (value: string) => {
-//   let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
-
-//   if (cleanValue.startsWith("+32") && cleanValue.length > 3) {
-//     return cleanValue.replace(
-//       /^(\+32)(\d{3})(\d{2})(\d{2})(\d{2})$/,
-//       "$1 $2 $3 $4 $5"
-//     );
-//   }
-//   return cleanValue;
-// };
-
-// const validatePhoneNumber = (value: string) => {
-//   const phoneRegex = /^\+32\d{9}$/; // Дозволяє лише +32 і рівно 9 цифр після нього
-//   return phoneRegex.test(value);
-// };
 
 export default function ContactPerson({
   contactPerson,
@@ -26,7 +10,7 @@ export default function ContactPerson({
   student,
 }: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
-  // const [phoneError, setPhoneError] = useState("");
+  const { errors, setErrors } = useValidation(); // Use validation hook
 
   useEffect(() => {
     // When the useStudentAddress is checked, copy the student's address to the contact person's address
@@ -68,6 +52,17 @@ export default function ContactPerson({
         [name]: value,
       },
     }));
+    // Clear error when corrected
+    setErrors((prevErrors: any) => {
+      const updatedErrors = { ...prevErrors };
+      if (
+        name === "email" &&
+        /^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(value)
+      ) {
+        delete updatedErrors["contactPerson.email"];
+      }
+      return updatedErrors;
+    });
   };
 
   return (
@@ -125,6 +120,9 @@ export default function ContactPerson({
                 placeholder="Vul het e-mailadres van de contactpersoon in"
                 required
               />
+              {errors[contactPerson.email] && (
+                <p style={{ color: "red" }}>{[errors.contactPerson.email]}</p>
+              )}
             </div>
             <div className="registration-form__field">
               <label className="registration-form__label" htmlFor="phone">
@@ -142,7 +140,6 @@ export default function ContactPerson({
                 maxLength={15}
                 required
               />
-              {/* {phoneError && <div className="error-message">{phoneError}</div>} */}
             </div>
           </div>
           <h3 className="registration-form__subheading">Adres</h3>

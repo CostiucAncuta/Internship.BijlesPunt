@@ -6,12 +6,14 @@ import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
+import { useValidation } from "@/app/hooks/useValidation";
 
 export default function UserRegistration() {
   const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [backendValidationFailed, setBackendValidationFailed] = useState(false);
+
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -44,7 +46,10 @@ export default function UserRegistration() {
   });
 
   // State to hold validation errors
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  // const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // Use custom hook for validation
+  const { errors, validateForm, setErrors } = useValidation();
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -53,14 +58,9 @@ export default function UserRegistration() {
     let updatedValue = value;
 
     if (name === "phoneNumber") {
-      // Allow only digits and "+"
-      updatedValue = value.replace(/[^0-9+]/g, "");
-
-      // Limit the length to 15 characters
-      if (updatedValue.length > 15) {
-        return;
-      }
-    }
+      updatedValue = value.replace(/[^0-9+]/g, ""); // Allow only digits and "+"
+      if (updatedValue.length > 15) return;
+    } // Limit the length to 15 characters
 
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -98,6 +98,15 @@ export default function UserRegistration() {
         delete updatedErrors["postalCode"];
       }
 
+      // // Remove email error when it's valid
+      // if (
+      //   name === "email" &&
+      //   showContactPerson &&
+      //   formData.contactPerson.email
+      // ) {
+      //   delete updatedErrors["email"];
+      // }
+
       return updatedErrors;
     });
 
@@ -118,52 +127,52 @@ export default function UserRegistration() {
     });
   };
 
-  const validateForm = () => {
-    let validationErrors: Record<string, string> = {};
+  // const validateForm = () => {
+  //   let validationErrors: Record<string, string> = {};
 
-    // Require both student email and phone number only if showContactPerson is false
-    if (
-      (!showContactPerson &&
-        !formData.student.email &&
-        !formData.student.phoneNumber) ||
-      (!showContactPerson && !formData.student.email) ||
-      (!showContactPerson && !formData.student.phoneNumber)
-    ) {
-      validationErrors.student =
-        "E-mailadres van de student en Telefoonnummer zijn verplicht.";
-    }
+  //   // Require both student email and phone number only if showContactPerson is false
+  //   if (
+  //     (!showContactPerson &&
+  //       !formData.student.email &&
+  //       !formData.student.phoneNumber) ||
+  //     (!showContactPerson && !formData.student.email) ||
+  //     (!showContactPerson && !formData.student.phoneNumber)
+  //   ) {
+  //     validationErrors.student =
+  //       "E-mailadres van de student en Telefoonnummer zijn verplicht.";
+  //   }
 
-    // Validate student email if it's provided
-    if (
-      formData.student.email &&
-      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(formData.student.email)
-    ) {
-      validationErrors["email"] = "Ongeldig e-mailadres.";
-    }
+  //   // Validate student email if it's provided
+  //   if (
+  //     formData.student.email &&
+  //     !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(formData.student.email)
+  //   ) {
+  //     validationErrors["email"] = "Ongeldig e-mailadres.";
+  //   }
 
-    // Validate student postal code
-    if (
-      !formData.student.postalCode ||
-      !/^\d{4}$/.test(formData.student.postalCode)
-    ) {
-      validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
-    }
+  //   // Validate student postal code
+  //   if (
+  //     !formData.student.postalCode ||
+  //     !/^\d{4}$/.test(formData.student.postalCode)
+  //   ) {
+  //     validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
+  //   }
 
-    // If a contact person is provided, validate their email
-    if (showContactPerson && formData.contactPerson.email) {
-      if (
-        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(
-          formData.contactPerson.email
-        )
-      ) {
-        validationErrors["contactPersonEmail"] =
-          "Ongeldig e-mailadres voor de contactpersoon.";
-      }
-    }
+  //   // If a contact person is provided, validate their email
+  //   if (showContactPerson && formData.contactPerson.email) {
+  //     if (
+  //       !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(
+  //         formData.contactPerson.email
+  //       )
+  //     ) {
+  //       validationErrors["contactPersonEmail"] =
+  //         "Ongeldig e-mailadres voor de contactpersoon.";
+  //     }
+  //   }
 
-    setErrors(validationErrors);
-    return Object.keys(validationErrors).length === 0;
-  };
+  //   setErrors(validationErrors);
+  //   return Object.keys(validationErrors).length === 0;
+  // };
 
   // const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
 
@@ -173,7 +182,7 @@ export default function UserRegistration() {
     // Clear previous backend validation state
     setBackendValidationFailed(false);
 
-    if (!validateForm()) return;
+    if (!validateForm(formData, showContactPerson)) return;
 
     try {
       let response;
@@ -566,6 +575,8 @@ export default function UserRegistration() {
                 contactPerson={formData.contactPerson}
                 setFormData={setFormData}
                 onSubmit={onSubmit}
+                errors={errors} // Pass errors
+                setErrors={setErrors} // Pass setErrors
               />
             )}
           </div>
