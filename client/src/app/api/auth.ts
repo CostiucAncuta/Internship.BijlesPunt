@@ -18,10 +18,8 @@ export const adminLog = async (user: { email: string, password: string }) => {
 
         const result = await response.json();
 
-        sessionStorage.setItem('accessToken', result.accessToken);
+        // sessionStorage.setItem('accessToken', result.accessToken);
         sessionStorage.setItem('role', result.role);
-
-        sessionStorage.setItem('refreshToken', result.refreshAccessToken);
 
         return { ok: true, role: result.role, message: "Aanmelden gelukt als " + result.role }
     } catch (error) {
@@ -63,7 +61,7 @@ export const refreshAccessToken = async () => {
       }
 
       const data = await response.json();
-      sessionStorage.setItem("accessToken", data.accessToken);
+      // sessionStorage.setItem("accessToken", data.accessToken);
       return data.accessToken;
   
       // if (response.ok) {
