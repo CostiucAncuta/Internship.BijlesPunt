@@ -259,7 +259,7 @@ export default function UserRegistration() {
   if (!isAdmin) return <p>You don't have access to this page.</p>;
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <form className={styles["registration-form"]} onSubmit={onSubmit}>
         <div className={styles["registration-form__left-side"]}>
           <h2 className={styles["registration-form__heading"]}>
@@ -604,6 +604,6 @@ export default function UserRegistration() {
           </div>
         </div>
       </form>
-    </div>
+    </main>
   );
 }

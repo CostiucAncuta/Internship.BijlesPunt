@@ -2,7 +2,7 @@ import styles from "./page.module.scss";
 
 export default function AskLessons() {
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <div className={styles.container}>
         <div className={styles["container-content"]}>
           <h1 className={styles["container-content__heading"]}>
@@ -124,6 +124,6 @@ export default function AskLessons() {
           </form>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
