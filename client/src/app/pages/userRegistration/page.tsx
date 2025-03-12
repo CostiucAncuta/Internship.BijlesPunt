@@ -45,6 +45,25 @@ export default function UserRegistration() {
 
   // State to hold validation errors
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const userRole = sessionStorage.getItem("role");
+    console.log("User role: ", userRole);
+
+    if (!userRole) {
+      router.push("/pages/LogIn");
+      return;
+    }
+
+    if (userRole !== "ADMIN") {
+      console.log("Not admin, redirecting...");
+      router.push("/pages/UsersPage");
+    } else {
+      console.log("Admin, continuing...");
+      setIsAdmin(true);
+    }
+  }, [router]);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -235,6 +254,9 @@ export default function UserRegistration() {
       birthdateRef.current.max = today;
     }
   }, []);
+
+  if (isAdmin === null) return <p>Loading...</p>;
+  if (!isAdmin) return <p>You don't have access to this page.</p>;
 
   return (
     <div className={styles.page}>

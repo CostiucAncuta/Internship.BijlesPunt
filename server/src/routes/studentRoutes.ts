@@ -5,6 +5,8 @@ import {
   deleteStudent,
   updateStudent,
 } from "../controllers/studentController";
+
+import { verifyAdmin } from "../middleware/authMiddleware";
 import {
   validateStudent,
   handleValidationErrors,
@@ -14,7 +16,7 @@ const router = Router();
 
 router.get("/all", getStudents);
 router.post(
-  "/add",
+  "/add", verifyAdmin,
   [...validateStudent, handleValidationErrors],
   createStudent
 );

@@ -1,8 +1,9 @@
-import prisma from "../config/prisma";
+import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
 const { validationResult } = require("express-validator");
 
+const prisma = new PrismaClient();
 // Helper function to handle encryption and hashing for each field
 const encryptAndHash = (field: string) => {
   const encrypted = encryptData(field);
@@ -47,6 +48,8 @@ export const getStudents = async (req: Request, res: Response) => {
 
 export const createStudent = async (req: Request, res: Response) => {
   try {
+    const user = req.user; 
+    console.log("Authenticated admin:", user)
     // Check for validation errors
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
