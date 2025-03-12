@@ -31,7 +31,6 @@
         font-size: 18px;
         text-decoration: none;
         color: $blue-color;
-
         &:hover {
           color: darken($orange-color, 10%);
         }
@@ -78,7 +77,7 @@
 
 @media (max-width: 767px) {
   .footer {
-    height: 340px;
+    height: 360px;
     .footer__top {
       margin-top: 20px;
       width: 90%;
