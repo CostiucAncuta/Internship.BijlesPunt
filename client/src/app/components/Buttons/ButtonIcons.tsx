@@ -1,4 +1,3 @@
-// Button with Plus Icon in a Box
 export const AddButtonIcon = ({
   size,
   height,

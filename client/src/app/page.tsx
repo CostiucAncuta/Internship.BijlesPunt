@@ -7,12 +7,8 @@ import styles from "./page.module.scss";
 export default function Home() {
   const router = useRouter();
 
-  const handleStudentRegistration = () => {
-    router.push("/pages/userRegistration");
-  };
-
-  const handleCoachRegistration = () => {
-    router.push("/pages/coachRegistration");
+  const handleAskLessons = () => {
+    router.push("/pages/AskLessons");
   };
 
   const location = "/images/logo_location.png";
@@ -26,7 +22,14 @@ export default function Home() {
         <p className={styles["title-page__moto"]}>
           Samen leren, samen groeien!
         </p>
-        <a href="#" className={styles["title-page__link"]}>
+        <a
+          href="#"
+          className={styles["title-page__link"]}
+          onClick={(e) => {
+            e.preventDefault();
+            handleAskLessons();
+          }}
+        >
           Bijles Aanvragen
         </a>
       </section>
@@ -124,7 +127,9 @@ export default function Home() {
         </div>
         <div className={styles["contact-page__form"]}>
           <form className={styles["contact-page__form--container"]}>
-            <h3 className={styles["contact-page__form--heading"]}>Contacteer ons</h3>
+            <h3 className={styles["contact-page__form--heading"]}>
+              Contacteer ons
+            </h3>
             <div className={styles["contact-page__form--content"]}>
               <div className={styles["contact-page__form--name"]}>
                 <input
@@ -178,26 +183,6 @@ export default function Home() {
           </form>
         </div>
       </section>
-      {/* <a
-        className={styles["student__link"]}
-        href="#"
-        onClick={(e) => {
-          e.preventDefault();
-          handleStudentRegistration();
-        }}
-      >
-        Student Registreren
-      </a>
-      <a
-        className={styles["coach__link"]}
-        href="#"
-        onClick={(e) => {
-          e.preventDefault();
-          handleCoachRegistration();
-        }}
-      >
-        Coach Registreren
-      </a> */}
     </div>
   );
 }

@@ -60,6 +60,7 @@ export default function ContactPerson({
     if (name === "phoneNumber") {
       // Allow only digits and "+"
       updatedValue = value.replace(/[^0-9+]/g, "");
+
       if (updatedValue.length > 15) return;
     }
 

@@ -2,7 +2,7 @@
 
 import styles from "./page.module.scss";
 import { useState } from "react";
-import { adminLog } from "@/app/api/adminApi";
+import { adminLog } from "@/app/api/auth";
 import { useRouter } from "next/navigation";
 
 export default function LogIn() {
@@ -22,7 +22,16 @@ export default function LogIn() {
 
       if (result.ok) {
         setSuccessMessage(result.message || "U bent ingelogd!");
-        setTimeout(() => router.push("/pages/userRegistration"), 1000);
+
+        setTimeout(() => {
+          if (result.role === "ADMIN") {
+            router.push("/pages/formLinks"); // Redirección para admins
+          } else if (result.role === "COACH" || result.role === "STUDENT") {
+            router.push("/pages/UsersPage"); // Redirección para coaches
+          } else {
+            setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
+          }
+        }, 1000);
       } else {
         setErrorMessage(
           result.error || "Ongeldige gebruikersnaam of wachtwoord."
@@ -37,7 +46,7 @@ export default function LogIn() {
   };
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <form className={styles["registration-form"]} onSubmit={handleSubmit}>
         <div className={styles["registration-form__header"]}>
           <h2>Inloggen</h2>
@@ -96,6 +105,6 @@ export default function LogIn() {
           </button>
         </div>
       </form>
-    </div>
+    </main>
   );
 }

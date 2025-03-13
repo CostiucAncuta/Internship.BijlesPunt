@@ -166,7 +166,7 @@ export default function CoachRegistration() {
   };
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <form className={styles["registration-form"]}>
         <div className={styles["registration-form__left-side"]}>
           <h2 className={styles["registration-form__heading"]}>
@@ -359,6 +359,8 @@ export default function CoachRegistration() {
                     id="phone"
                     name="phoneNumber"
                     placeholder="+(landcode) XXX XXX XXX"
+                    pattern="[0-9+]*"
+                    maxLength={15}
                   />
                 </div>
               </div>
@@ -458,6 +460,6 @@ export default function CoachRegistration() {
           </div>
         </div>
       </form>
-    </div>
+    </main>
   );
 }
