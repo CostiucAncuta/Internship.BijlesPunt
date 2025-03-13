@@ -45,10 +45,9 @@ export default function UserRegistration() {
     },
   });
 
-  // State to hold validation errors
-
-// Use custom hook for validation
+  // Use custom hook for validation
   const { errors, validateForm, setErrors } = useValidation();
+
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -68,7 +67,6 @@ export default function UserRegistration() {
       setIsAdmin(true);
     }
   }, [router]);
-
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -93,7 +91,7 @@ export default function UserRegistration() {
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
 
-      // Remove the grouped "student" error if the contact person checkbox is checked
+      // Remove error if the contact person checkbox is checked
       if (showContactPerson) {
         delete updatedErrors["student"];
         delete updatedErrors["email"];
@@ -117,15 +115,6 @@ export default function UserRegistration() {
         delete updatedErrors["postalCode"];
       }
 
-      // // Remove email error when it's valid
-      // if (
-      //   name === "email" &&
-      //   showContactPerson &&
-      //   formData.contactPerson.email
-      // ) {
-      //   delete updatedErrors["email"];
-      // }
-
       return updatedErrors;
     });
 
@@ -136,15 +125,6 @@ export default function UserRegistration() {
     const { checked } = e.target;
     setShowContactPerson(checked);
 
-    // Clear student error if showContactPerson is checked
-    // setErrors((prevErrors: any) => {
-    //   if (checked) {
-    //     const { student, ...restErrors } = prevErrors;
-    //     return restErrors; // Removes 'student' error from the state
-    //   }
-    //   return prevErrors;
-    // });
-
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
       if (checked) {
@@ -154,58 +134,9 @@ export default function UserRegistration() {
     });
   };
 
-  // const validateForm = () => {
-  //   let validationErrors: Record<string, string> = {};
-
-  //   // Require both student email and phone number only if showContactPerson is false
-  //   if (
-  //     (!showContactPerson &&
-  //       !formData.student.email &&
-  //       !formData.student.phoneNumber) ||
-  //     (!showContactPerson && !formData.student.email) ||
-  //     (!showContactPerson && !formData.student.phoneNumber)
-  //   ) {
-  //     validationErrors.student =
-  //       "E-mailadres van de student en Telefoonnummer zijn verplicht.";
-  //   }
-
-  //   // Validate student email if it's provided
-  //   if (
-  //     formData.student.email &&
-  //     !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(formData.student.email)
-  //   ) {
-  //     validationErrors["email"] = "Ongeldig e-mailadres.";
-  //   }
-
-  //   // Validate student postal code
-  //   if (
-  //     !formData.student.postalCode ||
-  //     !/^\d{4}$/.test(formData.student.postalCode)
-  //   ) {
-  //     validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
-  //   }
-
-  //   // If a contact person is provided, validate their email
-  //   if (showContactPerson && formData.contactPerson.email) {
-  //     if (
-  //       !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(
-  //         formData.contactPerson.email
-  //       )
-  //     ) {
-  //       validationErrors["contactPersonEmail"] =
-  //         "Ongeldig e-mailadres voor de contactpersoon.";
-  //     }
-  //   }
-
-  //   setErrors(validationErrors);
-  //   return Object.keys(validationErrors).length === 0;
-  // };
-
-  // const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
-
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Submitting data:", formData);
+    // console.log("Submitting data:", formData);
 
     // Clear previous backend validation state
     setBackendValidationFailed(false);
@@ -228,7 +159,7 @@ export default function UserRegistration() {
         response = await createStudent(studentData);
       }
 
-      router.push("/pages/userRegistration");
+      router.push("/");
     } catch (error: any) {
       console.error("Error submitting the form:", error);
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import { createCoach } from "@/app/api/coachesApi";
+import { useRouter } from "next/navigation";
 import Select from "react-select";
 import styles from "./page.module.scss";
 import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
@@ -104,12 +106,30 @@ const customStyles = {
 };
 
 export default function CoachRegistration() {
+  const router = useRouter();
   const [inputs, setInputs] = useState([
     { id: uuidv4(), selectedOptions: [], filteredLevels: levels },
   ]);
   const birthdateRef = useRef(null);
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [filteredLevels, setFilteredLevels] = useState(levels);
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    birthDate: "",
+    socialSecurityNumber: "",
+    notes: "",
+    subject: "",
+    educationalLevel: "",
+    email: "",
+    phoneNumber: "",
+    street: "",
+    houseNumber: "",
+    postalCode: "",
+    city: "",
+    bus: "",
+  });
 
   useEffect(() => {
     if (birthdateRef.current) {
@@ -165,9 +185,78 @@ export default function CoachRegistration() {
     );
   };
 
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      // Get the selected subject and levels from the first input (or handle multiple subjects if needed)
+      const selectedSubject = inputs[0].selectedOptions.find((opt) =>
+        subjects.some((subject) => subject.value === opt.value)
+      );
+
+      const selectedLevels = inputs[0].selectedOptions
+        .filter((opt) => levels.some((level) => level.value === opt.value))
+        .map((level) => level.value)
+        .join(", "); // Combine levels into a single string
+
+      const coachData = {
+        firstName: formData.firstName,
+        lastName: formData.lastName,
+        birthDate: formData.birthDate,
+        socialSecurityNumber: formData.socialSecurityNumber,
+        notes: formData.notes,
+        subject: formData.subject,
+        educationalLevel: selectedLevels,
+        email: formData.email,
+        phoneNumber: formData.phoneNumber,
+        street: formData.street,
+        houseNumber: formData.houseNumber,
+        postalCode: formData.postalCode,
+        city: formData.city,
+        bus: formData.bus,
+      };
+
+      const result = await createCoach(coachData);
+      if (result) {
+        // Reset form
+        setFormData({
+          firstName: "",
+          lastName: "",
+          birthDate: "",
+          socialSecurityNumber: "",
+          notes: "",
+          subject: "",
+          educationalLevel: "",
+          email: "",
+          phoneNumber: "",
+          street: "",
+          houseNumber: "",
+          postalCode: "",
+          city: "",
+          bus: "",
+        });
+        setInputs([
+          { id: uuidv4(), selectedOptions: [], filteredLevels: levels },
+        ]);
+      }
+      router.push("/");
+    } catch (error) {
+      console.error("Registration failed:", error);
+      alert("Failed to register coach. Please try again.");
+    }
+  };
+
   return (
     <main className={styles.page}>
-      <form className={styles["registration-form"]}>
+      <form className={styles["registration-form"]} onSubmit={onSubmit}>
         <div className={styles["registration-form__left-side"]}>
           <h2 className={styles["registration-form__heading"]}>
             Persoonlijke gegevens
@@ -185,6 +274,8 @@ export default function CoachRegistration() {
                 id="voornaam"
                 type="text"
                 name="firstName"
+                value={formData.firstName}
+                onChange={handleInputChange}
                 placeholder="Voornaam van de coach"
                 required
               />
@@ -201,6 +292,8 @@ export default function CoachRegistration() {
                 id="naam"
                 type="text"
                 name="lastName"
+                value={formData.lastName}
+                onChange={handleInputChange}
                 placeholder="Naam van de coach"
                 required
               />
@@ -218,6 +311,8 @@ export default function CoachRegistration() {
                 type="date"
                 name="birthDate"
                 ref={birthdateRef}
+                value={formData.birthDate}
+                onChange={handleInputChange}
                 required
               />
             </div>
@@ -230,9 +325,11 @@ export default function CoachRegistration() {
               </label>
               <input
                 className={styles["registration-form__input"]}
-                id="school"
+                id="socialSecurityNumber"
                 type="text"
-                name="school"
+                name="socialSecurityNumber"
+                value={formData.socialSecurityNumber}
+                onChange={handleInputChange}
                 placeholder="Vul het rijksregisternummer in"
                 required
               />
@@ -247,6 +344,9 @@ export default function CoachRegistration() {
               <textarea
                 className={styles["registration-form__input"]}
                 id="notities"
+                name="notes"
+                value={formData.notes}
+                onChange={handleInputChange}
                 placeholder="Als u nog iets wilt toevoegen..."
               ></textarea>
             </div>
@@ -273,6 +373,15 @@ export default function CoachRegistration() {
                         className={styles["registration-form__input"]}
                         options={subjects}
                         isMulti={false}
+                        value={subjects.find(
+                          (subject) => subject.value === formData.subject
+                        )}
+                        onChange={(selected) => {
+                          setFormData((prev) => ({
+                            ...prev,
+                            subject: selected?.value || "",
+                          }));
+                        }}
                         styles={{
                           menuPortal: (base) => ({ ...base, zIndex: 9999 }),
                         }}
@@ -343,6 +452,8 @@ export default function CoachRegistration() {
                     id="email"
                     type="email"
                     name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
                     placeholder="Uw email"
                   />
                 </div>
@@ -358,6 +469,8 @@ export default function CoachRegistration() {
                     type="tel"
                     id="phone"
                     name="phoneNumber"
+                    value={formData.phoneNumber}
+                    onChange={handleInputChange}
                     placeholder="+(landcode) XXX XXX XXX"
                     pattern="[0-9+]*"
                     maxLength={15}
@@ -377,8 +490,10 @@ export default function CoachRegistration() {
                     className={styles["registration-form__input"]}
                     id="postcode"
                     type="text"
-                    placeholder="Postcode"
                     name="postalCode"
+                    value={formData.postalCode}
+                    onChange={handleInputChange}
+                    placeholder="Postcode"
                     required
                   />
                 </div>
@@ -394,6 +509,8 @@ export default function CoachRegistration() {
                     id="gemeente"
                     type="text"
                     name="city"
+                    value={formData.city}
+                    onChange={handleInputChange}
                     placeholder="bijv. Brussel"
                     required
                   />
@@ -410,6 +527,8 @@ export default function CoachRegistration() {
                     id="straat"
                     type="text"
                     name="street"
+                    value={formData.street}
+                    onChange={handleInputChange}
                     placeholder="bijv. Grotestraat"
                     required
                   />
@@ -426,8 +545,10 @@ export default function CoachRegistration() {
                       className={styles["registration-form__input"]}
                       id="huisnummer"
                       type="text"
-                      placeholder="bijv. 31"
                       name="houseNumber"
+                      value={formData.houseNumber}
+                      onChange={handleInputChange}
+                      placeholder="bijv. 31"
                       required
                     />
                   </div>
@@ -442,8 +563,10 @@ export default function CoachRegistration() {
                       className={styles["registration-form__input"]}
                       id="bus"
                       type="text"
-                      placeholder="bijv. C24"
                       name="bus"
+                      value={formData.bus}
+                      onChange={handleInputChange}
+                      placeholder="bijv. C24"
                     />
                   </div>
                 </div>
