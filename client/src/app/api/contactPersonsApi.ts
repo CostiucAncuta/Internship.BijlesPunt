@@ -1,12 +1,13 @@
 //API create
-export const createContactPerson = async (contactPersonData: any) => {
-  // console.log("Data to send", contactPersonData);
+export const createContactPerson = async (contactPerson: any) => {
+  console.log("Data to send", contactPerson);
+
   try {
     const response = await fetch("http://localhost:4000/contact/add-contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(contactPersonData),
-      credentials: 'include',
+      body: JSON.stringify(contactPerson),
+      credentials: "include",
     });
 
     // console.log("API response:", response);
