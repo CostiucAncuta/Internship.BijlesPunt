@@ -86,6 +86,19 @@ export default function ContactPerson({
         });
       }
     }
+
+    // Clear postal code error when corrected
+    if (name === "postalCode") {
+      const postalCodeRegex = /^\d{4}$/;
+      if (postalCodeRegex.test(updatedValue)) {
+        setErrors((prevErrors: Record<string, string>) => {
+          const updatedErrors: Record<string, string> = { ...prevErrors };
+          delete updatedErrors["contactPerson.postalCode"];
+          return updatedErrors;
+        });
+      }
+    }
+
     setBackendValidationFailed(false);
   };
 
@@ -198,6 +211,11 @@ export default function ContactPerson({
                   placeholder="Postcode"
                   required
                 />
+                {errors["contactPerson.postalCode"] && (
+                  <p style={{ color: "red" }}>
+                    {errors["contactPerson.postalCode"]}
+                  </p>
+                )}
               </div>
               <div className="registration-form__field">
                 <label className="registration-form__label" htmlFor="gemeente">

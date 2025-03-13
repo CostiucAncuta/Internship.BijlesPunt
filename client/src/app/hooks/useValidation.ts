@@ -47,6 +47,14 @@ export const useValidation = () => {
       }
     }
 
+    // Validate contact person's postal code if not using student address
+    if (showContactPerson && formData.contactPerson.postalCode) {
+      if (!/^\d{4}$/.test(formData.contactPerson.postalCode)) {
+        newErrors["contactPerson.postalCode"] =
+          "Ongeldige postcode. Gebruik 4 cijfers.";
+      }
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
