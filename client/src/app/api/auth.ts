@@ -18,7 +18,7 @@ export const adminLog = async (user: { email: string, password: string }) => {
 
         const result = await response.json();
 
-        // sessionStorage.setItem('accessToken', result.accessToken);
+        sessionStorage.setItem('accessToken', result.accessToken);
         sessionStorage.setItem('role', result.role);
 
         return { ok: true, role: result.role, message: "Aanmelden gelukt als " + result.role }
@@ -37,7 +37,7 @@ export const adminLog = async (user: { email: string, password: string }) => {
 //     }
   
 //     return null; // Si no encontramos la cookie, retornamos null
-  // };
+//   };
   
 export const refreshAccessToken = async () => {
     // const refreshToken = getCookie("refreshToken");
@@ -61,7 +61,7 @@ export const refreshAccessToken = async () => {
       }
 
       const data = await response.json();
-      // sessionStorage.setItem("accessToken", data.accessToken);
+      sessionStorage.setItem("accessToken", data.accessToken);
       return data.accessToken;
   
       // if (response.ok) {

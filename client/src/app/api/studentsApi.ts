@@ -5,7 +5,7 @@ export const createStudent = async (
   studentData: any,
   contactPersonId?: number
 ) => {
-  // let accessToken = sessionStorage.getItem("accessToken");
+  let accessToken = sessionStorage.getItem("accessToken");
 
   try {
     const response = await fetch("http://localhost:4000/students/add", {

@@ -148,16 +148,28 @@ export default function CoachRegistration() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Validar campos obligatorios
+    if (
+      !formData.coach.firstName ||
+      !formData.coach.lastName ||
+      !formData.coach.birthDate ||
+      !formData.coach.subject
+    ) {
+      alert("Por favor, completa todos los campos obligatorios.");
+      return;
+    }
+
     try {
-      let response;
+      const coachData = { ...formData.coach };
+      const response = await createCoach(coachData);
 
-      const coachData = {
-        ...formData.coach,
-      };
-
-      response = await createCoach(coachData);
+      if (response.status === 201) {
+        alert("Coach registrado con éxito");
+      } else {
+        console.error("Error en la respuesta: ", response);
+      }
     } catch (error) {
-      console.log("Error submiting the  form: ", error);
+      console.error("Error al enviar el formulario: ", error);
     }
   };
 
@@ -288,7 +300,7 @@ export default function CoachRegistration() {
                 className={styles["registration-form__input"]}
                 id="school"
                 type="text"
-                name="school"
+                name="socialSecurityNumber"
                 value={formData.coach.socialSecurityNumber}
                 onChange={handleInputChange}
                 placeholder="Vul het rijksregisternummer in"
@@ -341,8 +353,17 @@ export default function CoachRegistration() {
                         styles={customStyles}
                         placeholder="--Kies een vak--"
                         name="subject"
-                        value={formData.coach.subject}
-                        onChange={handleInputChange}
+                        value={subjects.find(
+                          (s) => s.value === formData.coach.subject
+                        )}
+                        onChange={(selectedOption) =>
+                          handleInputChange({
+                            target: {
+                              name: "subject",
+                              value: selectedOption?.value,
+                            },
+                          })
+                        }
                       />
                     </div>
                     <div className={styles["registration-form__field-select"]}>
@@ -426,6 +447,7 @@ export default function CoachRegistration() {
                     id="phone"
                     name="phoneNumber"
                     value={formData.coach.phoneNumber}
+                    onChange={handleInputChange}
                     placeholder="+(landcode) XXX XXX XXX"
                     pattern="[0-9+]*"
                     maxLength={15}
@@ -520,7 +542,7 @@ export default function CoachRegistration() {
                       type="text"
                       placeholder="bijv. C24"
                       name="bus"
-                      value={formData}
+                      value={formData.coach.bus}
                     />
                   </div>
                 </div>

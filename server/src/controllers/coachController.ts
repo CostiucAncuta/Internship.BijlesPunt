@@ -35,13 +35,13 @@ export const createCoach = async (req: Request, res: Response) => {
             bus
         } = req.body;
 
-        // const birthDateFormatted = new Date(birthDate);
+        const birthDateFormatted = new Date(birthDate);
 
         const coach = await prisma.coach.create({
             data: {
                 firstName,
                 lastName,
-                birthDate,
+                birthDate: birthDateFormatted,
                 socialSecurityNumber,
                 notes,
                 subject,
