@@ -1,0 +1,50 @@
+@import "@/app/globals.scss";
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  .page-content {
+    margin-top: 100px;
+    background-color: #f9f9f9;
+    width: 95%;
+    height: 420px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    justify-content: flex-start;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.3s;
+    .page-sidebar {
+      width: 200px;
+      background-color: $orange-color;
+      border-top-left-radius: 12px;
+      margin-right: 30px;
+      display: flex;
+      flex-direction: column;
+      border-right: 2px groove #ff7300;
+      .page-sidebar__link {
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #f9f9f9;
+        text-align: center;
+        font-family: "Cuprum", sans-serif;
+        font-size: 25px;
+        padding: 20px 0;
+        border-bottom: 3px groove #ff7300;
+      }
+    }
+  }
+}
