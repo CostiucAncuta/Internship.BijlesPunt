@@ -64,6 +64,30 @@ model ContactPerson {
   updatedAt DateTime @updatedAt
 }
 
+model Coach {
+  id                       Int     @id @default(autoincrement())
+  firstName                String
+  lastName                 String
+  birthDate                DateTime @db.Date
+  socialSecurityNumber     String
+  notes                    String?
+
+  subject                  String
+  educationalLevel         String 
+
+  email                    String
+  phoneNumber              String
+
+  street                   String
+  houseNumber              String
+  postalCode               String
+  city                     String
+  bus                      String?
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
 model User {
   id        Int     @id @default(autoincrement())
   email     String  @unique

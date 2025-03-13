@@ -63,7 +63,7 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
             maxAge: cookieAge, 
           });
 
-        res.json({ ok: true, role: user.role, message: "Je bent ingelogd!" });
+        res.json({ ok: true, role: user.role, accessToken, message: "Je bent ingelogd!" });
     } catch (error) {
         console.error("Inloggen mislukt:", error);
         res.status(500).json({ ok: false, message: "Inloggen mislukt. Probeer het later opnieuw." });
