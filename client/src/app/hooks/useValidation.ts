@@ -43,14 +43,14 @@ export const useValidation = () => {
           formData.contactPerson.email
         )
       ) {
-        newErrors["contactPerson.email"] =
-          "Ongeldig e-mailadres voor de contactpersoon.";
+        newErrors["contactPerson.email"] = "Ongeldig e-mailadres";
       }
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
+
   return {
     errors,
     validateForm,

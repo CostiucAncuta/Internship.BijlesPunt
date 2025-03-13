@@ -118,12 +118,20 @@ export default function UserRegistration() {
     setShowContactPerson(checked);
 
     // Clear student error if showContactPerson is checked
-    setErrors((prevErrors: any) => {
+    // setErrors((prevErrors: any) => {
+    //   if (checked) {
+    //     const { student, ...restErrors } = prevErrors;
+    //     return restErrors; // Removes 'student' error from the state
+    //   }
+    //   return prevErrors;
+    // });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
       if (checked) {
-        const { student, ...restErrors } = prevErrors;
-        return restErrors; // Removes 'student' error from the state
+        delete updatedErrors["student"];
       }
-      return prevErrors;
+      return updatedErrors;
     });
   };
 
@@ -178,6 +186,7 @@ export default function UserRegistration() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    console.log("Submitting data:", formData);
 
     // Clear previous backend validation state
     setBackendValidationFailed(false);
