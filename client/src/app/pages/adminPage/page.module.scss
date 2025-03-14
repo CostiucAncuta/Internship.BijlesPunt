@@ -36,6 +36,7 @@
       flex-direction: column;
       border-right: 2px groove #ff7300;
       .page-sidebar__link {
+        display: block;
         text-decoration: none;
         text-transform: uppercase;
         color: #f9f9f9;
@@ -43,7 +44,17 @@
         font-family: "Cuprum", sans-serif;
         font-size: 25px;
         padding: 20px 0;
-        border-bottom: 3px groove #ff7300;
+        border-bottom: 2px groove $blue-color;
+        transition: background 0.3s;
+        &:hover {
+          background-color: #ff7300;
+          color: #f9f9f9;
+          border-top-left-radius: 12px;
+        }
+      }
+      .active-link {
+        background-color: $blue-color;
+        color: $orange-color;
       }
     }
   }
