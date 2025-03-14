@@ -14,71 +14,72 @@
 .page {
   display: flex;
   justify-content: center;
-  align-items: center; /* Centramos el contenido verticalmente */
-  height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+  align-items: center; 
+  height: 100vh; 
   margin: 0;
 
   .modal-window {
-    margin-top: 0; /* Eliminamos el margen superior */
+    margin-top: 0; 
     background-color: #f9f9f9;
     width: 90%;
-    max-width: 800px; /* Definimos un máximo de ancho para el modal */
+    max-width: 800px; 
     height: 420px;
     border-radius: 12px;
     display: flex;
-    flex-direction: column; /* Asegura que los elementos se apilen verticalmente */
+    flex-direction: column; 
     justify-content: center;
-    align-items: center; /* Centra todo el contenido dentro del modal */
+    align-items: center; 
     opacity: 0;
     animation: fadeInUp 1s ease-out forwards;
     animation-delay: 0.3s;
-    padding: 20px; /* Añadimos un poco de espacio interno */
-    box-sizing: border-box; /* Asegura que el padding no afecte el tamaño total */
+    padding: 20px; 
+    box-sizing: border-box; 
   }
 
   .modal-window__content {
-    width: 100%; /* Asegura que ocupe el 100% del modal */
-    text-align: center; /* Centra el texto */
+    width: 100%; 
+    text-align: center; 
   }
 
   .stop-sign {
-    margin-bottom: 20px; /* Espaciado entre la imagen y el texto */
+    margin-bottom: 20px;
   }
 
   .modal-window__heading {
     font-family: "Staatliches", sans-serif;
     font-size: 40px;
-    margin-bottom: 10px; /* Espaciado entre el encabezado y el párrafo */
+    margin-bottom: 10px; 
   }
 
   .modal-window__text {
     font-size: 18px;
-    margin-bottom: 20px; /* Espaciado entre el texto y el botón */
+    margin-bottom: 20px; 
   }
 
   .button {
-    background-color: #f39c12; /* Fondo naranja */
-    color: white; /* Texto blanco */
+    background-color: #f39c12; 
+    color: white; 
+    font-family: "Staatliches", sans-serif;
     font-size: 16px;
     padding: 10px 20px;
     border: none;
-    border-radius: 8px; /* Bordes redondeados */
+    border-radius: 8px; 
     cursor: pointer;
-    transition: background-color 0.3s ease; /* Transición suave al pasar el ratón */
-    text-align: center; /* Centra el texto dentro del botón */
+    transition: background-color 0.3s ease; 
+    text-align: center; 
   }
 
   .button:hover {
-    background-color: #e67e22; /* Fondo naranja más oscuro al pasar el ratón */
+    background-color: #e67e22; 
   }
 }
 
 @media (min-width: 768px) and (max-width: 1024px) {
   .page {
     .modal-window {
-      width: 75%; /* Modificamos el ancho para tablets */
-      height: auto; /* Ajustamos la altura del modal para que se ajuste a su contenido */
-      max-width: 600px; /* Ajustamos el máximo ancho del modal */
+      width: 75%; 
+      height: auto; 
+      max-width: 600px;
     }
   }
 }
@@ -86,26 +87,26 @@
 @media (max-width: 767px) {
   .page {
     .modal-window {
-      width: 90%; /* Aumentamos el ancho en pantallas pequeñas */
-      height: auto; /* Ajustamos la altura automáticamente */
-      max-width: 500px; /* Definimos un ancho máximo para móviles */
+      width: 90%; 
+      height: auto; 
+      max-width: 500px; 
     }
 
     .modal-window__content {
-      padding: 10px; /* Añadimos un poco de padding para móviles */
+      padding: 10px;
     }
 
     .modal-window__heading {
-      font-size: 32px; /* Reducimos el tamaño de la fuente en pantallas más pequeñas */
+      font-size: 32px; 
     }
 
     .modal-window__text {
-      font-size: 16px; /* Reducimos el tamaño de la fuente en pantallas más pequeñas */
+      font-size: 16px;
     }
 
     .button {
-      font-size: 14px; /* Reducimos el tamaño del botón */
-      padding: 8px 16px; /* Ajustamos el tamaño del botón */
+      font-size: 14px;
+      padding: 8px 16px; 
     }
   }
 }
