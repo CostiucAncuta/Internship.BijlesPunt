@@ -58,7 +58,7 @@ export default function UserRegistration() {
 
     if (userRole !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("/pages/UsersPage");
+      router.push("/pages/Unauthorized");
     } else {
       console.log("Admin, continuing...");
       setIsAdmin(true);
@@ -255,8 +255,13 @@ export default function UserRegistration() {
     }
   }, []);
 
-  if (isAdmin === null) return <p>Loading...</p>;
-  if (!isAdmin) return <p>You don't have access to this page.</p>;
+  if (isAdmin === null) return <p>Laden...</p>;
+  if (!isAdmin)
+    return (
+      <p className={styles["no-access"]}>
+        U heeft geen toegang tot deze pagina.
+      </p>
+    );
 
   return (
     <div className={styles.page}>

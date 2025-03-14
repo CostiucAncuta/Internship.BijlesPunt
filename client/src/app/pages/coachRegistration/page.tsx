@@ -7,6 +7,7 @@ import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
 import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
 import { v4 as uuidv4 } from "uuid";
 import { createCoach } from "@/app/api/coachesApi";
+import { useRouter } from "next/navigation";
 
 const levels = [
   { value: "Alle niveaus", label: "Alle niveaus" },
@@ -105,6 +106,7 @@ const customStyles = {
 };
 
 export default function CoachRegistration() {
+  const router = useRouter();
   const [inputs, setInputs] = useState([
     { id: uuidv4(), selectedOptions: [], filteredLevels: levels },
   ]);
@@ -129,6 +131,26 @@ export default function CoachRegistration() {
       bus: "",
     },
   });
+
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const userRole = sessionStorage.getItem("role");
+    console.log("User role: ", userRole);
+
+    if (!userRole) {
+      router.push("/pages/LogIn");
+      return;
+    }
+
+    if (userRole !== "ADMIN") {
+      console.log("Not admin, redirecting...");
+      router.push("/pages/Unauthorized");
+    } else {
+      console.log("Admin, continuing...");
+      setIsAdmin(true);
+    }
+  }, [router]);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -214,6 +236,14 @@ export default function CoachRegistration() {
       })
     );
   };
+
+  if (isAdmin === null) return <p>Laden...</p>;
+  if (!isAdmin)
+    return (
+      <p className={styles["no-access"]}>
+        U heeft geen toegang tot deze pagina.
+      </p>
+    );
 
   return (
     <main className={styles.page}>

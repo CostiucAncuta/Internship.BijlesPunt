@@ -20,7 +20,7 @@ export default function formLinks() {
 
     if (userRole !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("/pages/UsersPage");
+      router.push("/pages/Unauthorized");
     } else {
       console.log("Admin, continuing...");
       setIsAdmin(true);
