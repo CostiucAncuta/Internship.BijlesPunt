@@ -8,6 +8,7 @@ import styles from "./page.module.scss";
 import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
 import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
 import { v4 as uuidv4 } from "uuid";
+import { useCoachValidation } from "@/app/hooks/useCoachValidation";
 
 const levels = [
   { value: "Alle niveaus", label: "Alle niveaus" },
@@ -107,8 +108,16 @@ const customStyles = {
 
 export default function CoachRegistration() {
   const router = useRouter();
+  const { errors, validateForm, setErrors } = useCoachValidation(); // Add validation hook
+  const [backendValidationFailed, setBackendValidationFailed] = useState(false); // Add state for backend validation
+
   const [inputs, setInputs] = useState([
-    { id: uuidv4(), selectedOptions: [], filteredLevels: levels },
+    {
+      id: uuidv4(),
+      selectedOptions: [],
+      filteredLevels: levels,
+      subject: null,
+    },
   ]);
   const birthdateRef = useRef(null);
   const [selectedOptions, setSelectedOptions] = useState([]);
@@ -142,7 +151,12 @@ export default function CoachRegistration() {
     const uniqueInputs = [...new Set(inputs)];
     setInputs([
       ...uniqueInputs,
-      { id: uuidv4(), selectedOptions: [], filteredLevels: levels },
+      {
+        id: uuidv4(),
+        selectedOptions: [],
+        filteredLevels: levels,
+        subject: null,
+      },
     ]);
   };
 
@@ -156,6 +170,26 @@ export default function CoachRegistration() {
       console.log("Cannot remove the last input field.");
     }
   };
+
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const userRole = sessionStorage.getItem("role");
+    console.log("User role: ", userRole);
+
+    if (!userRole) {
+      router.push("/pages/LogIn");
+      return;
+    }
+
+    if (userRole !== "ADMIN") {
+      console.log("Not admin, redirecting...");
+      router.push("/pages/UsersPage");
+    } else {
+      console.log("Admin, continuing...");
+      setIsAdmin(true);
+    }
+  }, [router]);
 
   const handleChange = (id, selected) => {
     setInputs(
@@ -187,34 +221,52 @@ export default function CoachRegistration() {
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    let updatedValue = value;
+
+    if (name === "phoneNumber") {
+      updatedValue = value.replace(/[^0-9+]/g, "");
+      if (updatedValue.length > 15) return;
+    }
+
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]: updatedValue,
     }));
+
+    // Clear specific field errors
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+      delete updatedErrors[name];
+
+      // Clear contact error if either email or phone is provided
+      if (
+        (name === "email" || name === "phoneNumber") &&
+        (formData.email || formData.phoneNumber)
+      ) {
+        delete updatedErrors.contact;
+      }
+
+      return updatedErrors;
+    });
+
+    setBackendValidationFailed(false);
   };
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setBackendValidationFailed(false);
+
+    if (!validateForm(formData, inputs)) {
+      return;
+    }
 
     try {
-      // Get the selected subject and levels from the first input (or handle multiple subjects if needed)
-      const selectedSubject = inputs[0].selectedOptions.find((opt) =>
-        subjects.some((subject) => subject.value === opt.value)
-      );
-
-      const selectedLevels = inputs[0].selectedOptions
-        .filter((opt) => levels.some((level) => level.value === opt.value))
-        .map((level) => level.value)
-        .join(", "); // Combine levels into a single string
-
       const coachData = {
         firstName: formData.firstName,
         lastName: formData.lastName,
         birthDate: formData.birthDate,
         socialSecurityNumber: formData.socialSecurityNumber,
         notes: formData.notes,
-        subject: formData.subject,
-        educationalLevel: selectedLevels,
         email: formData.email,
         phoneNumber: formData.phoneNumber,
         street: formData.street,
@@ -222,11 +274,21 @@ export default function CoachRegistration() {
         postalCode: formData.postalCode,
         city: formData.city,
         bus: formData.bus,
+        subjectsAndLevels: inputs
+          .filter((input) => input.subject && input.selectedOptions.length > 0)
+          .map((input) => ({
+            subject: input.subject.value,
+            educationalLevel: input.selectedOptions
+              .map((opt) => opt.value)
+              .join(", "),
+          })),
       };
+
+      console.log("Sending coach data:", coachData);
 
       const result = await createCoach(coachData);
       if (result) {
-        // Reset form
+        // Reset form and redirect
         setFormData({
           firstName: "",
           lastName: "",
@@ -244,15 +306,34 @@ export default function CoachRegistration() {
           bus: "",
         });
         setInputs([
-          { id: uuidv4(), selectedOptions: [], filteredLevels: levels },
+          {
+            id: uuidv4(),
+            selectedOptions: [],
+            filteredLevels: levels,
+            subject: null,
+          },
         ]);
+        router.push("/");
       }
-      router.push("/");
-    } catch (error) {
-      console.error("Registration failed:", error);
-      alert("Failed to register coach. Please try again.");
+    } catch (error: any) {
+      console.error("Error submitting the form:", error);
+      // If backend returns validation errors
+      if (error.response && error.response.data && error.response.data.errors) {
+        const backendErrors: Record<string, string> = {};
+
+        error.response.data.errors.forEach(
+          (err: { path: string; msg: string }) => {
+            backendErrors[err.path] = err.msg; // Store errors using field names
+          }
+        );
+
+        setErrors(backendErrors); // Update state with backend validation errors
+      }
     }
   };
+
+  if (isAdmin === null) return <p>Loading...</p>;
+  if (!isAdmin) return <p>You don't have access to this page.</p>;
 
   return (
     <main className={styles.page}>
@@ -373,14 +454,19 @@ export default function CoachRegistration() {
                         className={styles["registration-form__input"]}
                         options={subjects}
                         isMulti={false}
-                        value={subjects.find(
-                          (subject) => subject.value === formData.subject
-                        )}
+                        value={input.subject}
                         onChange={(selected) => {
-                          setFormData((prev) => ({
-                            ...prev,
-                            subject: selected?.value || "",
-                          }));
+                          setInputs(
+                            inputs.map((inp) => {
+                              if (inp.id === input.id) {
+                                return {
+                                  ...inp,
+                                  subject: selected,
+                                };
+                              }
+                              return inp;
+                            })
+                          );
                         }}
                         styles={{
                           menuPortal: (base) => ({ ...base, zIndex: 9999 }),
@@ -434,6 +520,17 @@ export default function CoachRegistration() {
                   </button>
                 )}
               </div>
+              {errors && errors.duplicateSubject && (
+                <p
+                  style={{
+                    color: "red",
+                    marginLeft: "40px",
+                    marginTop: "10px",
+                  }}
+                >
+                  {errors.duplicateSubject}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__contact-info"]}>
               <h2 className={styles["registration-form__heading"]}>
@@ -456,6 +553,9 @@ export default function CoachRegistration() {
                     onChange={handleInputChange}
                     placeholder="Uw email"
                   />
+                  {errors && errors.email && (
+                    <p style={{ color: "red" }}>{errors.email}</p>
+                  )}
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
@@ -476,6 +576,17 @@ export default function CoachRegistration() {
                     maxLength={15}
                   />
                 </div>
+                {errors && errors.contact && (
+                  <p
+                    style={{
+                      color: "red",
+                      marginLeft: "40px",
+                      marginTop: "10px",
+                    }}
+                  >
+                    {errors.contact}
+                  </p>
+                )}
               </div>
               <h3 className={styles["registration-form__subheading"]}>Adres</h3>
               <div className={styles["registration-form__address"]}>
@@ -496,6 +607,9 @@ export default function CoachRegistration() {
                     placeholder="Postcode"
                     required
                   />
+                  {errors && errors.postalCode && (
+                    <p style={{ color: "red" }}>{errors.postalCode}</p>
+                  )}
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
@@ -577,6 +691,9 @@ export default function CoachRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
+              disabled={
+                Object.keys(errors).length > 0 || backendValidationFailed
+              }
             >
               Registreren
             </button>

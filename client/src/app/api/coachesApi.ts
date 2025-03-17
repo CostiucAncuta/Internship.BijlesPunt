@@ -1,19 +1,36 @@
-export const createCoach = async (coachData: any) => {
-    try{
-        const response = await fetch("http://localhost:4000/coaches/add", {
-            method: 'POST',
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(coachData),
-            // credentials: 'include',
-        })
+import { refreshAccessToken } from "./auth";
 
-        if (response.ok) {
-            const result = await response.json();
-            return result.id;
-        } else {
-            throw new Error("Error with the API response")
-        }
-    } catch (error) {
-        console.log(error);
+export const createCoach = async (coachData: any) => {
+  let accessToken = sessionStorage.getItem("accessToken");
+  try {
+    const response = await fetch("http://localhost:4000/coaches/add", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify(coachData),
+      credentials: "include",
+    });
+
+    if (response.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        return createCoach(coachData);
+      }
+      return { error: "Sessie verlopen, log opnieuw in." };
     }
-}
+
+    if (response.ok) {
+      const result = await response.json();
+      return result;
+    }
+    const result = await response.json();
+    return result;
+  } catch (error) {
+    console.error("Fout bij het aanmaken van coach:", error);
+    throw error; // Re-throw to handle in the component
+  }
+};
+
+//TODO: API get / search/ delete / update
