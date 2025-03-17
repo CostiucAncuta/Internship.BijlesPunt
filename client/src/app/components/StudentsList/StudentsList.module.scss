@@ -1,3 +1,5 @@
+@import "@/app/globals.scss";
+
 .page-component {
   .page-heading {
     font-family: "Staatliches", sans-serif;
@@ -6,8 +8,39 @@
   }
   .page-component__content {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     margin-top: 0;
-    gap: 30px;
+    padding: 0;
+    .page-component__content--search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      border: 1px solid #ccc;
+      font-family: "Cuprum", sans-serif;
+      font-size: 18px;
+      color: $text-color;
+    }
+    .page-component__content--list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      .page-component__content--list-item {
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid $orange-color;
+        font-size: 18px;
+        display: flex;
+        flex-direction: row;
+        .page-component__content--list-name {
+          width: 49%;
+        }
+        .page-component__content--list-email {
+          width: 49%;
+        }
+      }
+    }
   }
 }
