@@ -236,7 +236,6 @@ export default function CoachRegistration() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Realizar la validación
     const newErrors = validate();
 
     if (Object.keys(newErrors).length > 0) {
