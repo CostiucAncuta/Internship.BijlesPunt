@@ -6,6 +6,7 @@ import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
+import jwt from "jsonwebtoken";
 
 export default function UserRegistration() {
   const router = useRouter();
@@ -48,20 +49,24 @@ export default function UserRegistration() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const userRole = sessionStorage.getItem("role");
-    console.log("User role: ", userRole);
+    const accessToken = sessionStorage.getItem("accessToken");
+    console.log("User role: ", accessToken);
 
-    if (!userRole) {
-      router.push("/pages/LogIn");
+    if (!accessToken) {
+      router.push("pages.LogIn");
       return;
     }
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload | null;
 
-    if (userRole !== "ADMIN") {
+    if (decoded && decoded.role === "ADMIN") {
       console.log("Not admin, redirecting...");
       router.push("/pages/Unauthorized");
-    } else {
-      console.log("Admin, continuing...");
+    } else if (decoded) {
+      console.log("Admin, continuing..");
       setIsAdmin(true);
+    } else {
+      console.log("Invalid token, redirecting to login...");
+      router.push("pages.LogIn");
     }
   }, [router]);
 
@@ -152,6 +157,9 @@ export default function UserRegistration() {
         "E-mailadres van de student en Telefoonnummer zijn verplicht.";
     }
 
+    if (!formData.student.firstName) {
+      validationErrors["firstName"] = "Voornaam is verplicht.";
+    }
     // Validate student email if it's provided
     if (
       formData.student.email &&

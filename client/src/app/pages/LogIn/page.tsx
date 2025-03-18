@@ -1,9 +1,10 @@
 "use client";
 
 import styles from "./page.module.scss";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { adminLog } from "@/app/api/auth";
 import { useRouter } from "next/navigation";
+import jwt from "jsonwebtoken";
 
 export default function LogIn() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -12,6 +13,24 @@ export default function LogIn() {
   const [password, setPassword] = useState("");
 
   const router = useRouter();
+
+  // useEffect(() => {
+  //   const accessToken = sessionStorage.getItem("accessToken");
+
+  //   if (accessToken) {
+  //     const decoded = jwt.decode(accessToken) as jwt.JwtPayload | null;
+
+  //     if (decoded && decoded.role) {
+  //       if (decoded.role === "ADMIN") {
+  //         router.push("/pages/formLinks");
+  //       } else if (decoded.role === "COACH" || decoded.role === "STUDENT") {
+  //         router.push("/pages/UsersPage");
+  //       } else {
+  //         setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
+  //       }
+  //     }
+  //   }
+  // }, [router]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,15 +42,15 @@ export default function LogIn() {
       if (result.ok) {
         setSuccessMessage(result.message || "U bent ingelogd!");
 
-        setTimeout(() => {
-          if (result.role === "ADMIN") {
-            router.push("/pages/formLinks"); // Redirección para admins
-          } else if (result.role === "COACH" || result.role === "STUDENT") {
-            router.push("/pages/UsersPage"); // Redirección para coaches
-          } else {
-            setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
-          }
-        }, 1000);
+        // setTimeout(() => {
+        //   if (result.role === "ADMIN") {
+        //     router.push("/pages/formLinks"); // Redirección para admins
+        //   } else if (result.role === "COACH" || result.role === "STUDENT") {
+        //     router.push("/pages/UsersPage"); // Redirección para coaches
+        //   } else {
+        //     setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
+        //   }
+        // }, 1000);
       } else {
         setErrorMessage(
           result.error || "Ongeldige gebruikersnaam of wachtwoord."

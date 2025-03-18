@@ -19,7 +19,7 @@ export const adminLog = async (user: { email: string, password: string }) => {
         const result = await response.json();
 
         sessionStorage.setItem('accessToken', result.accessToken);
-        sessionStorage.setItem('role', result.role);
+        // sessionStorage.setItem('role', result.role);
 
         return { ok: true, role: result.role, message: "Aanmelden gelukt als " + result.role }
     } catch (error) {
