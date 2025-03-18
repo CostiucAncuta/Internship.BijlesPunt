@@ -191,6 +191,53 @@ export default function CoachRegistration() {
     }
   }, [router]);
 
+  useEffect(() => {
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+
+      // Check for duplicates only if there are any subjects selected
+      const subjectsWithValues = inputs
+        .filter((input) => input.subject)
+        .map((input) => input.subject?.value);
+
+      if (subjectsWithValues.length > 0) {
+        const uniqueSubjects = new Set(subjectsWithValues);
+        if (subjectsWithValues.length !== uniqueSubjects.size) {
+          newErrors.duplicateSubject =
+            "Een vak kan niet meerdere keren worden toegevoegd.";
+        } else {
+          delete newErrors.duplicateSubject;
+        }
+      }
+
+      // Check if there's at least one valid subject-level combination
+      const hasValidSubjectLevel = inputs.some(
+        (input) => input.subject && input.selectedOptions.length > 0
+      );
+
+      // Only delete the error if a valid combination exists
+      if (hasValidSubjectLevel) {
+        delete newErrors.subjects;
+      }
+
+      return newErrors;
+    });
+  }, [inputs]);
+
+  // Update the subject change handler
+  const handleSubjectChange = (id: string, selected: any) => {
+    const updatedInputs = inputs.map((inp) => {
+      if (inp.id === id) {
+        return {
+          ...inp,
+          subject: selected,
+        };
+      }
+      return inp;
+    });
+    setInputs(updatedInputs);
+  };
+
   const handleChange = (id, selected) => {
     setInputs(
       inputs.map((input) => {
@@ -276,12 +323,13 @@ export default function CoachRegistration() {
         bus: formData.bus,
         subjectsAndLevels: inputs
           .filter((input) => input.subject && input.selectedOptions.length > 0)
-          .map((input) => ({
-            subject: input.subject.value,
-            educationalLevel: input.selectedOptions
-              .map((opt) => opt.value)
-              .join(", "),
-          })),
+          .flatMap((input) =>
+            // For each subject, create an array of objects with that subject and each selected level
+            input.selectedOptions.map((level) => ({
+              subject: input.subject.value,
+              educationalLevel: level.value,
+            }))
+          ),
       };
 
       console.log("Sending coach data:", coachData);
@@ -455,19 +503,9 @@ export default function CoachRegistration() {
                         options={subjects}
                         isMulti={false}
                         value={input.subject}
-                        onChange={(selected) => {
-                          setInputs(
-                            inputs.map((inp) => {
-                              if (inp.id === input.id) {
-                                return {
-                                  ...inp,
-                                  subject: selected,
-                                };
-                              }
-                              return inp;
-                            })
-                          );
-                        }}
+                        onChange={(selected) =>
+                          handleSubjectChange(input.id, selected)
+                        }
                         styles={{
                           menuPortal: (base) => ({ ...base, zIndex: 9999 }),
                         }}
@@ -529,6 +567,17 @@ export default function CoachRegistration() {
                   }}
                 >
                   {errors.duplicateSubject}
+                </p>
+              )}
+              {errors && errors.subjects && (
+                <p
+                  style={{
+                    color: "red",
+                    marginLeft: "40px",
+                    marginTop: "10px",
+                  }}
+                >
+                  {errors.subjects}
                 </p>
               )}
             </div>

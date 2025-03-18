@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface SubjectLevel {
   subject: string;
@@ -48,35 +48,60 @@ export const useCoachValidation = () => {
       newErrors.postalCode = "Ongeldige postcode. Gebruik 4 cijfers.";
     }
 
-    // Validate subjects and levels
-    if (inputs.length === 0) {
+    // Check if there's at least one valid subject-level combination
+    const hasValidSubjectLevel = inputs.some(
+      (input) => input.subject && input.selectedOptions.length > 0
+    );
+
+    if (!hasValidSubjectLevel) {
       newErrors.subjects = "Ten minste één vak met niveau(s) is verplicht.";
     }
 
-    // Check if each input has both subject and levels
-    inputs.forEach((input, index) => {
-      if (!input.subject || input.selectedOptions.length === 0) {
-        newErrors[`input_${index}`] = "Selecteer zowel een vak als niveau(s).";
-      }
-    });
-
     // Check for duplicate subjects
-    const subjects = inputs
-      .map((input) => input.subject?.value)
-      .filter(Boolean);
-    const uniqueSubjects = new Set(subjects);
-    if (subjects.length !== uniqueSubjects.size) {
-      newErrors.duplicateSubject =
-        "Een vak kan niet meerdere keren worden toegevoegd.";
+    const subjectsWithValues = inputs
+      .filter((input) => input.subject)
+      .map((input) => input.subject?.value);
+
+    if (subjectsWithValues.length > 0) {
+      const uniqueSubjects = new Set(subjectsWithValues);
+      if (subjectsWithValues.length !== uniqueSubjects.size) {
+        newErrors.duplicateSubject =
+          "Een vak kan niet meerdere keren worden toegevoegd.";
+      }
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
+  const clearError = (fieldName: string) => {
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+      delete newErrors[fieldName];
+      return newErrors;
+    });
+  };
+
+  const clearDuplicateSubjectError = (inputs: Input[]) => {
+    const subjects = inputs
+      .filter((input) => input.subject)
+      .map((input) => input.subject?.value);
+
+    const uniqueSubjects = new Set(subjects);
+    if (subjects.length === uniqueSubjects.size) {
+      setErrors((prevErrors) => {
+        const newErrors = { ...prevErrors };
+        delete newErrors.duplicateSubject;
+        return newErrors;
+      });
+    }
+  };
+
   return {
     errors,
     validateForm,
     setErrors,
+    clearError,
+    clearDuplicateSubjectError,
   };
 };
