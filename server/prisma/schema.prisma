@@ -72,8 +72,7 @@ model Coach {
   socialSecurityNumber     String
   notes                    String?
 
-  subject                  String
-  educationalLevel         String 
+  subjectsAndLevels       SubjectLevel[]  
 
   email                    String
   phoneNumber              String
@@ -86,6 +85,17 @@ model Coach {
 
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
+}
+
+
+model SubjectLevel {
+  id              Int      @id @default(autoincrement())
+  subject         String
+  educationalLevel String
+
+  coach           Coach    @relation(fields: [coachId], references: [id])
+  coachId Int
+
 }
 
 model User {

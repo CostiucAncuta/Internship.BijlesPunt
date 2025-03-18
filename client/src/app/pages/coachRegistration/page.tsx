@@ -3,8 +3,10 @@
 import { useState, useRef, useEffect } from "react";
 import Select from "react-select";
 import styles from "./page.module.scss";
-import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
-import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
+import {
+  AddButtonIcon,
+  TrashBinIcon,
+} from "@/app/components/Buttons/ButtonIcons";
 import { v4 as uuidv4 } from "uuid";
 import { createCoach } from "@/app/api/coachesApi";
 import { useRouter } from "next/navigation";
@@ -132,6 +134,8 @@ export default function CoachRegistration() {
     },
   });
 
+  const [errors, setErrors] = useState({});
+
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -152,25 +156,120 @@ export default function CoachRegistration() {
     }
   }, [router]);
 
+  useEffect(() => {
+    if (birthdateRef.current) {
+      const today = new Date().toISOString().split("T")[0];
+      birthdateRef.current.max = today;
+    }
+  }, []);
+
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
 
-    setFormData((prevFormData) => ({
-      ...prevFormData,
+    setFormData((prevData) => ({
+      ...prevData,
       coach: {
-        ...prevFormData.coach,
+        ...prevData.coach,
         [name]: value,
       },
     }));
   };
 
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+
+    // Validar campos obligatorios
+    if (!formData.coach.firstName) {
+      newErrors.firstName = "Voornaam is verplicht.";
+    }
+    if (!formData.coach.lastName) {
+      newErrors.lastName = "Naam is verplicht.";
+    }
+    if (!formData.coach.birthDate)
+      newErrors.birthDate = "Geboortedatum is verplicht.";
+    if (!formData.coach.socialSecurityNumber)
+      newErrors.socialSecurityNumber = "Rijksregisternummer is verplicht.";
+    if (!formData.coach.email) newErrors.email = "Email is verplicht.";
+    if (!formData.coach.phoneNumber)
+      newErrors.phoneNumber = "Telefoonnummer is verplicht.";
+    if (!formData.coach.postalCode)
+      newErrors.postalCode = "Postcode is verplicht.";
+    if (!formData.coach.city) newErrors.city = "Stad is verplicht.";
+    if (!formData.coach.street) newErrors.street = "Straat is verplicht.";
+    if (!formData.coach.houseNumber)
+      newErrors.houseNumber = "Huisnummer is verplicht.";
+
+    if (
+      formData.coach.email &&
+      !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.coach.email)
+    ) {
+      newErrors.email = "Ongeldig e-mailadres.";
+    }
+
+    if (
+      formData.coach.phoneNumber &&
+      !/^\+?\d{8,15}$/.test(formData.coach.phoneNumber)
+    ) {
+      newErrors.phoneNumber =
+        "Het telefoonnummer moet tussen de 8 en 15 cijfers bevatten";
+    }
+
+    if (
+      formData.coach.postalCode &&
+      !/^\d{4}$/.test(formData.coach.postalCode)
+    ) {
+      newErrors.postalCode = "Postcode moet uit 4 cijfers bestaan";
+    }
+
+    if (
+      formData.coach.socialSecurityNumber &&
+      !/^\d{11}$/.test(formData.coach.socialSecurityNumber)
+    ) {
+      newErrors.socialSecurityNumber = "Ongeldig rijkregisternummer";
+    }
+
+    return newErrors;
+  };
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    // Realizar la validación
+    const newErrors = validate();
+
+    if (Object.keys(newErrors).length > 0) {
+      // Si hay errores, actualiza el estado de los errores
+      console.log(newErrors);
+      setErrors(newErrors);
+
+      return;
+    }
+
     try {
-      const coachData = { ...formData.coach };
+      const coachData = {
+        firstName: formData.coach.firstName,
+        lastName: formData.coach.lastName,
+        birthDate: formData.coach.birthDate,
+        socialSecurityNumber: formData.coach.socialSecurityNumber,
+        notes: formData.coach.notes,
+        email: formData.coach.email,
+        phoneNumber: formData.coach.phoneNumber,
+        street: formData.coach.street,
+        houseNumber: formData.coach.houseNumber,
+        postalCode: formData.coach.postalCode,
+        city: formData.coach.city,
+        bus: formData.coach.bus,
+        subjectsAndLevels: inputs
+          .filter((input) => input.subject && input.selectedOptions.length > 0)
+          .map((input) => ({
+            subject: input.subject.value,
+            educationalLevel: input.selectedOptions
+              .map((opt) => opt.value)
+              .join(", "),
+          })),
+      };
       const response = await createCoach(coachData);
 
       if (response.status === 201) {
@@ -182,13 +281,6 @@ export default function CoachRegistration() {
       console.error("Error sending the form: ", error);
     }
   };
-
-  useEffect(() => {
-    if (birthdateRef.current) {
-      const today = new Date().toISOString().split("T")[0];
-      birthdateRef.current.max = today;
-    }
-  }, []);
 
   const addInput = () => {
     const uniqueInputs = [...new Set(inputs)];
@@ -268,8 +360,10 @@ export default function CoachRegistration() {
                 value={formData.coach.firstName}
                 onChange={handleInputChange}
                 placeholder="Voornaam van de coach"
-                required
               />
+              {errors.firstName && (
+                <span className={styles["no-access"]}>{errors.firstName}</span>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -286,8 +380,10 @@ export default function CoachRegistration() {
                 value={formData.coach.lastName}
                 onChange={handleInputChange}
                 placeholder="Naam van de coach"
-                required
               />
+              {errors.lastName && (
+                <span className={styles["no-access"]}>{errors.lastName}</span>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -304,8 +400,10 @@ export default function CoachRegistration() {
                 value={formData.coach.birthDate}
                 onChange={handleInputChange}
                 ref={birthdateRef}
-                required
               />
+              {errors.birthDate && (
+                <span className={styles["no-access"]}>{errors.birthDate}</span>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -322,8 +420,12 @@ export default function CoachRegistration() {
                 value={formData.coach.socialSecurityNumber}
                 onChange={handleInputChange}
                 placeholder="Vul het rijksregisternummer in"
-                required
               />
+              {errors.socialSecurityNumber && (
+                <span className={styles["no-access"]}>
+                  {errors.socialSecurityNumber}
+                </span>
+              )}
             </div>
             <div className={styles["registration-form__textarea"]}>
               <label
@@ -364,16 +466,26 @@ export default function CoachRegistration() {
                         className={styles["registration-form__input"]}
                         options={subjects}
                         isMulti={false}
+                        value={input.subject}
+                        onChange={(selected) => {
+                          setInputs(
+                            inputs.map((inp) => {
+                              if (inp.id === input.id) {
+                                return {
+                                  ...inp,
+                                  subject: selected,
+                                };
+                              }
+                              return inp;
+                            })
+                          );
+                        }}
                         styles={{
                           menuPortal: (base) => ({ ...base, zIndex: 9999 }),
                         }}
                         menuPortalTarget={document.body}
                         styles={customStyles}
                         placeholder="--Kies een vak--"
-                        name="subject"
-                        value={subjects.find(
-                          (s) => s.value === formData.coach.subject
-                        )}
                       />
                     </div>
                     <div className={styles["registration-form__field-select"]}>
@@ -386,7 +498,6 @@ export default function CoachRegistration() {
                       <Select
                         className={styles["registration-form__input"]}
                         options={input.filteredLevels}
-                        name="educationalLevel"
                         value={input.selectedOptions}
                         onChange={(selected) =>
                           handleChange(input.id, selected)
@@ -443,6 +554,9 @@ export default function CoachRegistration() {
                     onChange={handleInputChange}
                     placeholder="Uw email"
                   />
+                  {errors.email && (
+                    <span className={styles["no-access"]}>{errors.email}</span>
+                  )}
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
@@ -459,9 +573,14 @@ export default function CoachRegistration() {
                     value={formData.coach.phoneNumber}
                     onChange={handleInputChange}
                     placeholder="+(landcode) XXX XXX XXX"
-                    pattern="[0-9+]*"
+                    // pattern="[0-9+]*"
                     maxLength={15}
                   />
+                  {errors.phoneNumber && (
+                    <span className={styles["no-access"]}>
+                      {errors.phoneNumber}
+                    </span>
+                  )}
                 </div>
               </div>
               <h3 className={styles["registration-form__subheading"]}>Adres</h3>
@@ -481,8 +600,12 @@ export default function CoachRegistration() {
                     name="postalCode"
                     value={formData.coach.postalCode}
                     onChange={handleInputChange}
-                    required
                   />
+                  {errors.postalCode && (
+                    <span className={styles["no-access"]}>
+                      {errors.postalCode}
+                    </span>
+                  )}
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
@@ -499,8 +622,10 @@ export default function CoachRegistration() {
                     value={formData.coach.city}
                     onChange={handleInputChange}
                     placeholder="bijv. Brussel"
-                    required
                   />
+                  {errors.city && (
+                    <span className={styles["no-access"]}>{errors.city}</span>
+                  )}
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
@@ -517,8 +642,10 @@ export default function CoachRegistration() {
                     value={formData.coach.street}
                     onChange={handleInputChange}
                     placeholder="bijv. Grotestraat"
-                    required
                   />
+                  {errors.street && (
+                    <span className={styles["no-access"]}>{errors.street}</span>
+                  )}
                 </div>
                 <div className={styles["registration-form__house-flat"]}>
                   <div className={styles["registration-form__field"]}>
@@ -536,8 +663,12 @@ export default function CoachRegistration() {
                       name="houseNumber"
                       value={formData.coach.houseNumber}
                       onChange={handleInputChange}
-                      required
                     />
+                    {errors.houseNumber && (
+                      <span className={styles["no-access"]}>
+                        {errors.houseNumber}
+                      </span>
+                    )}
                   </div>
                   <div className={styles["registration-form__field"]}>
                     <label
