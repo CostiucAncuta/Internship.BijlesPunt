@@ -7,6 +7,7 @@ import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 import { useValidation } from "@/app/hooks/useValidation";
+import jwt from "jsonwebtoken";
 
 export default function UserRegistration() {
   const router = useRouter();
@@ -51,17 +52,18 @@ export default function UserRegistration() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const userRole = sessionStorage.getItem("role");
-    console.log("User role: ", userRole);
+    const accessToken = sessionStorage.getItem("accessToken");
 
-    if (!userRole) {
+    if (!accessToken) {
       router.push("/pages/LogIn");
       return;
     }
 
-    if (userRole !== "ADMIN") {
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
+
+    if (decoded.role !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("/pages/UsersPage");
+      router.push("pages/Unauthorized");
     } else {
       console.log("Admin, continuing...");
       setIsAdmin(true);

@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import styles from "./page.module.scss";
 import { useRouter } from "next/navigation";
+import jwt from "jsonwebtoken";
 
 export default function formLinks() {
   const router = useRouter();
@@ -10,17 +11,19 @@ export default function formLinks() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const userRole = sessionStorage.getItem("role");
-    console.log("User role: ", userRole);
+    const accessToken = sessionStorage.getItem("accessToken");
+    console.log(accessToken);
 
-    if (!userRole) {
+    if (!accessToken) {
       router.push("/pages/LogIn");
       return;
     }
 
-    if (userRole !== "ADMIN") {
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
+
+    if (decoded.role !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("/pages/UsersPage");
+      router.push("/pages/Unauthorized");
     } else {
       console.log("Admin, continuing...");
       setIsAdmin(true);

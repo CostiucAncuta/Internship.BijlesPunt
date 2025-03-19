@@ -9,6 +9,7 @@ import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
 import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
 import { v4 as uuidv4 } from "uuid";
 import { useCoachValidation } from "@/app/hooks/useCoachValidation";
+import jwt from "jsonwebtoken";
 
 const levels = [
   { value: "Alle niveaus", label: "Alle niveaus" },
@@ -174,23 +175,23 @@ export default function CoachRegistration() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const userRole = sessionStorage.getItem("role");
-    console.log("User role: ", userRole);
+    const accessToken = sessionStorage.getItem("accessToken");
 
-    if (!userRole) {
+    if (!accessToken) {
       router.push("/pages/LogIn");
       return;
     }
 
-    if (userRole !== "ADMIN") {
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
+
+    if (decoded.role !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("/pages/UsersPage");
+      router.push("pages/Unauthorized");
     } else {
       console.log("Admin, continuing...");
       setIsAdmin(true);
     }
   }, [router]);
-
   useEffect(() => {
     setErrors((prevErrors) => {
       const newErrors = { ...prevErrors };
