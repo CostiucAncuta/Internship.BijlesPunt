@@ -82,26 +82,10 @@ export const useCoachValidation = () => {
     });
   };
 
-  const clearDuplicateSubjectError = (inputs: Input[]) => {
-    const subjects = inputs
-      .filter((input) => input.subject)
-      .map((input) => input.subject?.value);
-
-    const uniqueSubjects = new Set(subjects);
-    if (subjects.length === uniqueSubjects.size) {
-      setErrors((prevErrors) => {
-        const newErrors = { ...prevErrors };
-        delete newErrors.duplicateSubject;
-        return newErrors;
-      });
-    }
-  };
-
   return {
     errors,
     validateForm,
     setErrors,
     clearError,
-    clearDuplicateSubjectError,
   };
 };
