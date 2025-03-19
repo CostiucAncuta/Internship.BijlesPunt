@@ -1,8 +1,8 @@
 "use client";
 
 import styles from "./page.module.scss";
-import { useEffect, useState } from "react";
-import { adminLog } from "@/app/api/auth";
+import { useState } from "react";
+import { adminLog, refreshAccessToken } from "@/app/api/auth";
 import { useRouter } from "next/navigation";
 import jwt from "jsonwebtoken";
 
@@ -14,24 +14,6 @@ export default function LogIn() {
 
   const router = useRouter();
 
-  // useEffect(() => {
-  //   const accessToken = sessionStorage.getItem("accessToken");
-
-  //   if (accessToken) {
-  //     const decoded = jwt.decode(accessToken) as jwt.JwtPayload | null;
-
-  //     if (decoded && decoded.role) {
-  //       if (decoded.role === "ADMIN") {
-  //         router.push("/pages/formLinks");
-  //       } else if (decoded.role === "COACH" || decoded.role === "STUDENT") {
-  //         router.push("/pages/UsersPage");
-  //       } else {
-  //         setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
-  //       }
-  //     }
-  //   }
-  // }, [router]);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
@@ -39,25 +21,46 @@ export default function LogIn() {
     try {
       const result = await adminLog({ email, password });
 
-      if (result.ok) {
-        setSuccessMessage(result.message || "U bent ingelogd!");
+      console.log("Resultado de adminLog:", result);
 
-        // setTimeout(() => {
-        //   if (result.role === "ADMIN") {
-        //     router.push("/pages/formLinks"); // Redirección para admins
-        //   } else if (result.role === "COACH" || result.role === "STUDENT") {
-        //     router.push("/pages/UsersPage"); // Redirección para coaches
-        //   } else {
-        //     setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
-        //   }
-        // }, 1000);
-      } else {
+      if (!result.ok) {
         setErrorMessage(
           result.error || "Ongeldige gebruikersnaam of wachtwoord."
         );
+        return;
+      }
+
+      setSuccessMessage(result.message || "U bent ingelogd!");
+
+      // Usa directamente el accessToken de la respuesta en lugar de sessionStorage
+      const accessToken = result.accessToken;
+
+      if (!accessToken) {
+        setErrorMessage("Geen toegangstoken ontvangen. Probeer het opnieuw.");
+        return;
+      }
+
+      // Decodificar el token y verificar el contenido
+      const decoded = jwt.decode(accessToken) as jwt.JwtPayload | null;
+      console.log("Token decodificado:", decoded);
+
+      if (!decoded || !decoded.role) {
+        setErrorMessage("Ongeldige token, neem contact op met de beheerder.");
+        return;
+      }
+
+      // Redirigir según el rol del usuario
+      if (decoded.role === "ADMIN") {
+        console.log("Redirigiendo a /pages/formLinks...");
+        router.push("/pages/formLinks");
+      } else if (decoded.role === "COACH" || decoded.role === "STUDENT") {
+        console.log("Redirigiendo a /pages/UsersPage...");
+        router.push("/pages/UsersPage");
+      } else {
+        setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
       }
     } catch (error) {
-      console.log("Er ging iets mis", error);
+      console.error("Er ging iets mis", error);
       setErrorMessage(
         "Er ging iets mis bij het inloggen, probeer het later opnieuw."
       );
