@@ -1,0 +1,103 @@
+@import "@/app/globals.scss";
+
+.page-component {
+  .page-heading {
+    font-family: "Staatliches", sans-serif;
+    font-size: 40px;
+    margin-bottom: 30px;
+  }
+  .page-component__content {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+    padding: 0;
+    width: 100%;
+    .page-component__content--search {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      border: 1px solid #ccc;
+      font-family: "Cuprum", sans-serif;
+      font-size: 18px;
+      color: $text-color;
+    }
+    .page-component__content--wrapper {
+      display: flex;
+      flex-direction: row;
+      margin-bottom: 40px;
+      .page-component__content--list {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        list-style-type: none;
+        padding: 0;
+        .page-component__content--list-item {
+          padding: 12px;
+          border-radius: 16px;
+          border: 1px solid $blue-color;
+          font-size: 18px;
+          display: flex;
+          flex-direction: row;
+          cursor: pointer;
+          transition: transform 0.5s ease-in-out;
+          &:hover {
+            transform: scale(1.03);
+          }
+          .page-component__content--list-name {
+            width: 49%;
+            &:hover {
+              color: $orange-color;
+            }
+          }
+          .page-component__content--list-email {
+            width: 49%;
+          }
+        }
+      }
+      .student-details {
+        margin-top: 16px;
+        border: 1px solid $blue-color;
+        border-radius: 16px;
+        padding: 12px;
+        min-width: 27%;
+        height: 100%;
+        margin-bottom: 10px;
+        margin-left: 3%;
+        .student-details__heading {
+          padding-top: 0;
+          margin-top: 8px;
+          font-size: 36px;
+          margin-bottom: 20px;
+          font-family: "Staatliches", sans-serif;
+        }
+        .student-details__category {
+          font-size: 18px;
+          margin-bottom: 10px;
+        }
+        .student-details__subheading {
+          text-transform: uppercase;
+          font-size: 24px;
+        }
+        .student-details__button {
+          margin-top: 20px;
+          font-family: "Cuprum", sans-serif;
+          font-size: 18px;
+          text-transform: uppercase;
+          background-color: $blue-color;
+          color: #f9f9f9;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 12px;
+          cursor: pointer;
+          &:hover {
+            color: $text-color;
+            background-color: $orange-color;
+          }
+        }
+      }
+    }
+  }
+}
