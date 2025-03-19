@@ -1,11 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-
-interface SubjectLevel {
-  subject: string;
-  educationalLevel: string;
-}
+import { useState } from "react";
 
 interface Input {
   id: string;
