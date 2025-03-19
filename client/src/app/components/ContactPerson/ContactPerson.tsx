@@ -24,6 +24,7 @@ export default function ContactPerson({
   contactPerson,
   setFormData,
   student,
+  errors,
 }: any) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
   // const [phoneError, setPhoneError] = useState("");
@@ -90,8 +91,10 @@ export default function ContactPerson({
                 name="firstName"
                 value={contactPerson.firstName}
                 onChange={handleInputChange}
-                required
               />
+              {errors.contactPersonFirstName && (
+                <p style={{ color: "red" }}>{errors.contactPersonFirstName}</p>
+              )}
             </div>
             <div className="registration-form__field">
               <label className="registration-form__label" htmlFor="naam">
@@ -123,8 +126,10 @@ export default function ContactPerson({
                 value={contactPerson.email}
                 onChange={handleInputChange}
                 placeholder="Vul het e-mailadres van de contactpersoon in"
-                required
               />
+              {errors.contactPersonEmail && (
+                <p style={{ color: "red" }}>{errors.contactPersonEmail}</p>
+              )}
             </div>
             <div className="registration-form__field">
               <label className="registration-form__label" htmlFor="phone">

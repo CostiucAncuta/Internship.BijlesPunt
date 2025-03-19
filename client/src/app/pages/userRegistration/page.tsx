@@ -142,20 +142,28 @@ export default function UserRegistration() {
   const validateForm = () => {
     let validationErrors: Record<string, string> = {};
 
-    // Require both student email and phone number only if showContactPerson is false
-    if (
-      (!showContactPerson &&
-        !formData.student.email &&
-        !formData.student.phoneNumber) ||
-      (!showContactPerson && !formData.student.email) ||
-      (!showContactPerson && !formData.student.phoneNumber)
-    ) {
-      validationErrors.student =
-        "E-mailadres van de student en Telefoonnummer zijn verplicht.";
-    }
-
     if (!formData.student.firstName) {
       validationErrors["firstName"] = "Voornaam is verplicht.";
+    }
+
+    if (!formData.student.lastName) {
+      validationErrors["lastName"] = "Naam is verplicht.";
+    }
+
+    if (!formData.student.birthDate) {
+      validationErrors["birthDate"] = "Geboortedatum is verplicht.";
+    }
+
+    if (!formData.student.school) {
+      validationErrors["school"] = "School is verplicht.";
+    }
+
+    if (!formData.student.studyYear) {
+      validationErrors["studyYear"] = "Studiejaar is verplicht.";
+    }
+
+    if (!formData.student.studyField) {
+      validationErrors["studyField"] = "Studiegebied is verplicht.";
     }
     // Validate student email if it's provided
     if (
@@ -165,12 +173,17 @@ export default function UserRegistration() {
       validationErrors["email"] = "Ongeldig e-mailadres.";
     }
 
-    // Validate student postal code
+    // Require both student email and phone number only if showContactPerson is false
+
     if (
-      !formData.student.postalCode ||
-      !/^\d{4}$/.test(formData.student.postalCode)
+      (!showContactPerson &&
+        !formData.student.email &&
+        !formData.student.phoneNumber) ||
+      (!showContactPerson && !formData.student.email) ||
+      (!showContactPerson && !formData.student.phoneNumber)
     ) {
-      validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
+      validationErrors.student =
+        "E-mailadres en telefoonnummer zijn verplicht.";
     }
 
     // If a contact person is provided, validate their email
@@ -185,11 +198,47 @@ export default function UserRegistration() {
       }
     }
 
+    if (showContactPerson && !formData.contactPerson.firstName) {
+      validationErrors["contactPersonFirstName"] = "Voornaam is verplicht.";
+    }
+
+    if (showContactPerson && !formData.contactPerson.email) {
+      validationErrors["contactPersonEmail"] = "E-mail is verplicht.";
+    }
+
+    // Validate student postal code
+
+    if (!formData.student.postalCode) {
+      validationErrors["postalCode"] = "Postcode is verplicht.";
+    }
+
+    if (
+      formData.student.postalCode &&
+      !/^\d{4}$/.test(formData.student.postalCode)
+    ) {
+      validationErrors["postalCode"] = "Postcode moet uit 4 cijfers bestaan.";
+    }
+
+    if (!formData.student.city) {
+      validationErrors["city"] = "Gemeente is verplicht.";
+    }
+
+    if (!formData.student.street) {
+      validationErrors["street"] = "Straat is verplicht.";
+    }
+
+    if (!formData.student.houseNumber) {
+      validationErrors["houseNumber"] = "Huisnummer is verplicht.";
+    }
+
+    if (showContactPerson || !formData.contactPerson.firstName) {
+      validationErrors["firstName"] =
+        "Voornaam van de contactpersoon is verplicht.";
+    }
+
     setErrors(validationErrors);
     return Object.keys(validationErrors).length === 0;
   };
-
-  // const cleanPhoneNumber = (phone: string) => phone.replace(/\s+/g, "");
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -291,8 +340,16 @@ export default function UserRegistration() {
                 value={formData.student.firstName}
                 onChange={handleInputChange}
                 placeholder="Voornaam van de student"
-                required
               />
+              {errors.firstName && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.firstName}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -309,8 +366,16 @@ export default function UserRegistration() {
                 value={formData.student.lastName}
                 onChange={handleInputChange}
                 placeholder="Naam van de student"
-                required
               />
+              {errors.lastName && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.lastName}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -327,8 +392,16 @@ export default function UserRegistration() {
                 value={formData.student.birthDate}
                 onChange={handleInputChange}
                 ref={birthdateRef}
-                required
               />
+              {errors.birthDate && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.birthDate}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -345,8 +418,16 @@ export default function UserRegistration() {
                 value={formData.student.school}
                 onChange={handleInputChange}
                 placeholder="School van de student"
-                required
               />
+              {errors.school && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.school}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -363,8 +444,16 @@ export default function UserRegistration() {
                 value={formData.student.studyYear}
                 onChange={handleInputChange}
                 placeholder="Studiejaar van de student"
-                required
               />
+              {errors.studyYear && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.studyYear}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -381,8 +470,16 @@ export default function UserRegistration() {
                 value={formData.student.studyField}
                 onChange={handleInputChange}
                 placeholder="Studiegebied van de student"
-                required
               />
+              {errors.studyField && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.studyField}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__textarea"]}>
               <label
@@ -489,7 +586,6 @@ export default function UserRegistration() {
                   name="postalCode"
                   value={formData.student.postalCode}
                   onChange={handleInputChange}
-                  required
                 />
                 {errors.postalCode && (
                   <p
@@ -517,8 +613,16 @@ export default function UserRegistration() {
                   value={formData.student.city}
                   onChange={handleInputChange}
                   placeholder="bijv. Brussel"
-                  required
                 />
+                {errors.city && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.city}
+                  </p>
+                )}
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
@@ -535,8 +639,16 @@ export default function UserRegistration() {
                   value={formData.student.street}
                   onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
-                  required
                 />
+                {errors.street && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.street}
+                  </p>
+                )}
               </div>
               <div className={styles["registration-form__house-flat"]}>
                 <div className={styles["registration-form__field"]}>
@@ -554,8 +666,16 @@ export default function UserRegistration() {
                     name="houseNumber"
                     value={formData.student.houseNumber}
                     onChange={handleInputChange}
-                    required
                   />
+                  {errors.houseNumber && (
+                    <p
+                      style={{
+                        color: "red",
+                      }}
+                    >
+                      {errors.houseNumber}
+                    </p>
+                  )}
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
@@ -598,6 +718,7 @@ export default function UserRegistration() {
                 contactPerson={formData.contactPerson}
                 setFormData={setFormData}
                 onSubmit={onSubmit}
+                errors={errors}
               />
             )}
           </div>
