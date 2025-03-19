@@ -64,6 +64,40 @@ model ContactPerson {
   updatedAt DateTime @updatedAt
 }
 
+model Coach {
+  id                       Int     @id @default(autoincrement())
+  firstName                String
+  lastName                 String
+  birthDate                DateTime @db.Date
+  socialSecurityNumber     String
+  notes                    String?
+
+  subjectsAndLevels       SubjectLevel[]  
+
+  email                    String
+  phoneNumber              String
+
+  street                   String
+  houseNumber              String
+  postalCode               String
+  city                     String
+  bus                      String?
+
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+}
+
+
+model SubjectLevel {
+  id              Int      @id @default(autoincrement())
+  subject         String
+  educationalLevel String
+
+  coach           Coach    @relation(fields: [coachId], references: [id])
+  coachId Int
+
+}
+
 model User {
   id        Int     @id @default(autoincrement())
   email     String  @unique

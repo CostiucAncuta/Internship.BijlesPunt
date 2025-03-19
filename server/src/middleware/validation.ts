@@ -83,6 +83,41 @@ export const validateContactPerson = [
     .notEmpty(),
 ];
 
+export const validateCoach = [
+  body("firstName").trim().notEmpty(),
+  body("lastName").trim().notEmpty(),
+  body("birthDate").trim().notEmpty().isISO8601(),
+  body("socialSecurityNumber").trim().notEmpty(),
+  body("email")
+    .trim()
+    .notEmpty()
+    .isEmail()
+    .withMessage("Ongeldig e-mailadres.")
+    .normalizeEmail(),
+  body("phoneNumber").trim().notEmpty(),
+  body("street").trim().notEmpty(),
+  body("houseNumber").trim().notEmpty(),
+  body("bus").trim().optional(),
+  body("city").trim().notEmpty(),
+  body("postalCode")
+    .trim()
+    .isPostalCode("BE")
+    .withMessage("Ongeldige postcode."),
+  body("subjectsAndLevels")
+    .isArray()
+    .withMessage("Vakken en niveaus zijn verplicht.")
+    .notEmpty()
+    .withMessage("Ten minste één vak met niveau is verplicht."),
+  body("subjectsAndLevels.*.subject")
+    .trim()
+    .notEmpty()
+    .withMessage("Vak is verplicht."),
+  body("subjectsAndLevels.*.educationalLevel")
+    .trim()
+    .notEmpty()
+    .withMessage("Onderwijsniveau is verplicht."),
+];
+
 // Validation handler middleware
 
 export const handleValidationErrors = (
