@@ -324,6 +324,9 @@ export default function StudentsList() {
                 <span className={styles["page-component__content--list-email"]}>
                   {student.email}
                 </span>
+                <span className={styles["page-component__content--list-phone"]}>
+                  {student.phone}
+                </span>
               </li>
             ))}
           </ul>

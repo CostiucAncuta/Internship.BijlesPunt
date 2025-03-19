@@ -47,13 +47,16 @@
             transform: scale(1.03);
           }
           .page-component__content--list-name {
-            width: 49%;
+            width: 40%;
             &:hover {
               color: $orange-color;
             }
           }
           .page-component__content--list-email {
-            width: 49%;
+            width: 40%;
+          }
+          .page-component__content--list-phone {
+            width: 19%;
           }
         }
       }

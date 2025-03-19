@@ -174,6 +174,9 @@ export default function CoachList() {
                 <span className={styles["page-component__content--list-email"]}>
                   {coach.email}
                 </span>
+                <span className={styles["page-component__content--list-phone"]}>
+                  {coach.phone}
+                </span>
               </li>
             ))}
           </ul>
