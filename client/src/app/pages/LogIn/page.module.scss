@@ -1,5 +1,11 @@
 @import "@/app/globals.scss";
 
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .page {
   display: flex;
   justify-content: center;
@@ -14,6 +20,7 @@
     display: flex;
     flex-direction: column;
     border-radius: 16px;
+    position: relative;
     .registration-form__header {
       text-align: center;
       text-transform: uppercase;
@@ -63,13 +70,52 @@
         border: none;
         cursor: pointer;
         &:hover {
-            background-color: $blue-color;
-            color: $orange-color;
+          background-color: $blue-color;
+          color: $orange-color;
         }
       }
     }
   }
-//Validation messages style
+  .registration-form::after,
+  .registration-form::before {
+    content: "";
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    background-image: conic-gradient(
+      from var(--angle),
+      #ff8400,
+      $orange-color,
+      #ffc772,
+      #f9f9f9,
+      #83bfe0,
+      #4b7d98,
+      #ff8400
+    );
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    z-index: -1;
+    padding: 3px;
+    border-radius: 19px;
+    animation: 3s spin linear infinite;
+  }
+
+  .registration-form::before {
+    filter: blur(1.5rem);
+    opacity: 0.5;
+  }
+
+  @keyframes spin {
+    from {
+      --angle: 0deg;
+    }
+    to {
+      --angle: 360deg;
+    }
+  }
+
+  //Validation messages style
   .successMessage {
     color: green;
     padding: 10px;
@@ -78,8 +124,8 @@
     text-align: center;
     font-size: 16px;
   }
-  
-  .errorMessage { 
+
+  .errorMessage {
     color: red;
     padding: 10px;
     border-radius: 5px;

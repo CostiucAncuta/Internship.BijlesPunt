@@ -65,7 +65,7 @@ export default function LogIn() {
   };
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <form className={styles["registration-form"]} onSubmit={handleSubmit}>
         <div className={styles["registration-form__header"]}>
           <h2>Inloggen</h2>
@@ -124,6 +124,6 @@ export default function LogIn() {
           </button>
         </div>
       </form>
-    </div>
+    </main>
   );
 }

@@ -7,12 +7,15 @@ import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 import jwt from "jsonwebtoken";
+import { useValidation } from "@/app/hooks/useValidation";
+
 
 export default function UserRegistration() {
   const router = useRouter();
   const birthdateRef = useRef(null);
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [backendValidationFailed, setBackendValidationFailed] = useState(false);
+
   const [formData, setFormData] = useState({
     student: {
       firstName: "",
@@ -44,8 +47,9 @@ export default function UserRegistration() {
     },
   });
 
-  // State to hold validation errors
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  // Use custom hook for validation
+  const { errors, validateForm, setErrors } = useValidation();
+
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
@@ -74,14 +78,9 @@ export default function UserRegistration() {
     let updatedValue = value;
 
     if (name === "phoneNumber") {
-      // Allow only digits and "+"
-      updatedValue = value.replace(/[^0-9+]/g, "");
-
-      // Limit the length to 15 characters
-      if (updatedValue.length > 15) {
-        return;
-      }
-    }
+      updatedValue = value.replace(/[^0-9+]/g, ""); // Allow only digits and "+"
+      if (updatedValue.length > 15) return;
+    } // Limit the length to 15 characters
 
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -95,7 +94,7 @@ export default function UserRegistration() {
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
 
-      // Remove the grouped "student" error if the contact person checkbox is checked
+      // Remove error if the contact person checkbox is checked
       if (showContactPerson) {
         delete updatedErrors["student"];
         delete updatedErrors["email"];
@@ -129,15 +128,15 @@ export default function UserRegistration() {
     const { checked } = e.target;
     setShowContactPerson(checked);
 
-    // Clear student error if showContactPerson is checked
-    setErrors((prevErrors: any) => {
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
       if (checked) {
-        const { student, ...restErrors } = prevErrors;
-        return restErrors; // Removes 'student' error from the state
+        delete updatedErrors["student"];
       }
-      return prevErrors;
+      return updatedErrors;
     });
   };
+
 
   const validateForm = () => {
     let validationErrors: Record<string, string> = {};
@@ -242,11 +241,12 @@ export default function UserRegistration() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // console.log("Submitting data:", formData);
 
     // Clear previous backend validation state
     setBackendValidationFailed(false);
 
-    if (!validateForm()) return;
+    if (!validateForm(formData, showContactPerson)) return;
 
     try {
       let response;
@@ -264,7 +264,7 @@ export default function UserRegistration() {
         response = await createStudent(studentData);
       }
 
-      router.push("/pages/userRegistration");
+      router.push("/");
     } catch (error: any) {
       console.error("Error submitting the form:", error);
 
@@ -318,7 +318,7 @@ export default function UserRegistration() {
     );
 
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <form className={styles["registration-form"]} onSubmit={onSubmit}>
         <div className={styles["registration-form__left-side"]}>
           <h2 className={styles["registration-form__heading"]}>
@@ -718,7 +718,8 @@ export default function UserRegistration() {
                 contactPerson={formData.contactPerson}
                 setFormData={setFormData}
                 onSubmit={onSubmit}
-                errors={errors}
+                errors={errors} // Pass errors
+                setErrors={setErrors} // Pass setErrors
               />
             )}
           </div>
@@ -735,6 +736,6 @@ export default function UserRegistration() {
           </div>
         </div>
       </form>
-    </div>
+    </main>
   );
 }
