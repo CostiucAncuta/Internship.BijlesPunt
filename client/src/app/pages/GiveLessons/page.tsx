@@ -2,7 +2,7 @@ import styles from "./page.module.scss";
 
 export default function GiveLessons() {
   return (
-    <div className={styles.page}>
+    <main className={styles.page}>
       <div className={styles["modal-window"]}>
         <div className={styles["modal-window__content"]}>
           <h1 className={styles["modal-window__heading"]}>Bijles geven</h1>
@@ -18,6 +18,6 @@ export default function GiveLessons() {
           </p>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

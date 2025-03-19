@@ -3,30 +3,25 @@
 import { useState, useEffect } from "react";
 import "@/app/globals.scss";
 
-// const formatPhoneNumber = (value: string) => {
-//   let cleanValue = value.replace(/\s+/g, "").replace(/[^0-9+]/g, "");
-
-//   if (cleanValue.startsWith("+32") && cleanValue.length > 3) {
-//     return cleanValue.replace(
-//       /^(\+32)(\d{3})(\d{2})(\d{2})(\d{2})$/,
-//       "$1 $2 $3 $4 $5"
-//     );
-//   }
-//   return cleanValue;
-// };
-
-// const validatePhoneNumber = (value: string) => {
-//   const phoneRegex = /^\+32\d{9}$/; // Дозволяє лише +32 і рівно 9 цифр після нього
-//   return phoneRegex.test(value);
-// };
-
 export default function ContactPerson({
   contactPerson,
   setFormData,
   student,
-}: any) {
+  errors,
+  setErrors,
+}: {
+  contactPerson: any;
+  setFormData: any;
+  student: any;
+  errors: Record<string, string>;
+  setErrors: (
+    errors:
+      | Record<string, string>
+      | ((prev: Record<string, string>) => Record<string, string>)
+  ) => void;
+}) {
   const [useStudentAddress, setUseStudentAddress] = useState(true);
-  // const [phoneError, setPhoneError] = useState("");
+  const [backendValidationFailed, setBackendValidationFailed] = useState(false);
 
   useEffect(() => {
     // When the useStudentAddress is checked, copy the student's address to the contact person's address
@@ -56,18 +51,56 @@ export default function ContactPerson({
         },
       }));
     }
-  }, [useStudentAddress, student, setFormData]); // Ensure it reacts to changes in the checkbox and student data
+  }, [useStudentAddress, student, setFormData]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
+    let updatedValue = value;
 
-    setFormData((prevFormData: any) => ({
-      ...prevFormData,
-      contactPerson: {
-        ...prevFormData.contactPerson,
-        [name]: value,
-      },
-    }));
+    if (name === "phoneNumber") {
+      // Allow only digits and "+"
+      updatedValue = value.replace(/[^0-9+]/g, "");
+
+      if (updatedValue.length > 15) return;
+    }
+
+    setFormData((prevFormData: any) => {
+      const updatedFormData = {
+        ...prevFormData,
+        contactPerson: {
+          ...prevFormData.contactPerson,
+          [name]: updatedValue,
+        },
+      };
+
+      return updatedFormData;
+    });
+
+    // Clear error when corrected
+    if (name === "email") {
+      const emailRegex = /^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/;
+      if (emailRegex.test(updatedValue)) {
+        setErrors((prevErrors: Record<string, string>) => {
+          const updatedErrors: Record<string, string> = { ...prevErrors };
+          delete updatedErrors["contactPerson.email"];
+          return updatedErrors;
+        });
+      }
+    }
+
+    // Clear postal code error when corrected
+    if (name === "postalCode") {
+      const postalCodeRegex = /^\d{4}$/;
+      if (postalCodeRegex.test(updatedValue)) {
+        setErrors((prevErrors: Record<string, string>) => {
+          const updatedErrors: Record<string, string> = { ...prevErrors };
+          delete updatedErrors["contactPerson.postalCode"];
+          return updatedErrors;
+        });
+      }
+    }
+
+    setBackendValidationFailed(false);
   };
 
   return (
@@ -125,6 +158,9 @@ export default function ContactPerson({
                 placeholder="Vul het e-mailadres van de contactpersoon in"
                 required
               />
+              {errors["contactPerson.email"] && (
+                <p style={{ color: "red" }}>{errors["contactPerson.email"]}</p>
+              )}
             </div>
             <div className="registration-form__field">
               <label className="registration-form__label" htmlFor="phone">
@@ -142,7 +178,6 @@ export default function ContactPerson({
                 maxLength={15}
                 required
               />
-              {/* {phoneError && <div className="error-message">{phoneError}</div>} */}
             </div>
           </div>
           <h3 className="registration-form__subheading">Adres</h3>
@@ -177,6 +212,11 @@ export default function ContactPerson({
                   placeholder="Postcode"
                   required
                 />
+                {errors["contactPerson.postalCode"] && (
+                  <p style={{ color: "red" }}>
+                    {errors["contactPerson.postalCode"]}
+                  </p>
+                )}
               </div>
               <div className="registration-form__field">
                 <label className="registration-form__label" htmlFor="gemeente">

@@ -33,7 +33,7 @@ export const validateStudent = [
 ];
 
 export const validateContactPerson = [
-  body("contactPersonData").custom((value: any, { req }: { req: Request }) => {
+  body("contactPerson").custom((value: any, { req }: { req: Request }) => {
     if (
       req.body.showContactPerson &&
       (!value || Object.keys(value).length === 0)
@@ -44,43 +44,78 @@ export const validateContactPerson = [
   }),
 
   // Validate fields **only if the checkbox is checked**
-  body("contactPersonData.firstName")
+  body("contactPerson.firstName")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
     .notEmpty(),
-  body("contactPersonData.lastName")
+  body("contactPerson.lastName")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
     .notEmpty(),
-  body("contactPersonData.email")
+  body("contactPerson.email")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
     .notEmpty()
     .isEmail()
     .withMessage("Ongeldig e-mailadres.")
     .normalizeEmail(),
-  body("contactPersonData.phoneNumber")
+  body("contactPerson.phoneNumber")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
     .notEmpty(),
-  body("contactPersonData.street")
+  body("contactPerson.street")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
     .notEmpty(),
-  body("contactPersonData.houseNumber")
+  body("contactPerson.houseNumber")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
     .notEmpty(),
-  body("contactPersonData.bus").trim().optional(),
-  body("contactPersonData.postalCode")
+  body("contactPerson.bus").trim().optional(),
+  body("contactPerson.postalCode")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
     .isPostalCode("BE")
     .withMessage("Ongeldige postcode."),
-  body("contactPersonData.city")
+  body("contactPerson.city")
     .if(body("showcontactPerson").exists().notEmpty())
     .trim()
     .notEmpty(),
+];
+
+export const validateCoach = [
+  body("firstName").trim().notEmpty(),
+  body("lastName").trim().notEmpty(),
+  body("birthDate").trim().notEmpty().isISO8601(),
+  body("socialSecurityNumber").trim().notEmpty(),
+  body("email")
+    .trim()
+    .notEmpty()
+    .isEmail()
+    .withMessage("Ongeldig e-mailadres.")
+    .normalizeEmail(),
+  body("phoneNumber").trim().notEmpty(),
+  body("street").trim().notEmpty(),
+  body("houseNumber").trim().notEmpty(),
+  body("bus").trim().optional(),
+  body("city").trim().notEmpty(),
+  body("postalCode")
+    .trim()
+    .isPostalCode("BE")
+    .withMessage("Ongeldige postcode."),
+  body("subjectsAndLevels")
+    .isArray()
+    .withMessage("Vakken en niveaus zijn verplicht.")
+    .notEmpty()
+    .withMessage("Ten minste één vak met niveau is verplicht."),
+  body("subjectsAndLevels.*.subject")
+    .trim()
+    .notEmpty()
+    .withMessage("Vak is verplicht."),
+  body("subjectsAndLevels.*.educationalLevel")
+    .trim()
+    .notEmpty()
+    .withMessage("Onderwijsniveau is verplicht."),
 ];
 
 // Validation handler middleware
