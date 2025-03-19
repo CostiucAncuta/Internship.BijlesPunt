@@ -53,20 +53,17 @@ export default function UserRegistration() {
     console.log("User role: ", accessToken);
 
     if (!accessToken) {
-      router.push("pages.LogIn");
+      router.push("/pages/LogIn");
       return;
     }
-    const decoded = jwt.decode(accessToken) as jwt.JwtPayload | null;
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
 
-    if (decoded && decoded.role === "ADMIN") {
+    if (decoded.role !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("/pages/Unauthorized");
-    } else if (decoded) {
-      console.log("Admin, continuing..");
-      setIsAdmin(true);
+      router.push("pages/Unauthorized");
     } else {
-      console.log("Invalid token, redirecting to login...");
-      router.push("pages.LogIn");
+      console.log("Admin, continuing...");
+      setIsAdmin(true);
     }
   }, [router]);
 

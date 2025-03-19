@@ -141,7 +141,6 @@ export default function CoachRegistration() {
 
   useEffect(() => {
     const accessToken = sessionStorage.getItem("accessToken");
-    console.log(accessToken);
 
     if (!accessToken) {
       router.push("/pages/LogIn");

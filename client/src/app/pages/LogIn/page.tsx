@@ -32,7 +32,6 @@ export default function LogIn() {
 
       setSuccessMessage(result.message || "U bent ingelogd!");
 
-      // Usa directamente el accessToken de la respuesta en lugar de sessionStorage
       const accessToken = result.accessToken;
 
       if (!accessToken) {
@@ -40,7 +39,6 @@ export default function LogIn() {
         return;
       }
 
-      // Decodificar el token y verificar el contenido
       const decoded = jwt.decode(accessToken) as jwt.JwtPayload | null;
       console.log("Token decodificado:", decoded);
 
@@ -49,7 +47,6 @@ export default function LogIn() {
         return;
       }
 
-      // Redirigir según el rol del usuario
       if (decoded.role === "ADMIN") {
         console.log("Redirigiendo a /pages/formLinks...");
         router.push("/pages/formLinks");
