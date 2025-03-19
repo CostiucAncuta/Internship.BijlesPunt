@@ -2,8 +2,9 @@
 
 import styles from "./page.module.scss";
 import { useState } from "react";
-import { adminLog } from "@/app/api/auth";
+import { adminLog, refreshAccessToken } from "@/app/api/auth";
 import { useRouter } from "next/navigation";
+import jwt from "jsonwebtoken";
 
 export default function LogIn() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -20,25 +21,43 @@ export default function LogIn() {
     try {
       const result = await adminLog({ email, password });
 
-      if (result.ok) {
-        setSuccessMessage(result.message || "U bent ingelogd!");
+      console.log("Resultado de adminLog:", result);
 
-        setTimeout(() => {
-          if (result.role === "ADMIN") {
-            router.push("/pages/formLinks"); // Redirección para admins
-          } else if (result.role === "COACH" || result.role === "STUDENT") {
-            router.push("/pages/UsersPage"); // Redirección para coaches
-          } else {
-            setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
-          }
-        }, 1000);
-      } else {
+      if (!result.ok) {
         setErrorMessage(
           result.error || "Ongeldige gebruikersnaam of wachtwoord."
         );
+        return;
+      }
+
+      setSuccessMessage(result.message || "U bent ingelogd!");
+
+      const accessToken = result.accessToken;
+
+      if (!accessToken) {
+        setErrorMessage("Geen toegangstoken ontvangen. Probeer het opnieuw.");
+        return;
+      }
+
+      const decoded = jwt.decode(accessToken) as jwt.JwtPayload | null;
+      console.log("Token decodificado:", decoded);
+
+      if (!decoded || !decoded.role) {
+        setErrorMessage("Ongeldige token, neem contact op met de beheerder.");
+        return;
+      }
+
+      if (decoded.role === "ADMIN") {
+        console.log("Redirigiendo a /pages/formLinks...");
+        router.push("/pages/formLinks");
+      } else if (decoded.role === "COACH" || decoded.role === "STUDENT") {
+        console.log("Redirigiendo a /pages/UsersPage...");
+        router.push("/pages/UsersPage");
+      } else {
+        setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
       }
     } catch (error) {
-      console.log("Er ging iets mis", error);
+      console.error("Er ging iets mis", error);
       setErrorMessage(
         "Er ging iets mis bij het inloggen, probeer het later opnieuw."
       );

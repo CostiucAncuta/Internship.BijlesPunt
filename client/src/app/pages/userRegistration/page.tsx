@@ -6,7 +6,9 @@ import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
+import jwt from "jsonwebtoken";
 import { useValidation } from "@/app/hooks/useValidation";
+
 
 export default function UserRegistration() {
   const router = useRouter();
@@ -51,17 +53,18 @@ export default function UserRegistration() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const userRole = sessionStorage.getItem("role");
-    console.log("User role: ", userRole);
+    const accessToken = sessionStorage.getItem("accessToken");
+    console.log("User role: ", accessToken);
 
-    if (!userRole) {
+    if (!accessToken) {
       router.push("/pages/LogIn");
       return;
     }
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
 
-    if (userRole !== "ADMIN") {
+    if (decoded.role !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("/pages/UsersPage");
+      router.push("pages/Unauthorized");
     } else {
       console.log("Admin, continuing...");
       setIsAdmin(true);
@@ -134,6 +137,57 @@ export default function UserRegistration() {
     });
   };
 
+
+  const validateForm = () => {
+    let validationErrors: Record<string, string> = {};
+
+    // Require both student email and phone number only if showContactPerson is false
+    if (
+      (!showContactPerson &&
+        !formData.student.email &&
+        !formData.student.phoneNumber) ||
+      (!showContactPerson && !formData.student.email) ||
+      (!showContactPerson && !formData.student.phoneNumber)
+    ) {
+      validationErrors.student =
+        "E-mailadres van de student en Telefoonnummer zijn verplicht.";
+    }
+
+    if (!formData.student.firstName) {
+      validationErrors["firstName"] = "Voornaam is verplicht.";
+    }
+    // Validate student email if it's provided
+    if (
+      formData.student.email &&
+      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(formData.student.email)
+    ) {
+      validationErrors["email"] = "Ongeldig e-mailadres.";
+    }
+
+    // Validate student postal code
+    if (
+      !formData.student.postalCode ||
+      !/^\d{4}$/.test(formData.student.postalCode)
+    ) {
+      validationErrors["postalCode"] = "Ongeldige postcode. Gebruik 4 cijfers.";
+    }
+
+    // If a contact person is provided, validate their email
+    if (showContactPerson && formData.contactPerson.email) {
+      if (
+        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(
+          formData.contactPerson.email
+        )
+      ) {
+        validationErrors["contactPersonEmail"] =
+          "Ongeldig e-mailadres voor de contactpersoon.";
+      }
+    }
+
+    setErrors(validationErrors);
+    return Object.keys(validationErrors).length === 0;
+  };
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     // console.log("Submitting data:", formData);
@@ -204,8 +258,13 @@ export default function UserRegistration() {
     }
   }, []);
 
-  if (isAdmin === null) return <p>Loading...</p>;
-  if (!isAdmin) return <p>You don't have access to this page.</p>;
+  if (isAdmin === null) return <p>Laden...</p>;
+  if (!isAdmin)
+    return (
+      <p className={styles["no-access"]}>
+        U heeft geen toegang tot deze pagina.
+      </p>
+    );
 
   return (
     <main className={styles.page}>
