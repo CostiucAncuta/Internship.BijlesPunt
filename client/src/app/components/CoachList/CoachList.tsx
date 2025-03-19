@@ -60,7 +60,7 @@ export default function CoachList() {
       phone: "+32 486 78 14 55",
       socialNumber: "88.05.09-321-65",
       subject: "Duits",
-      level: ["Master", "Alle niveaus"],
+      level: "Master, Alle niveaus",
       postalCode: "8000",
       city: "Brugge",
       street: "Zuidzandstraat",
