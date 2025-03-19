@@ -141,6 +141,27 @@ export default function CoachRegistration() {
     bus: "",
   });
 
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const accessToken = sessionStorage.getItem("accessToken");
+
+    if (!accessToken) {
+      router.push("/pages/LogIn");
+      return;
+    }
+
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
+
+    if (decoded.role !== "ADMIN") {
+      console.log("Not admin, redirecting...");
+      router.push("pages/Unauthorized");
+    } else {
+      console.log("Admin, continuing...");
+      setIsAdmin(true);
+    }
+  }, [router]);
+
   useEffect(() => {
     if (birthdateRef.current) {
       const today = new Date().toISOString().split("T")[0];
@@ -172,26 +193,6 @@ export default function CoachRegistration() {
     }
   };
 
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  useEffect(() => {
-    const accessToken = sessionStorage.getItem("accessToken");
-
-    if (!accessToken) {
-      router.push("/pages/LogIn");
-      return;
-    }
-
-    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
-
-    if (decoded.role !== "ADMIN") {
-      console.log("Not admin, redirecting...");
-      router.push("pages/Unauthorized");
-    } else {
-      console.log("Admin, continuing...");
-      setIsAdmin(true);
-    }
-  }, [router]);
   useEffect(() => {
     setErrors((prevErrors) => {
       const newErrors = { ...prevErrors };
