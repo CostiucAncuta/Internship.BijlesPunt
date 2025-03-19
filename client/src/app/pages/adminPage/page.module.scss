@@ -62,6 +62,9 @@
       .active-link {
         background-color: #ff7300;;
         color: #f9f9f9;
+        &:first-child {
+          border-top-left-radius: 12px;
+        }
       }
     }
     .page-component {
