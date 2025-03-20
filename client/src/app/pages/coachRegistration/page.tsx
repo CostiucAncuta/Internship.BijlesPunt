@@ -621,8 +621,8 @@ export default function CoachRegistration() {
                     onChange={handleInputChange}
                     placeholder="Uw email"
                   />
-                  {errors.email && (
-                    <span className={styles["no-access"]}>{errors.email}</span>
+                  {errors && errors.email && (
+                    <p style={{ color: "red" }}>{errors.email}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -643,11 +643,6 @@ export default function CoachRegistration() {
                     // pattern="[0-9+]*"
                     maxLength={15}
                   />
-                  {errors.phoneNumber && (
-                    <span className={styles["no-access"]}>
-                      {errors.phoneNumber}
-                    </span>
-                  )}
                 </div>
                 {errors && errors.contact && (
                   <p
@@ -679,10 +674,8 @@ export default function CoachRegistration() {
                     onChange={handleInputChange}
                     placeholder="Postcode"
                   />
-                  {errors.postalCode && (
-                    <span className={styles["no-access"]}>
-                      {errors.postalCode}
-                    </span>
+                  {errors && errors.postalCode && (
+                    <p style={{ color: "red" }}>{errors.postalCode}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -771,9 +764,6 @@ export default function CoachRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
-              // disabled={
-              //   Object.keys(errors).length > 0 || backendValidationFailed
-              // }
             >
               Registreren
             </button>
