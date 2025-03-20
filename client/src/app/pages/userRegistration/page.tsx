@@ -280,13 +280,7 @@ export default function UserRegistration() {
                 placeholder="Voornaam van de student"
               />
               {errors.firstName && (
-                <p
-                  style={{
-                    color: "red",
-                  }}
-                >
-                  {errors.firstName}
-                </p>
+                <p className={styles["no-access"]}>{errors.firstName}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -306,13 +300,7 @@ export default function UserRegistration() {
                 placeholder="Naam van de student"
               />
               {errors.lastName && (
-                <p
-                  style={{
-                    color: "red",
-                  }}
-                >
-                  {errors.lastName}
-                </p>
+                <p className={styles["no-access"]}>{errors.lastName}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -332,13 +320,7 @@ export default function UserRegistration() {
                 ref={birthdateRef}
               />
               {errors.birthDate && (
-                <p
-                  style={{
-                    color: "red",
-                  }}
-                >
-                  {errors.birthDate}
-                </p>
+                <p className={styles["no-access"]}>{errors.birthDate}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -358,13 +340,7 @@ export default function UserRegistration() {
                 placeholder="School van de student"
               />
               {errors.school && (
-                <p
-                  style={{
-                    color: "red",
-                  }}
-                >
-                  {errors.school}
-                </p>
+                <p className={styles["no-access"]}>{errors.school}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -384,13 +360,7 @@ export default function UserRegistration() {
                 placeholder="Studiejaar van de student"
               />
               {errors.studyYear && (
-                <p
-                  style={{
-                    color: "red",
-                  }}
-                >
-                  {errors.studyYear}
-                </p>
+                <p className={styles["no-access"]}>{errors.studyYear}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -410,13 +380,7 @@ export default function UserRegistration() {
                 placeholder="Studiegebied van de student"
               />
               {errors.studyField && (
-                <p
-                  style={{
-                    color: "red",
-                  }}
-                >
-                  {errors.studyField}
-                </p>
+                <p className={styles["no-access"]}>{errors.studyField}</p>
               )}
             </div>
             <div className={styles["registration-form__textarea"]}>
@@ -460,13 +424,7 @@ export default function UserRegistration() {
                   placeholder="Uw email"
                 />
                 {errors.email && (
-                  <p
-                    style={{
-                      color: "red",
-                    }}
-                  >
-                    {errors.email}
-                  </p>
+                  <p className={styles["no-access"]}>{errors.email}</p>
                 )}
               </div>
               <div className={styles["registration-form__field"]}>
@@ -486,13 +444,7 @@ export default function UserRegistration() {
                   placeholder="+(landcode) XXX XXX XXX"
                 />
                 {errors.phoneNumber && (
-                  <p
-                    style={{
-                      color: "red",
-                    }}
-                  >
-                    {errors.phoneNumber}
-                  </p>
+                  <p className={styles["no-access"]}>{errors.phoneNumber}</p>
                 )}
               </div>
               {errors.student && (
@@ -526,13 +478,7 @@ export default function UserRegistration() {
                   onChange={handleInputChange}
                 />
                 {errors.postalCode && (
-                  <p
-                    style={{
-                      color: "red",
-                    }}
-                  >
-                    {errors.postalCode}
-                  </p>
+                  <p className={styles["no-access"]}>{errors.postalCode}</p>
                 )}
               </div>
 
@@ -553,13 +499,7 @@ export default function UserRegistration() {
                   placeholder="bijv. Brussel"
                 />
                 {errors.city && (
-                  <p
-                    style={{
-                      color: "red",
-                    }}
-                  >
-                    {errors.city}
-                  </p>
+                  <p className={styles["no-access"]}>{errors.city}</p>
                 )}
               </div>
               <div className={styles["registration-form__field"]}>
@@ -579,13 +519,7 @@ export default function UserRegistration() {
                   placeholder="bijv. Grotestraat"
                 />
                 {errors.street && (
-                  <p
-                    style={{
-                      color: "red",
-                    }}
-                  >
-                    {errors.street}
-                  </p>
+                  <p className={styles["no-access"]}>{errors.street}</p>
                 )}
               </div>
               <div className={styles["registration-form__house-flat"]}>
@@ -606,13 +540,7 @@ export default function UserRegistration() {
                     onChange={handleInputChange}
                   />
                   {errors.houseNumber && (
-                    <p
-                      style={{
-                        color: "red",
-                      }}
-                    >
-                      {errors.houseNumber}
-                    </p>
+                    <p className={styles["no-access"]}>{errors.houseNumber}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
