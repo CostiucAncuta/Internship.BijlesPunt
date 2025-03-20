@@ -53,7 +53,7 @@ export const useValidation = () => {
       (!showContactPerson && !formData.student.phoneNumber)
     ) {
       newErrors.student =
-        "E-mailadres van de student en Telefoonnummer zijn verplicht.";
+        "E-mailadres van de student en telefoonnummer zijn verplicht.";
     }
 
     // Validate student email if it's provided
