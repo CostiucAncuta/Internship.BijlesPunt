@@ -126,22 +126,20 @@ export default function CoachRegistration() {
   const [filteredLevels, setFilteredLevels] = useState(levels);
 
   const [formData, setFormData] = useState({
-    coach: {
-      firstName: "",
-      lastName: "",
-      birthDate: "",
-      socialSecurityNumber: "",
-      notes: "",
-      subject: "",
-      educationalLevel: "",
-      email: "",
-      phoneNumber: "",
-      street: "",
-      houseNumber: "",
-      postalCode: "",
-      city: "",
-      bus: "",
-    },
+    firstName: "",
+    lastName: "",
+    birthDate: "",
+    socialSecurityNumber: "",
+    notes: "",
+    subject: "",
+    educationalLevel: "",
+    email: "",
+    phoneNumber: "",
+    street: "",
+    houseNumber: "",
+    postalCode: "",
+    city: "",
+    bus: "",
   });
 
   const [isAdmin, setIsAdmin] = useState(false);
@@ -413,7 +411,7 @@ export default function CoachRegistration() {
                 id="voornaam"
                 type="text"
                 name="firstName"
-                value={formData.coach.firstName}
+                value={formData.firstName}
                 onChange={handleInputChange}
                 placeholder="Voornaam van de coach"
               />
@@ -433,7 +431,7 @@ export default function CoachRegistration() {
                 id="naam"
                 type="text"
                 name="lastName"
-                value={formData.coach.lastName}
+                value={formData.lastName}
                 onChange={handleInputChange}
                 placeholder="Naam van de coach"
               />
@@ -453,7 +451,7 @@ export default function CoachRegistration() {
                 id="geboortedatum"
                 type="date"
                 name="birthDate"
-                value={formData.coach.birthDate}
+                value={formData.birthDate}
                 onChange={handleInputChange}
                 ref={birthdateRef}
                 value={formData.birthDate}
@@ -475,7 +473,7 @@ export default function CoachRegistration() {
                 id="socialSecurityNumber"
                 type="text"
                 name="socialSecurityNumber"
-                value={formData.coach.socialSecurityNumber}
+                value={formData.socialSecurityNumber}
                 onChange={handleInputChange}
                 placeholder="Vul het rijksregisternummer in"
               />
@@ -494,7 +492,7 @@ export default function CoachRegistration() {
                 className={styles["registration-form__input"]}
                 id="notities"
                 name="notes"
-                value={formData.coach.notes}
+                value={formData.notes}
                 onChange={handleInputChange}
                 placeholder="Als u nog iets wilt toevoegen..."
               ></textarea>
@@ -617,7 +615,7 @@ export default function CoachRegistration() {
                     className={styles["registration-form__input"]}
                     id="email"
                     name="email"
-                    value={formData.coach.email}
+                    value={formData.email}
                     onChange={handleInputChange}
                     placeholder="Uw email"
                   />
@@ -637,7 +635,7 @@ export default function CoachRegistration() {
                     type="tel"
                     id="phone"
                     name="phoneNumber"
-                    value={formData.coach.phoneNumber}
+                    value={formData.phoneNumber}
                     onChange={handleInputChange}
                     placeholder="+(landcode) XXX XXX XXX"
                     // pattern="[0-9+]*"
@@ -670,7 +668,7 @@ export default function CoachRegistration() {
                     id="postcode"
                     type="text"
                     name="postalCode"
-                    value={formData.coach.postalCode}
+                    value={formData.postalCode}
                     onChange={handleInputChange}
                     placeholder="Postcode"
                   />
@@ -690,7 +688,7 @@ export default function CoachRegistration() {
                     id="gemeente"
                     type="text"
                     name="city"
-                    value={formData.coach.city}
+                    value={formData.city}
                     onChange={handleInputChange}
                     placeholder="bijv. Brussel"
                   />
@@ -710,7 +708,7 @@ export default function CoachRegistration() {
                     id="straat"
                     type="text"
                     name="street"
-                    value={formData.coach.street}
+                    value={formData.street}
                     onChange={handleInputChange}
                     placeholder="bijv. Grotestraat"
                   />
@@ -731,7 +729,7 @@ export default function CoachRegistration() {
                       id="huisnummer"
                       type="text"
                       name="houseNumber"
-                      value={formData.coach.houseNumber}
+                      value={formData.houseNumber}
                       onChange={handleInputChange}
                       placeholder="bijv. 31"
                     />
@@ -751,7 +749,7 @@ export default function CoachRegistration() {
                       id="bus"
                       type="text"
                       name="bus"
-                      value={formData.coach.bus}
+                      value={formData.bus}
                       onChange={handleInputChange}
                       placeholder="bijv. C24"
                     />
