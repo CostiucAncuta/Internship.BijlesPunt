@@ -93,6 +93,46 @@ export default function UserRegistration() {
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
 
+      if (name === "firstName" && formData.student.firstName) {
+        delete updatedErrors["firstName"];
+      }
+
+      if (name === "lastName" && formData.student.lastName) {
+        delete updatedErrors["lastName"];
+      }
+
+      if (name === "birthDate" && formData.student.birthDate) {
+        delete updatedErrors["birthDate"];
+      }
+
+      if (name === "school" && formData.student.school) {
+        delete updatedErrors["school"];
+      }
+
+      if (name === "studyYear" && formData.student.studyYear) {
+        delete updatedErrors["studyYear"];
+      }
+
+      if (name === "studyField" && formData.student.studyField) {
+        delete updatedErrors["studyField"];
+      }
+
+      if (name === "postalCode" && formData.student.postalCode) {
+        delete updatedErrors["postalCode"];
+      }
+
+      if (name === "city" && formData.student.city) {
+        delete updatedErrors["city"];
+      }
+
+      if (name === "street" && formData.student.street) {
+        delete updatedErrors["street"];
+      }
+
+      if (name === "houseNumber" && formData.student.houseNumber) {
+        delete updatedErrors["houseNumber"];
+      }
+
       // Remove error if the contact person checkbox is checked
       if (showContactPerson) {
         delete updatedErrors["student"];
@@ -161,7 +201,8 @@ export default function UserRegistration() {
         response = await createStudent(studentData);
       }
 
-      router.push("/");
+      alert("Succesvol geregistreerde student!");
+      // router.push("/");
     } catch (error: any) {
       console.error("Error submitting the form:", error);
 
@@ -619,9 +660,6 @@ export default function UserRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
-              disabled={
-                Object.keys(errors).length > 0 || backendValidationFailed
-              } // Disable if errors exist
             >
               Registreren
             </button>

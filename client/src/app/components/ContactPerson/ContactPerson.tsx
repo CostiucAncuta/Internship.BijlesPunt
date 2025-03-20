@@ -72,8 +72,45 @@ export default function ContactPerson({
           [name]: updatedValue,
         },
       };
-
       return updatedFormData;
+    });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      if (name === "firstName" && updatedValue) {
+        delete updatedErrors["contactPerson.firstName"];
+      }
+
+      if (name === "lastName" && updatedValue) {
+        delete updatedErrors["contactPerson.lastName"];
+      }
+
+      if (name === "email" && updatedValue) {
+        delete updatedErrors["contactPerson.email"];
+      }
+
+      if (name === "phoneNumber" && updatedValue) {
+        delete updatedErrors["contactPerson.phoneNumber"];
+      }
+
+      if (name === "postalCode" && updatedValue) {
+        delete updatedErrors["contactPerson.postalCode"];
+      }
+
+      if (name === "city" && updatedValue) {
+        delete updatedErrors["contactPerson.city"];
+      }
+
+      if (name === "street" && updatedValue) {
+        delete updatedErrors["contactPerson.street"];
+      }
+
+      if (name === "houseNumber" && updatedValue) {
+        delete updatedErrors["contactPerson.houseNumber"];
+      }
+
+      return updatedErrors;
     });
 
     // Clear error when corrected
@@ -159,7 +196,6 @@ export default function ContactPerson({
               <input
                 className="registration-form__input"
                 id="email-contactpersoon"
-                type="email"
                 name="email"
                 value={contactPerson.email}
                 onChange={handleInputChange}
