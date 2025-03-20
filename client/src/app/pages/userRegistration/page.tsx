@@ -8,7 +8,6 @@ import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
 import jwt from "jsonwebtoken";
 import { useValidation } from "@/app/hooks/useValidation";
-import jwt from "jsonwebtoken";
 
 export default function UserRegistration() {
   const router = useRouter();
@@ -56,17 +55,14 @@ export default function UserRegistration() {
     const accessToken = sessionStorage.getItem("accessToken");
 
     if (!accessToken) {
-    if (!accessToken) {
       router.push("/pages/LogIn");
       return;
     }
-    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
 
     const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
 
     if (decoded.role !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("pages/Unauthorized");
       router.push("pages/Unauthorized");
     } else {
       console.log("Admin, continuing...");
@@ -178,108 +174,6 @@ export default function UserRegistration() {
       }
       return updatedErrors;
     });
-  };
-
-
-  const validateForm = () => {
-    let validationErrors: Record<string, string> = {};
-
-    if (!formData.student.firstName) {
-      validationErrors["firstName"] = "Voornaam is verplicht.";
-    }
-
-    if (!formData.student.lastName) {
-      validationErrors["lastName"] = "Naam is verplicht.";
-    }
-
-    if (!formData.student.birthDate) {
-      validationErrors["birthDate"] = "Geboortedatum is verplicht.";
-    }
-
-    if (!formData.student.school) {
-      validationErrors["school"] = "School is verplicht.";
-    }
-
-    if (!formData.student.studyYear) {
-      validationErrors["studyYear"] = "Studiejaar is verplicht.";
-    }
-
-    if (!formData.student.studyField) {
-      validationErrors["studyField"] = "Studiegebied is verplicht.";
-    }
-    // Validate student email if it's provided
-    if (
-      formData.student.email &&
-      !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(formData.student.email)
-    ) {
-      validationErrors["email"] = "Ongeldig e-mailadres.";
-    }
-
-    // Require both student email and phone number only if showContactPerson is false
-
-    if (
-      (!showContactPerson &&
-        !formData.student.email &&
-        !formData.student.phoneNumber) ||
-      (!showContactPerson && !formData.student.email) ||
-      (!showContactPerson && !formData.student.phoneNumber)
-    ) {
-      validationErrors.student =
-        "E-mailadres en telefoonnummer zijn verplicht.";
-    }
-
-    // If a contact person is provided, validate their email
-    if (showContactPerson && formData.contactPerson.email) {
-      if (
-        !/^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/.test(
-          formData.contactPerson.email
-        )
-      ) {
-        validationErrors["contactPersonEmail"] =
-          "Ongeldig e-mailadres voor de contactpersoon.";
-      }
-    }
-
-    if (showContactPerson && !formData.contactPerson.firstName) {
-      validationErrors["contactPersonFirstName"] = "Voornaam is verplicht.";
-    }
-
-    if (showContactPerson && !formData.contactPerson.email) {
-      validationErrors["contactPersonEmail"] = "E-mail is verplicht.";
-    }
-
-    // Validate student postal code
-
-    if (!formData.student.postalCode) {
-      validationErrors["postalCode"] = "Postcode is verplicht.";
-    }
-
-    if (
-      formData.student.postalCode &&
-      !/^\d{4}$/.test(formData.student.postalCode)
-    ) {
-      validationErrors["postalCode"] = "Postcode moet uit 4 cijfers bestaan.";
-    }
-
-    if (!formData.student.city) {
-      validationErrors["city"] = "Gemeente is verplicht.";
-    }
-
-    if (!formData.student.street) {
-      validationErrors["street"] = "Straat is verplicht.";
-    }
-
-    if (!formData.student.houseNumber) {
-      validationErrors["houseNumber"] = "Huisnummer is verplicht.";
-    }
-
-    if (showContactPerson || !formData.contactPerson.firstName) {
-      validationErrors["firstName"] =
-        "Voornaam van de contactpersoon is verplicht.";
-    }
-
-    setErrors(validationErrors);
-    return Object.keys(validationErrors).length === 0;
   };
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -394,7 +288,6 @@ export default function UserRegistration() {
                   {errors.firstName}
                 </p>
               )}
-              />
               {errors.firstName && (
                 <p
                   style={{
@@ -430,7 +323,6 @@ export default function UserRegistration() {
                   {errors.lastName}
                 </p>
               )}
-              />
               {errors.lastName && (
                 <p
                   style={{
@@ -466,7 +358,7 @@ export default function UserRegistration() {
                   {errors.birthDate}
                 </p>
               )}
-              />
+
               {errors.birthDate && (
                 <p
                   style={{
@@ -502,7 +394,7 @@ export default function UserRegistration() {
                   {errors.school}
                 </p>
               )}
-              />
+
               {errors.school && (
                 <p
                   style={{
@@ -538,7 +430,7 @@ export default function UserRegistration() {
                   {errors.studyYear}
                 </p>
               )}
-              />
+
               {errors.studyYear && (
                 <p
                   style={{
@@ -574,7 +466,7 @@ export default function UserRegistration() {
                   {errors.studyField}
                 </p>
               )}
-              />
+
               {errors.studyField && (
                 <p
                   style={{
@@ -727,7 +619,7 @@ export default function UserRegistration() {
                     {errors.city}
                   </p>
                 )}
-                />
+
                 {errors.city && (
                   <p
                     style={{
@@ -763,7 +655,7 @@ export default function UserRegistration() {
                     {errors.street}
                   </p>
                 )}
-                />
+
                 {errors.street && (
                   <p
                     style={{
