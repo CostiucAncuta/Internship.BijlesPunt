@@ -1,0 +1,53 @@
+@import "@/app/globals.scss";
+
+.page-component {
+  .page-heading {
+    font-family: "Staatliches", sans-serif;
+    font-size: 40px;
+    margin-bottom: 30px;
+  }
+  .page-component__content {
+    display: flex;
+    flex-direction: row;
+    margin-top: 0;
+    gap: 30px;
+    .page-component__item-student,
+    .page-component__item-coach,
+    .page-component__item-session {
+      text-align: center;
+      font-size: 25px;
+      width: 250px;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease-in-out;
+      border-radius: 12px;
+      &:hover {
+        transform: scale(1.05);
+      }
+      .page-component__item-number {
+        font-family: "Staatliches", sans-serif;
+        font-size: 80px;
+        margin: 0;
+      }
+      .page-component__item-text {
+        margin-top: 0;
+        font-size: 20px;
+      }
+    }
+    .page-component__item-student {
+      background-color: $blue-color;
+      color: #f9f9f9;
+    }
+    .page-component__item-coach {
+      background-color: $orange-color;
+      color: #f9f9f9;
+    }
+    .page-component__item-session {
+      background-color: $text-color;
+      color: #f9f9f9;
+    }
+  }
+}

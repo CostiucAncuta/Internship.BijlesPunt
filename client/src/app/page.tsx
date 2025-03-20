@@ -11,6 +11,10 @@ export default function Home() {
     router.push("/pages/AskLessons");
   };
 
+  const handleAdmin = () => {
+    router.push("/pages/adminPage");
+  };
+
   const location = "/images/logo_location.png";
   const flexible = "/images/flexible.png";
   const quality = "/images/quality.png";
@@ -120,7 +124,14 @@ export default function Home() {
           </div>
           <div className={styles["contact-page__info--container"]}>
             <h3 className={styles["contact-page__info--subheading"]}>Email</h3>
-            <a href="#" className={styles["contact-page__info--link"]}>
+            <a
+              href="#"
+              className={styles["contact-page__info--link"]}
+              onClick={(e) => {
+                e.preventDefault();
+                handleAdmin();
+              }}
+            >
               info@bijlespunt.be
             </a>
           </div>

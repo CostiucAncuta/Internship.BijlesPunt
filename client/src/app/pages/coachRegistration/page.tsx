@@ -5,11 +5,13 @@ import { createCoach } from "@/app/api/coachesApi";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import styles from "./page.module.scss";
-import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
-import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
+import {
+  AddButtonIcon,
+  TrashBinIcon,
+} from "@/app/components/Buttons/ButtonIcons";
 import { v4 as uuidv4 } from "uuid";
-import { useCoachValidation } from "@/app/hooks/useCoachValidation";
 import jwt from "jsonwebtoken";
+import { useCoachValidation } from "@/app/hooks/useCoachValidation";
 
 const levels = [
   { value: "Alle niveaus", label: "Alle niveaus" },
@@ -111,7 +113,6 @@ export default function CoachRegistration() {
   const router = useRouter();
   const { errors, validateForm, setErrors } = useCoachValidation(); // Add validation hook
   const [backendValidationFailed, setBackendValidationFailed] = useState(false); // Add state for backend validation
-
   const [inputs, setInputs] = useState([
     {
       id: uuidv4(),
@@ -125,20 +126,22 @@ export default function CoachRegistration() {
   const [filteredLevels, setFilteredLevels] = useState(levels);
 
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    birthDate: "",
-    socialSecurityNumber: "",
-    notes: "",
-    subject: "",
-    educationalLevel: "",
-    email: "",
-    phoneNumber: "",
-    street: "",
-    houseNumber: "",
-    postalCode: "",
-    city: "",
-    bus: "",
+    coach: {
+      firstName: "",
+      lastName: "",
+      birthDate: "",
+      socialSecurityNumber: "",
+      notes: "",
+      subject: "",
+      educationalLevel: "",
+      email: "",
+      phoneNumber: "",
+      street: "",
+      houseNumber: "",
+      postalCode: "",
+      city: "",
+      bus: "",
+    },
   });
 
   const [isAdmin, setIsAdmin] = useState(false);
@@ -382,8 +385,13 @@ export default function CoachRegistration() {
     }
   };
 
-  if (isAdmin === null) return <p>Loading...</p>;
-  if (!isAdmin) return <p>You don't have access to this page.</p>;
+  if (isAdmin === null) return <p>Laden...</p>;
+  if (!isAdmin)
+    return (
+      <p className={styles["no-access"]}>
+        U heeft geen toegang tot deze pagina.
+      </p>
+    );
 
   return (
     <main className={styles.page}>
@@ -405,7 +413,7 @@ export default function CoachRegistration() {
                 id="voornaam"
                 type="text"
                 name="firstName"
-                value={formData.firstName}
+                value={formData.coach.firstName}
                 onChange={handleInputChange}
                 placeholder="Voornaam van de coach"
               />
@@ -425,7 +433,7 @@ export default function CoachRegistration() {
                 id="naam"
                 type="text"
                 name="lastName"
-                value={formData.lastName}
+                value={formData.coach.lastName}
                 onChange={handleInputChange}
                 placeholder="Naam van de coach"
               />
@@ -445,6 +453,8 @@ export default function CoachRegistration() {
                 id="geboortedatum"
                 type="date"
                 name="birthDate"
+                value={formData.coach.birthDate}
+                onChange={handleInputChange}
                 ref={birthdateRef}
                 value={formData.birthDate}
                 onChange={handleInputChange}
@@ -465,7 +475,7 @@ export default function CoachRegistration() {
                 id="socialSecurityNumber"
                 type="text"
                 name="socialSecurityNumber"
-                value={formData.socialSecurityNumber}
+                value={formData.coach.socialSecurityNumber}
                 onChange={handleInputChange}
                 placeholder="Vul het rijksregisternummer in"
               />
@@ -484,7 +494,7 @@ export default function CoachRegistration() {
                 className={styles["registration-form__input"]}
                 id="notities"
                 name="notes"
-                value={formData.notes}
+                value={formData.coach.notes}
                 onChange={handleInputChange}
                 placeholder="Als u nog iets wilt toevoegen..."
               ></textarea>
@@ -607,12 +617,12 @@ export default function CoachRegistration() {
                     className={styles["registration-form__input"]}
                     id="email"
                     name="email"
-                    value={formData.email}
+                    value={formData.coach.email}
                     onChange={handleInputChange}
                     placeholder="Uw email"
                   />
-                  {errors && errors.email && (
-                    <p style={{ color: "red" }}>{errors.email}</p>
+                  {errors.email && (
+                    <span className={styles["no-access"]}>{errors.email}</span>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -627,12 +637,17 @@ export default function CoachRegistration() {
                     type="tel"
                     id="phone"
                     name="phoneNumber"
-                    value={formData.phoneNumber}
+                    value={formData.coach.phoneNumber}
                     onChange={handleInputChange}
                     placeholder="+(landcode) XXX XXX XXX"
-                    pattern="[0-9+]*"
+                    // pattern="[0-9+]*"
                     maxLength={15}
                   />
+                  {errors.phoneNumber && (
+                    <span className={styles["no-access"]}>
+                      {errors.phoneNumber}
+                    </span>
+                  )}
                 </div>
                 {errors && errors.contact && (
                   <p
@@ -660,12 +675,14 @@ export default function CoachRegistration() {
                     id="postcode"
                     type="text"
                     name="postalCode"
-                    value={formData.postalCode}
+                    value={formData.coach.postalCode}
                     onChange={handleInputChange}
                     placeholder="Postcode"
                   />
-                  {errors && errors.postalCode && (
-                    <p style={{ color: "red" }}>{errors.postalCode}</p>
+                  {errors.postalCode && (
+                    <span className={styles["no-access"]}>
+                      {errors.postalCode}
+                    </span>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -680,7 +697,7 @@ export default function CoachRegistration() {
                     id="gemeente"
                     type="text"
                     name="city"
-                    value={formData.city}
+                    value={formData.coach.city}
                     onChange={handleInputChange}
                     placeholder="bijv. Brussel"
                   />
@@ -700,7 +717,7 @@ export default function CoachRegistration() {
                     id="straat"
                     type="text"
                     name="street"
-                    value={formData.street}
+                    value={formData.coach.street}
                     onChange={handleInputChange}
                     placeholder="bijv. Grotestraat"
                   />
@@ -721,7 +738,7 @@ export default function CoachRegistration() {
                       id="huisnummer"
                       type="text"
                       name="houseNumber"
-                      value={formData.houseNumber}
+                      value={formData.coach.houseNumber}
                       onChange={handleInputChange}
                       placeholder="bijv. 31"
                     />
@@ -741,7 +758,7 @@ export default function CoachRegistration() {
                       id="bus"
                       type="text"
                       name="bus"
-                      value={formData.bus}
+                      value={formData.coach.bus}
                       onChange={handleInputChange}
                       placeholder="bijv. C24"
                     />
