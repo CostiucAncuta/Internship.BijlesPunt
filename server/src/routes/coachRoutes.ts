@@ -13,14 +13,16 @@ import {
 
 const router = Router();
 
-router.get("/all", getCoaches);
+router.get("/", getCoaches);
 // router.get("/search", searchCoachByName);
 
 router.post(
-  "/add",
+  "/",
   verifyAdmin,
   [...validateCoach, handleValidationErrors],
   createCoach
 );
-router.delete("/delete/:id", deleteCoach);
+//TODO: Create a ENDPOINT to get a coach by ID.
+//TODO: Create a ENDPOINT to update a coach data.
+router.delete("/:id", deleteCoach);
 export default router;
