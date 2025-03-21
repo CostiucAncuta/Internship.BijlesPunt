@@ -11,12 +11,14 @@ import {
 
 const router = Router();
 
-router.get("/get-contacts", getContactPerson);
+router.get("/", getContactPerson);
+//TODO: Create a ENDPOINT to get a contactperson by ID.
+//TODO: Create a ENDPOINT to get a contact person data.
 router.post(
-  "/add-contact",
+  "/",
   [...validateContactPerson, handleValidationErrors],
   createContactPerson
 );
-router.delete("/delete/:id", deleteContactPerson);
+router.delete("/:id", deleteContactPerson);
 
 export default router;

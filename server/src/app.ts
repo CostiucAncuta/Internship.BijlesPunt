@@ -20,9 +20,9 @@ app.use(cors(corsOptions));
 app.use(cookieParser());
 
 
-app.use("/students", studentRoutes);
-app.use("/contact", contactPersonRoutes);
-app.use("/auth", authRoutes);
-app.use("/coaches", coachRoutes);
+app.use("/api/students", studentRoutes);
+app.use("/api/contact", contactPersonRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/coaches", coachRoutes);
 
 export default app;

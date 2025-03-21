@@ -1,9 +1,10 @@
 import { refreshAccessToken } from "./auth";
+import { API_URL } from "../config";
 
 export const createCoach = async (coachData: any) => {
   let accessToken = sessionStorage.getItem("accessToken");
   try {
-    const response = await fetch("http://localhost:4000/coaches/add", {
+    const response = await fetch(`${API_URL}/api/coaches`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -36,7 +37,7 @@ export const createCoach = async (coachData: any) => {
 export const searchCoaches = async (firstName: string) => {
   try {
     const response = await fetch(
-      `http://localhost:4000/coaches/search?firstName=${firstName}`
+      `${API_URL}/coaches/search?firstName=${firstName}`
     );
     if (!response.ok) {
       throw new Error("Search failed");
