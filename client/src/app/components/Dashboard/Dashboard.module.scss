@@ -51,3 +51,54 @@
     }
   }
 }
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .page-component {
+    .page-component__content {
+      margin-right: 20px;
+      gap: 20px;
+      .page-component__item-student,
+      .page-component__item-coach,
+      .page-component__item-session {
+        font-size: 20px;
+        min-width: 150px;
+        max-width: 200px;
+        .page-component__item-number {
+          font-size: 90px;
+        }
+        .page-component__item-text {
+          font-size: 16px;
+          padding: 0 45px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .page-component {
+    .page-component__content {
+      flex-direction: column;
+      margin-bottom: 30px;
+      .page-component__item-student,
+      .page-component__item-coach,
+      .page-component__item-session {
+        font-size: 20px;
+        width: 80%;
+        height: 120px;
+        display: flex;
+        flex-direction: row;
+        justify-content: left;
+        padding: 0 15px;
+        .page-component__item-number {
+          width: 30%;
+          padding-right: 15px;
+        }
+        .page-component__item-text {
+          width: 70%;
+          text-align: left;
+        }
+      }
+    }
+  }
+}
