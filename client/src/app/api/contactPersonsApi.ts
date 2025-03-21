@@ -3,7 +3,7 @@ export const createContactPerson = async (contactPerson: any) => {
   console.log("Data to send", contactPerson);
 
   try {
-    const response = await fetch("http://localhost:4000/contact/add-contact", {
+    const response = await fetch("http://localhost:4000/api/contact/add-contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(contactPerson),

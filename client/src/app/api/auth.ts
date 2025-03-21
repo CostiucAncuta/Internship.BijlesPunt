@@ -1,7 +1,7 @@
 //Admin login
 export const adminLog = async (user: { email: string; password: string }) => {
   try {
-    const response = await fetch("http://localhost:4000/auth/login", {
+    const response = await fetch("http://localhost:4000/api/auth/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -39,7 +39,7 @@ export const adminLog = async (user: { email: string; password: string }) => {
 
 export const refreshAccessToken = async () => {
   try {
-    const response = await fetch("http://localhost:4000/auth/refresh", {
+    const response = await fetch("http://localhost:4000/api/auth/refresh", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
