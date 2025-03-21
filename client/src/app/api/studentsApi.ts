@@ -1,5 +1,5 @@
 //API create
-
+import { API_URL } from "../config";
 import { refreshAccessToken } from "./auth";
 export const createStudent = async (
   studentData: any,
@@ -8,7 +8,7 @@ export const createStudent = async (
   let accessToken = sessionStorage.getItem("accessToken");
 
   try {
-    const response = await fetch("http://localhost:4000/api/students", {
+    const response = await fetch(`${API_URL}/students`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}` },
       body: JSON.stringify({ ...studentData, contactPersonId }),
@@ -38,7 +38,7 @@ export const createStudent = async (
 
 export const getStudent = async () => {
   try {
-    const response = await fetch("http://localhost:4000/api/students");
+    const response = await fetch(`${API_URL}/students`);
 
     if (!response.ok) {
       throw new Error("Error fetching students");
@@ -53,7 +53,7 @@ export const getStudent = async () => {
 export const searchStudent = async (firstName: string) => {
   try {
     const response = await fetch(
-      `http://localhost:4000/api/students/search?firstName=${encodeURIComponent(
+      `${API_URL}/students/search?firstName=${encodeURIComponent(
         firstName
       )}`
     );
@@ -73,7 +73,7 @@ export const searchStudent = async (firstName: string) => {
 // export const updateStudent = async (id: any, studentData: any) => {
 //   try {
 //     const response = await fetch(
-//       `http://localhost:4000/api/students/${id}`,
+//       `${API_URL}/students/${id}`,
 //       {
 //         method: "PUT",
 //         headers: { "Content-Type": "application/json" },

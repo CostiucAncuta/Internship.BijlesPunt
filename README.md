@@ -95,13 +95,13 @@ FERNET_SECRET=your-secret-key
 PORT=5000
 ```
 
-<!--
 ### Frontend:
+
 Update the `src/config.ts` with the backend API URL:
 
 ```typescript
-export const API_URL = 'http://localhost:5000/api';
-``` -->
+export const API_URL = "http://localhost:4000/api";
+```
 
 ## ▶️ Running the Application
 
@@ -150,3 +150,20 @@ Access the app at: `http://localhost:3000`
 | GET    | /api/coaches/:id | Get a coach by ID 🔒    |
 | PUT    | /api/coaches/:id | Update a coach by ID 🔒 |
 | DELETE | /api/coaches/:id | Delete a coach by ID 🔒 |
+
+## ✅ Testing
+
+1. Ensure both frontend and backend are running.
+2. Use tools like **Postman** or **Thunder Client** to test the API.
+
+## 👥 Contributors
+
+<!-- Add accurate info -->
+
+- **Maria**
+- **Vova**
+- **Ancuta**
+
+## 📬 Contact
+
+For questions or issues, contact us at <!-- Add contact -->.
