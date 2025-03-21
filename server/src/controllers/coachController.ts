@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
+import { encryptData, hashData, decryptData } from "../config/encrypt";
 
 const prisma = new PrismaClient();
 
@@ -25,6 +26,12 @@ interface CoachData {
   subjectsAndLevels: SubjectLevel[];
 }
 
+const encryptAndHash = (field: string) => {
+  const encrypted = encryptData(field);
+  const hashed = hashData(field);
+  return { encrypted, hashed };
+};
+
 export const getCoaches = async (req: Request, res: Response) => {
   try {
     const coaches = await prisma.coach.findMany({
@@ -32,7 +39,20 @@ export const getCoaches = async (req: Request, res: Response) => {
         subjectsAndLevels: true, // Include the subjects and levels when fetching coaches
       },
     });
-    res.status(200).json(coaches);
+
+    // Decrypt the data before sending
+    const decryptedCoaches = coaches.map((coach) => ({
+      ...coach,
+      firstName: decryptData(coach.firstNameEncrypted),
+      lastName: decryptData(coach.lastNameEncrypted),
+      socialSecurityNumber: decryptData(coach.socialSecurityNumberEncrypted),
+      email: decryptData(coach.emailEncrypted),
+      phoneNumber: decryptData(coach.phoneNumberEncrypted),
+      street: decryptData(coach.streetEncrypted),
+      houseNumber: decryptData(coach.houseNumberEncrypted),
+    }));
+
+    res.status(200).json(decryptedCoaches);
   } catch (error) {
     console.error("Error getting coaches:", error);
     res.status(500).json({ error: "Error getting coaches." });
@@ -43,22 +63,48 @@ export const createCoach = async (req: Request, res: Response) => {
   try {
     const user = req.user;
     console.log("Authenticated admin:", user);
-
     const coachData: CoachData = req.body;
     const birthDateFormatted = new Date(coachData.birthDate);
+
+    // Encrypt and hash sensitive fields
+    const { encrypted: firstNameEncrypted, hashed: firstNameHash } =
+      encryptAndHash(coachData.firstName);
+    const { encrypted: lastNameEncrypted, hashed: lastNameHash } =
+      encryptAndHash(coachData.lastName);
+    const {
+      encrypted: socialSecurityNumberEncrypted,
+      hashed: socialSecurityNumberHash,
+    } = encryptAndHash(coachData.socialSecurityNumber);
+    const { encrypted: emailEncrypted, hashed: emailHash } = encryptAndHash(
+      coachData.email
+    );
+    const { encrypted: phoneNumberEncrypted, hashed: phoneNumberHash } =
+      encryptAndHash(coachData.phoneNumber);
+    const { encrypted: streetEncrypted, hashed: streetHash } = encryptAndHash(
+      coachData.street
+    );
+    const { encrypted: houseNumberEncrypted, hashed: houseNumberHash } =
+      encryptAndHash(coachData.houseNumber);
 
     // Create coach with nested subjectsAndLevels creation
     const coach = await prisma.coach.create({
       data: {
-        firstName: coachData.firstName,
-        lastName: coachData.lastName,
+        firstNameEncrypted,
+        firstNameHash,
+        lastNameEncrypted,
+        lastNameHash,
         birthDate: birthDateFormatted,
-        socialSecurityNumber: coachData.socialSecurityNumber,
+        socialSecurityNumberEncrypted,
+        socialSecurityNumberHash,
         notes: coachData.notes,
-        email: coachData.email,
-        phoneNumber: coachData.phoneNumber,
-        street: coachData.street,
-        houseNumber: coachData.houseNumber,
+        emailEncrypted,
+        emailHash,
+        phoneNumberEncrypted,
+        phoneNumberHash,
+        streetEncrypted,
+        streetHash,
+        houseNumberEncrypted,
+        houseNumberHash,
         postalCode: coachData.postalCode,
         city: coachData.city,
         bus: coachData.bus,
@@ -69,12 +115,24 @@ export const createCoach = async (req: Request, res: Response) => {
           })),
         },
       },
-      // Include the created subjectsAndLevels in the response
       include: {
         subjectsAndLevels: true,
       },
     });
-    res.status(201).json(coach);
+
+    // Decrypt sensitive data before sending response
+    const decryptedCoach = {
+      ...coach,
+      firstName: decryptData(coach.firstNameEncrypted),
+      lastName: decryptData(coach.lastNameEncrypted),
+      socialSecurityNumber: decryptData(coach.socialSecurityNumberEncrypted),
+      email: decryptData(coach.emailEncrypted),
+      phoneNumber: decryptData(coach.phoneNumberEncrypted),
+      street: decryptData(coach.streetEncrypted),
+      houseNumber: decryptData(coach.houseNumberEncrypted),
+    };
+
+    res.status(201).json(decryptedCoach);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error creating coach." });
@@ -94,5 +152,45 @@ export const deleteCoach = async (req: Request, res: Response) => {
   } catch (error) {
     console.error("Error deleting coach:", error);
     res.status(500).json({ error: "Error deleting coach." });
+  }
+};
+
+export const searchCoachByName = async (req: Request, res: Response) => {
+  try {
+    const { firstName } = req.query;
+    if (!firstName) {
+      return res
+        .status(400)
+        .json({ error: "First name is required for search." });
+    }
+
+    const hashedName = hashData(firstName as string);
+    const coaches = await prisma.coach.findMany({
+      where: { firstNameHash: hashedName },
+      include: {
+        subjectsAndLevels: true,
+      },
+    });
+
+    if (coaches.length === 0) {
+      return res.status(404).json({ message: "No coaches found." });
+    }
+
+    // Decrypt the found coaches' data
+    const decryptedCoaches = coaches.map((coach) => ({
+      ...coach,
+      firstName: decryptData(coach.firstNameEncrypted),
+      lastName: decryptData(coach.lastNameEncrypted),
+      socialSecurityNumber: decryptData(coach.socialSecurityNumberEncrypted),
+      email: decryptData(coach.emailEncrypted),
+      phoneNumber: decryptData(coach.phoneNumberEncrypted),
+      street: decryptData(coach.streetEncrypted),
+      houseNumber: decryptData(coach.houseNumberEncrypted),
+    }));
+
+    res.json(decryptedCoaches);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Error searching for coach." });
   }
 };

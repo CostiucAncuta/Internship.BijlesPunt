@@ -6,6 +6,7 @@ import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
 import { createContactPerson } from "../../api/contactPersonsApi";
 import ContactPerson from "../../components/ContactPerson/ContactPerson";
+import jwt from "jsonwebtoken";
 import { useValidation } from "@/app/hooks/useValidation";
 
 export default function UserRegistration() {
@@ -51,17 +52,18 @@ export default function UserRegistration() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
-    const userRole = sessionStorage.getItem("role");
-    console.log("User role: ", userRole);
+    const accessToken = sessionStorage.getItem("accessToken");
 
-    if (!userRole) {
+    if (!accessToken) {
       router.push("/pages/LogIn");
       return;
     }
 
-    if (userRole !== "ADMIN") {
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
+
+    if (decoded.role !== "ADMIN") {
       console.log("Not admin, redirecting...");
-      router.push("/pages/UsersPage");
+      router.push("pages/Unauthorized");
     } else {
       console.log("Admin, continuing...");
       setIsAdmin(true);
@@ -90,6 +92,46 @@ export default function UserRegistration() {
     // Clear only the specific field error
     setErrors((prevErrors) => {
       const updatedErrors = { ...prevErrors };
+
+      if (name === "firstName" && formData.student.firstName) {
+        delete updatedErrors["firstName"];
+      }
+
+      if (name === "lastName" && formData.student.lastName) {
+        delete updatedErrors["lastName"];
+      }
+
+      if (name === "birthDate" && formData.student.birthDate) {
+        delete updatedErrors["birthDate"];
+      }
+
+      if (name === "school" && formData.student.school) {
+        delete updatedErrors["school"];
+      }
+
+      if (name === "studyYear" && formData.student.studyYear) {
+        delete updatedErrors["studyYear"];
+      }
+
+      if (name === "studyField" && formData.student.studyField) {
+        delete updatedErrors["studyField"];
+      }
+
+      if (name === "postalCode" && formData.student.postalCode) {
+        delete updatedErrors["postalCode"];
+      }
+
+      if (name === "city" && formData.student.city) {
+        delete updatedErrors["city"];
+      }
+
+      if (name === "street" && formData.student.street) {
+        delete updatedErrors["street"];
+      }
+
+      if (name === "houseNumber" && formData.student.houseNumber) {
+        delete updatedErrors["houseNumber"];
+      }
 
       // Remove error if the contact person checkbox is checked
       if (showContactPerson) {
@@ -159,7 +201,8 @@ export default function UserRegistration() {
         response = await createStudent(studentData);
       }
 
-      router.push("/");
+      alert("Succesvol geregistreerde student!");
+      // router.push("/");
     } catch (error: any) {
       console.error("Error submitting the form:", error);
 
@@ -204,8 +247,13 @@ export default function UserRegistration() {
     }
   }, []);
 
-  if (isAdmin === null) return <p>Loading...</p>;
-  if (!isAdmin) return <p>You don't have access to this page.</p>;
+  if (isAdmin === null) return <p>Laden...</p>;
+  if (!isAdmin)
+    return (
+      <p className={styles["no-access"]}>
+        U heeft geen toegang tot deze pagina.
+      </p>
+    );
 
   return (
     <main className={styles.page}>
@@ -230,8 +278,16 @@ export default function UserRegistration() {
                 value={formData.student.firstName}
                 onChange={handleInputChange}
                 placeholder="Voornaam van de student"
-                required
               />
+              {errors.firstName && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.firstName}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -248,8 +304,16 @@ export default function UserRegistration() {
                 value={formData.student.lastName}
                 onChange={handleInputChange}
                 placeholder="Naam van de student"
-                required
               />
+              {errors.lastName && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.lastName}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -266,8 +330,16 @@ export default function UserRegistration() {
                 value={formData.student.birthDate}
                 onChange={handleInputChange}
                 ref={birthdateRef}
-                required
               />
+              {errors.birthDate && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.birthDate}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -284,8 +356,16 @@ export default function UserRegistration() {
                 value={formData.student.school}
                 onChange={handleInputChange}
                 placeholder="School van de student"
-                required
               />
+              {errors.school && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.school}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -302,8 +382,16 @@ export default function UserRegistration() {
                 value={formData.student.studyYear}
                 onChange={handleInputChange}
                 placeholder="Studiejaar van de student"
-                required
               />
+              {errors.studyYear && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.studyYear}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -320,8 +408,16 @@ export default function UserRegistration() {
                 value={formData.student.studyField}
                 onChange={handleInputChange}
                 placeholder="Studiegebied van de student"
-                required
               />
+              {errors.studyField && (
+                <p
+                  style={{
+                    color: "red",
+                  }}
+                >
+                  {errors.studyField}
+                </p>
+              )}
             </div>
             <div className={styles["registration-form__textarea"]}>
               <label
@@ -428,7 +524,6 @@ export default function UserRegistration() {
                   name="postalCode"
                   value={formData.student.postalCode}
                   onChange={handleInputChange}
-                  required
                 />
                 {errors.postalCode && (
                   <p
@@ -456,8 +551,16 @@ export default function UserRegistration() {
                   value={formData.student.city}
                   onChange={handleInputChange}
                   placeholder="bijv. Brussel"
-                  required
                 />
+                {errors.city && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.city}
+                  </p>
+                )}
               </div>
               <div className={styles["registration-form__field"]}>
                 <label
@@ -474,8 +577,16 @@ export default function UserRegistration() {
                   value={formData.student.street}
                   onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
-                  required
                 />
+                {errors.street && (
+                  <p
+                    style={{
+                      color: "red",
+                    }}
+                  >
+                    {errors.street}
+                  </p>
+                )}
               </div>
               <div className={styles["registration-form__house-flat"]}>
                 <div className={styles["registration-form__field"]}>
@@ -493,8 +604,16 @@ export default function UserRegistration() {
                     name="houseNumber"
                     value={formData.student.houseNumber}
                     onChange={handleInputChange}
-                    required
                   />
+                  {errors.houseNumber && (
+                    <p
+                      style={{
+                        color: "red",
+                      }}
+                    >
+                      {errors.houseNumber}
+                    </p>
+                  )}
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
@@ -546,9 +665,6 @@ export default function UserRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
-              disabled={
-                Object.keys(errors).length > 0 || backendValidationFailed
-              } // Disable if errors exist
             >
               Registreren
             </button>

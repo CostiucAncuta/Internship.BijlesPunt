@@ -72,8 +72,45 @@ export default function ContactPerson({
           [name]: updatedValue,
         },
       };
-
       return updatedFormData;
+    });
+
+    setErrors((prevErrors) => {
+      const updatedErrors = { ...prevErrors };
+
+      if (name === "firstName" && updatedValue) {
+        delete updatedErrors["contactPerson.firstName"];
+      }
+
+      if (name === "lastName" && updatedValue) {
+        delete updatedErrors["contactPerson.lastName"];
+      }
+
+      if (name === "email" && updatedValue) {
+        delete updatedErrors["contactPerson.email"];
+      }
+
+      if (name === "phoneNumber" && updatedValue) {
+        delete updatedErrors["contactPerson.phoneNumber"];
+      }
+
+      if (name === "postalCode" && updatedValue) {
+        delete updatedErrors["contactPerson.postalCode"];
+      }
+
+      if (name === "city" && updatedValue) {
+        delete updatedErrors["contactPerson.city"];
+      }
+
+      if (name === "street" && updatedValue) {
+        delete updatedErrors["contactPerson.street"];
+      }
+
+      if (name === "houseNumber" && updatedValue) {
+        delete updatedErrors["contactPerson.houseNumber"];
+      }
+
+      return updatedErrors;
     });
 
     // Clear error when corrected
@@ -123,8 +160,12 @@ export default function ContactPerson({
                 name="firstName"
                 value={contactPerson.firstName}
                 onChange={handleInputChange}
-                required
               />
+              {errors["contactPerson.firstName"] && (
+                <p style={{ color: "red" }}>
+                  {errors["contactPerson.firstName"]}
+                </p>
+              )}
             </div>
             <div className="registration-form__field">
               <label className="registration-form__label" htmlFor="naam">
@@ -138,8 +179,12 @@ export default function ContactPerson({
                 name="lastName"
                 value={contactPerson.lastName}
                 onChange={handleInputChange}
-                required
               />
+              {errors["contactPerson.lastName"] && (
+                <p style={{ color: "red" }}>
+                  {errors["contactPerson.lastName"]}
+                </p>
+              )}
             </div>
             <div className="registration-form__field">
               <label
@@ -151,12 +196,10 @@ export default function ContactPerson({
               <input
                 className="registration-form__input"
                 id="email-contactpersoon"
-                type="email"
                 name="email"
                 value={contactPerson.email}
                 onChange={handleInputChange}
                 placeholder="Vul het e-mailadres van de contactpersoon in"
-                required
               />
               {errors["contactPerson.email"] && (
                 <p style={{ color: "red" }}>{errors["contactPerson.email"]}</p>
@@ -176,8 +219,12 @@ export default function ContactPerson({
                 placeholder="+(landcode) XXX XXX XXX"
                 pattern="[0-9+]*"
                 maxLength={15}
-                required
               />
+              {errors["contactPerson.phoneNumber"] && (
+                <p style={{ color: "red" }}>
+                  {errors["contactPerson.phoneNumber"]}
+                </p>
+              )}
             </div>
           </div>
           <h3 className="registration-form__subheading">Adres</h3>
@@ -210,7 +257,6 @@ export default function ContactPerson({
                   value={contactPerson.postalCode}
                   onChange={handleInputChange}
                   placeholder="Postcode"
-                  required
                 />
                 {errors["contactPerson.postalCode"] && (
                   <p style={{ color: "red" }}>
@@ -230,8 +276,10 @@ export default function ContactPerson({
                   value={contactPerson.city}
                   onChange={handleInputChange}
                   placeholder="bijv. Brussel"
-                  required
                 />
+                {errors["contactPerson.city"] && (
+                  <p style={{ color: "red" }}>{errors["contactPerson.city"]}</p>
+                )}
               </div>
               <div className="registration-form__field">
                 <label className="registration-form__label" htmlFor="straat">
@@ -245,8 +293,12 @@ export default function ContactPerson({
                   value={contactPerson.street}
                   onChange={handleInputChange}
                   placeholder="bijv. Grotestraat"
-                  required
                 />
+                {errors["contactPerson.street"] && (
+                  <p style={{ color: "red" }}>
+                    {errors["contactPerson.street"]}
+                  </p>
+                )}
               </div>
               <div className="registration-form__house-flat">
                 <div className="registration-form__field">
@@ -264,8 +316,12 @@ export default function ContactPerson({
                     value={contactPerson.houseNumber}
                     onChange={handleInputChange}
                     placeholder="bijv. 31"
-                    required
                   />
+                  {errors["contactPerson.houseNumber"] && (
+                    <p style={{ color: "red" }}>
+                      {errors["contactPerson.houseNumber"]}
+                    </p>
+                  )}
                 </div>
                 <div className="registration-form__field">
                   <label className="registration-form__label" htmlFor="bus">

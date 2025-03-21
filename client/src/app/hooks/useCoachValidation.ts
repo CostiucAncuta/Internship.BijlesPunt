@@ -25,9 +25,48 @@ export const useCoachValidation = () => {
   const validateForm = (formData: any, inputs: Input[]) => {
     let newErrors: ValidationErrors = {};
 
+    if (!formData.firstName) {
+      newErrors.firstName = "Voornaam is verplicht."
+    }
+
+    if (!formData.lastName) {
+      newErrors.lastName = "Naam is verplicht."
+    }
+
+    if (!formData.birthDate) {
+      newErrors.birthDate = "Geboortedatum is verplicht."
+    }
+
+    if (!formData.socialSecurityNumber) {
+      newErrors.socialSecurityNumber = "Rijksregisternummer is verplicht."
+    }
+
+    if (
+      formData.socialSecurityNumber &&
+      !/^\d{11}$/.test(formData.socialSecurityNumber)
+    ) {
+      newErrors.socialSecurityNumber = "Ongeldig rijksregisternummer.";
+    }
+
+    if (!formData.postalCode) {
+      newErrors.postalCode = "Postcode is verplicht."
+    }
+
+    if (!formData.city) {
+      newErrors.city = "Gemeente is verplicht."
+    }
+
+    if (!formData.street) {
+      newErrors.street = "Straat is verplicht."
+    }
+
+    if (!formData.houseNumber) {
+      newErrors.houseNumber = "Huisnummer is verplicht."
+    }
+
     // Validate email and phone number
     if (!formData.email && !formData.phoneNumber) {
-      newErrors.contact = "E-mailadres en Telefoonnummer zijn verplicht.";
+      newErrors.contact = "E-mailadres en telefoonnummer zijn verplicht.";
     }
 
     // Validate email format
@@ -39,7 +78,7 @@ export const useCoachValidation = () => {
     }
 
     // Validate postal code
-    if (!formData.postalCode || !/^\d{4}$/.test(formData.postalCode)) {
+    if (formData.postalCode && !/^\d{4}$/.test(formData.postalCode)) {
       newErrors.postalCode = "Ongeldige postcode. Gebruik 4 cijfers.";
     }
 

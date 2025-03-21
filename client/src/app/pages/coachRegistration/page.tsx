@@ -5,9 +5,12 @@ import { createCoach } from "@/app/api/coachesApi";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
 import styles from "./page.module.scss";
-import { AddButtonIcon } from "@/app/components/Buttons/ButtonIcons";
-import { TrashBinIcon } from "@/app/components/Buttons/ButtonIcons";
+import {
+  AddButtonIcon,
+  TrashBinIcon,
+} from "@/app/components/Buttons/ButtonIcons";
 import { v4 as uuidv4 } from "uuid";
+import jwt from "jsonwebtoken";
 import { useCoachValidation } from "@/app/hooks/useCoachValidation";
 
 const levels = [
@@ -110,7 +113,6 @@ export default function CoachRegistration() {
   const router = useRouter();
   const { errors, validateForm, setErrors } = useCoachValidation(); // Add validation hook
   const [backendValidationFailed, setBackendValidationFailed] = useState(false); // Add state for backend validation
-
   const [inputs, setInputs] = useState([
     {
       id: uuidv4(),
@@ -139,6 +141,27 @@ export default function CoachRegistration() {
     city: "",
     bus: "",
   });
+
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const accessToken = sessionStorage.getItem("accessToken");
+
+    if (!accessToken) {
+      router.push("/pages/LogIn");
+      return;
+    }
+
+    const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
+
+    if (decoded.role !== "ADMIN") {
+      console.log("Not admin, redirecting...");
+      router.push("pages/Unauthorized");
+    } else {
+      console.log("Admin, continuing...");
+      setIsAdmin(true);
+    }
+  }, [router]);
 
   useEffect(() => {
     if (birthdateRef.current) {
@@ -170,26 +193,6 @@ export default function CoachRegistration() {
       console.log("Cannot remove the last input field.");
     }
   };
-
-  const [isAdmin, setIsAdmin] = useState(false);
-
-  useEffect(() => {
-    const userRole = sessionStorage.getItem("role");
-    console.log("User role: ", userRole);
-
-    if (!userRole) {
-      router.push("/pages/LogIn");
-      return;
-    }
-
-    if (userRole !== "ADMIN") {
-      console.log("Not admin, redirecting...");
-      router.push("/pages/UsersPage");
-    } else {
-      console.log("Admin, continuing...");
-      setIsAdmin(true);
-    }
-  }, [router]);
 
   useEffect(() => {
     setErrors((prevErrors) => {
@@ -361,7 +364,7 @@ export default function CoachRegistration() {
             subject: null,
           },
         ]);
-        router.push("/");
+        alert("Succesvol geregistreerde coach!");
       }
     } catch (error: any) {
       console.error("Error submitting the form:", error);
@@ -380,8 +383,13 @@ export default function CoachRegistration() {
     }
   };
 
-  if (isAdmin === null) return <p>Loading...</p>;
-  if (!isAdmin) return <p>You don't have access to this page.</p>;
+  if (isAdmin === null) return <p>Laden...</p>;
+  if (!isAdmin)
+    return (
+      <p className={styles["no-access"]}>
+        U heeft geen toegang tot deze pagina.
+      </p>
+    );
 
   return (
     <main className={styles.page}>
@@ -406,8 +414,10 @@ export default function CoachRegistration() {
                 value={formData.firstName}
                 onChange={handleInputChange}
                 placeholder="Voornaam van de coach"
-                required
               />
+              {errors && errors.firstName && (
+                <p style={{ color: "red" }}>{errors.firstName}</p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -424,8 +434,10 @@ export default function CoachRegistration() {
                 value={formData.lastName}
                 onChange={handleInputChange}
                 placeholder="Naam van de coach"
-                required
               />
+              {errors && errors.lastName && (
+                <p style={{ color: "red" }}>{errors.lastName}</p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -439,11 +451,15 @@ export default function CoachRegistration() {
                 id="geboortedatum"
                 type="date"
                 name="birthDate"
+                value={formData.birthDate}
+                onChange={handleInputChange}
                 ref={birthdateRef}
                 value={formData.birthDate}
                 onChange={handleInputChange}
-                required
               />
+              {errors && errors.birthDate && (
+                <p style={{ color: "red" }}>{errors.birthDate}</p>
+              )}
             </div>
             <div className={styles["registration-form__field"]}>
               <label
@@ -460,8 +476,10 @@ export default function CoachRegistration() {
                 value={formData.socialSecurityNumber}
                 onChange={handleInputChange}
                 placeholder="Vul het rijksregisternummer in"
-                required
               />
+              {errors && errors.socialSecurityNumber && (
+                <p style={{ color: "red" }}>{errors.socialSecurityNumber}</p>
+              )}
             </div>
             <div className={styles["registration-form__textarea"]}>
               <label
@@ -596,7 +614,6 @@ export default function CoachRegistration() {
                   <input
                     className={styles["registration-form__input"]}
                     id="email"
-                    type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
@@ -621,7 +638,7 @@ export default function CoachRegistration() {
                     value={formData.phoneNumber}
                     onChange={handleInputChange}
                     placeholder="+(landcode) XXX XXX XXX"
-                    pattern="[0-9+]*"
+                    // pattern="[0-9+]*"
                     maxLength={15}
                   />
                 </div>
@@ -654,7 +671,6 @@ export default function CoachRegistration() {
                     value={formData.postalCode}
                     onChange={handleInputChange}
                     placeholder="Postcode"
-                    required
                   />
                   {errors && errors.postalCode && (
                     <p style={{ color: "red" }}>{errors.postalCode}</p>
@@ -675,8 +691,10 @@ export default function CoachRegistration() {
                     value={formData.city}
                     onChange={handleInputChange}
                     placeholder="bijv. Brussel"
-                    required
                   />
+                  {errors && errors.city && (
+                    <p style={{ color: "red" }}>{errors.city}</p>
+                  )}
                 </div>
                 <div className={styles["registration-form__field"]}>
                   <label
@@ -693,8 +711,10 @@ export default function CoachRegistration() {
                     value={formData.street}
                     onChange={handleInputChange}
                     placeholder="bijv. Grotestraat"
-                    required
                   />
+                  {errors && errors.street && (
+                    <p style={{ color: "red" }}>{errors.street}</p>
+                  )}
                 </div>
                 <div className={styles["registration-form__house-flat"]}>
                   <div className={styles["registration-form__field"]}>
@@ -712,8 +732,10 @@ export default function CoachRegistration() {
                       value={formData.houseNumber}
                       onChange={handleInputChange}
                       placeholder="bijv. 31"
-                      required
                     />
+                    {errors && errors.houseNumber && (
+                      <p style={{ color: "red" }}>{errors.houseNumber}</p>
+                    )}
                   </div>
                   <div className={styles["registration-form__field"]}>
                     <label
@@ -740,9 +762,6 @@ export default function CoachRegistration() {
             <button
               className={styles["registration-form__button"]}
               type="submit"
-              disabled={
-                Object.keys(errors).length > 0 || backendValidationFailed
-              }
             >
               Registreren
             </button>
