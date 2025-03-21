@@ -40,8 +40,8 @@ export const getCoaches = async (req: Request, res: Response) => {
       },
     });
 
-    // Decrypt data before sending response
-    const processedCoaches = coaches.map((coach) => ({
+    // Decrypt the data before sending
+    const decryptedCoaches = coaches.map((coach) => ({
       ...coach,
       firstName: decryptData(coach.firstNameEncrypted),
       lastName: decryptData(coach.lastNameEncrypted),
@@ -52,7 +52,7 @@ export const getCoaches = async (req: Request, res: Response) => {
       houseNumber: decryptData(coach.houseNumberEncrypted),
     }));
 
-    res.status(200).json(coaches);
+    res.status(200).json(decryptedCoaches);
   } catch (error) {
     console.error("Error getting coaches:", error);
     res.status(500).json({ error: "Error getting coaches." });
@@ -86,7 +86,7 @@ export const createCoach = async (req: Request, res: Response) => {
     const { encrypted: houseNumberEncrypted, hashed: houseNumberHash } =
       encryptAndHash(coachData.houseNumber);
 
-    // Create coach with encrypted data
+    // Create coach with nested subjectsAndLevels creation
     const coach = await prisma.coach.create({
       data: {
         firstNameEncrypted,
@@ -120,8 +120,8 @@ export const createCoach = async (req: Request, res: Response) => {
       },
     });
 
-    // Decrypt data for response
-    const processedCoach = {
+    // Decrypt sensitive data before sending response
+    const decryptedCoach = {
       ...coach,
       firstName: decryptData(coach.firstNameEncrypted),
       lastName: decryptData(coach.lastNameEncrypted),
@@ -132,7 +132,7 @@ export const createCoach = async (req: Request, res: Response) => {
       houseNumber: decryptData(coach.houseNumberEncrypted),
     };
 
-    res.status(201).json(coach);
+    res.status(201).json(decryptedCoach);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error creating coach." });
@@ -142,66 +142,42 @@ export const createCoach = async (req: Request, res: Response) => {
 export const deleteCoach = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const coachId = Number(id);
 
-    // First verify the coach exists
-    const coach = await prisma.coach.findUnique({
-      where: { id: coachId },
-      include: { subjectsAndLevels: true },
-    });
-
-    if (!coach) {
-      return res.status(404).json({ error: "Coach not found" });
-    }
-
-    // Log deletion for audit purposes
-    console.log(
-      `Deleting coach with ID ${coachId} and ${coach.subjectsAndLevels.length} subject levels`
-    );
-
-    // Perform the deletion
+    // Delete related SubjectLevels first (Prisma will handle this automatically due to the relation)
     await prisma.coach.delete({
-      where: { id: coachId },
+      where: { id: Number(id) },
     });
 
     res.status(204).send();
   } catch (error) {
     console.error("Error deleting coach:", error);
-    if (error.code === "P2025") {
-      // Prisma error code for record not found
-      return res.status(404).json({ error: "Coach not found" });
-    }
     res.status(500).json({ error: "Error deleting coach." });
   }
 };
 
 export const searchCoachByName = async (req: Request, res: Response) => {
   try {
-    const { firstName, lastName } = req.query;
-
-    let whereClause = {};
-    if (firstName) {
-      whereClause = {
-        ...whereClause,
-        firstNameHash: hashData(firstName as string),
-      };
-    }
-    if (lastName) {
-      whereClause = {
-        ...whereClause,
-        lastNameHash: hashData(lastName as string),
-      };
+    const { firstName } = req.query;
+    if (!firstName) {
+      return res
+        .status(400)
+        .json({ error: "First name is required for search." });
     }
 
+    const hashedName = hashData(firstName as string);
     const coaches = await prisma.coach.findMany({
-      where: whereClause,
+      where: { firstNameHash: hashedName },
       include: {
         subjectsAndLevels: true,
       },
     });
 
-    // Decrypt found coaches
-    const processedCoaches = coaches.map((coach) => ({
+    if (coaches.length === 0) {
+      return res.status(404).json({ message: "No coaches found." });
+    }
+
+    // Decrypt the found coaches' data
+    const decryptedCoaches = coaches.map((coach) => ({
       ...coach,
       firstName: decryptData(coach.firstNameEncrypted),
       lastName: decryptData(coach.lastNameEncrypted),
@@ -212,9 +188,9 @@ export const searchCoachByName = async (req: Request, res: Response) => {
       houseNumber: decryptData(coach.houseNumberEncrypted),
     }));
 
-    res.status(200).json(processedCoaches);
+    res.json(decryptedCoaches);
   } catch (error) {
-    console.error("Error searching coaches:", error);
-    res.status(500).json({ error: "Error searching coaches." });
+    console.error(error);
+    res.status(500).json({ error: "Error searching for coach." });
   }
 };

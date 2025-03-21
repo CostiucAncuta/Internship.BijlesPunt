@@ -14,6 +14,7 @@ import {
 const router = Router();
 
 router.get("/all", getCoaches);
+// router.get("/search", searchCoachByName);
 
 router.post(
   "/add",

@@ -33,4 +33,17 @@ export const createCoach = async (coachData: any) => {
   }
 };
 
-//TODO: API get / search/ delete / update
+export const searchCoaches = async (firstName: string) => {
+  try {
+    const response = await fetch(
+      `http://localhost:4000/coaches/search?firstName=${firstName}`
+    );
+    if (!response.ok) {
+      throw new Error("Search failed");
+    }
+    return await response.json();
+  } catch (error) {
+    console.error("Error searching coaches:", error);
+    throw error;
+  }
+};
