@@ -25,11 +25,13 @@ BijlesPunt/
 ├── client/
 │   ├── public/
 │   ├── src/
-│   │   ├── api/
-│   │   ├── components/
-│   │   ├── hooks/
-│   │   ├── pages/
-│   │   └──styles/
+│   │   ├──app
+│   │   │   ├── api/
+│   │   │   ├── components/
+│   │   │   ├── hooks/
+│   │   │   ├── pages/
+│   │   │   ├── styles/
+│   │   │   └── config.ts
 │   ├── .gitignore
 │   ├── eslint.config.mjs
 │   ├── next.config.ts
