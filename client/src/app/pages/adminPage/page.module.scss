@@ -60,7 +60,7 @@
         }
       }
       .active-link {
-        background-color: #ff7300;;
+        background-color: #ff7300;
         color: #f9f9f9;
         &:first-child {
           border-top-left-radius: 12px;
@@ -69,6 +69,98 @@
     }
     .page-component {
       width: calc(95% - 200px);
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .page {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    .page-content {
+      flex-direction: column;
+      .page-sidebar {
+        width: 100%;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        display: flex;
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 2px groove $orange-color;
+        .page-sidebar__link {
+          width: 25%;
+          display: block;
+          text-decoration: none;
+          text-transform: uppercase;
+          color: #f9f9f9;
+          text-align: center;
+          font-family: "Cuprum", sans-serif;
+          font-size: 18px;
+          padding: 20px 0;
+          border-bottom: none;
+          border-right: 3px groove $orange-color;
+          transition: background 0.3s;
+          &:last-child {
+            border-top-right-radius: 12px;
+            border-right: none;
+            &:hover {
+              border-top-right-radius: 12px;
+            }
+          }
+        }
+      }
+      .page-component {
+        width: 92%;
+        margin-left: 30px;
+        margin-right: 30px;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    .page-content {
+      flex-direction: column;
+      .page-sidebar {
+        width: 100%;
+        border-top-left-radius: 12px;
+        border-top-right-radius: 12px;
+        display: flex;
+        flex-direction: row;
+        border-right: none;
+        border-bottom: 2px groove $orange-color;
+        .page-sidebar__link {
+          width: 25%;
+          display: block;
+          text-decoration: none;
+          text-transform: uppercase;
+          color: #f9f9f9;
+          text-align: center;
+          font-family: "Cuprum", sans-serif;
+          font-size: 14px;
+          padding: 20px 0;
+          border-bottom: none;
+          border-right: 3px groove $orange-color;
+          transition: background 0.3s;
+          &:last-child {
+            border-top-right-radius: 12px;
+            border-right: none;
+            &:hover {
+              border-top-right-radius: 12px;
+            }
+          }
+        }
+      }
+      .page-component {
+        width: 85%;
+        margin-left: 30px;
+        margin-right: 30px;
+      }
     }
   }
 }

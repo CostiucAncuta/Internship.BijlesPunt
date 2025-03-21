@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./CoachList.module.scss";
 
-export default function CoachList() {
+export default function CoachLijst() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCoach, setSelectedCoach] = useState(null);
+  const [showOverlay, setShowOverlay] = useState(false);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
 
   const bijlespunt = "/images/logo_location.png";
 
@@ -138,6 +142,37 @@ export default function CoachList() {
     },
   ];
 
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth <= 767);
+    };
+
+    // Викликаємо при завантаженні та додаємо слухач подій
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    // Очищення слухача подій при демонтажі компонента
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleCoachClick = (coach) => {
+    if (isSmallScreen) {
+      setSelectedCoach(coach);
+      setShowOverlay(true); // Показати затемнення
+    } else {
+      setSelectedCoach(coach); // Показати лише деталі без затемнення
+    }
+  };
+
+  const handleCloseDetails = () => {
+    setSelectedCoach(null);
+    setShowOverlay(false); // Приховати затемнення
+  };
+
+  const handleAddCoach = () => {
+    router.push("/pages/coachRegistration");
+  };
+
   const filteredCoaches = coaches.filter((coach) =>
     `${coach.name} ${coach.surname}`
       .toLowerCase()
@@ -147,14 +182,39 @@ export default function CoachList() {
   return (
     <div className={styles["page-component"]}>
       <h1 className={styles["page-heading"]}>Coachlijst</h1>
+      {showOverlay && isSmallScreen && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            zIndex: 999,
+          }}
+        ></div>
+      )}
       <div className={styles["page-component__content"]}>
-        <input
-          type="text"
-          className={styles["page-component__content--search"]}
-          placeholder="Coach zoeken"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
+        <div className={styles["page-component__content--top"]}>
+          <input
+            type="text"
+            className={styles["page-component__content--search"]}
+            placeholder="Coach zoeken"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <a
+            href="#"
+            className={styles["page-component__content--add-coach"]}
+            onClick={(e) => {
+              e.preventDefault();
+              handleAddCoach();
+            }}
+          >
+            Coach toevoegen
+          </a>
+        </div>
         <div className={styles["page-component__content--wrapper"]}>
           <ul className={styles["page-component__content--list"]}>
             {filteredCoaches.map((coach, index) => (
@@ -164,7 +224,7 @@ export default function CoachList() {
                   backgroundColor: index % 2 === 0 ? "#f9f9f9" : "#fff",
                 }}
                 className={styles["page-component__content--list-item"]}
-                onClick={() => setSelectedCoach(coach)}
+                onClick={() => handleCoachClick(coach)}
               >
                 <strong
                   className={styles["page-component__content--list-name"]}
@@ -173,6 +233,9 @@ export default function CoachList() {
                 </strong>
                 <span className={styles["page-component__content--list-email"]}>
                   {coach.email}
+                </span>
+                <span className={styles["page-component__content--list-phone"]}>
+                  {coach.phone}
                 </span>
               </li>
             ))}
@@ -199,10 +262,12 @@ export default function CoachList() {
                 <strong>Geboortedatum:</strong> {selectedCoach.birthday}
               </p>
               <p className={styles["coach-details__category"]}>
-                <strong>Rijksregisternummer:</strong> {selectedCoach.socialNumber}
+                <strong>Rijksregisternummer:</strong>{" "}
+                {selectedCoach.socialNumber}
               </p>
               <p className={styles["coach-details__category"]}>
-                <strong>Vak & Onderwijsniveau:</strong> {selectedCoach.subject} ({selectedCoach.level})
+                <strong>Vak & Onderwijsniveau:</strong> {selectedCoach.subject}{" "}
+                ({selectedCoach.level})
               </p>
               <h3 className={styles["coach-details__subheading"]}>Adres</h3>
               <p className={styles["coach-details__category"]}>
@@ -213,7 +278,7 @@ export default function CoachList() {
               </p>
               <button
                 className={styles["coach-details__button"]}
-                onClick={() => setSelectedCoach(null)}
+                onClick={handleCloseDetails}
               >
                 Sluiten
               </button>

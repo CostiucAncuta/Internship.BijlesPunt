@@ -3,18 +3,18 @@
 import { useState } from "react";
 import styles from "./page.module.scss";
 import Dashboard from "@/app/components/Dashboard/Dashboard";
-import StudentsList from "@/app/components/StudentsList/StudentsList";
-import CoachList from "@/app/components/CoachList/CoachList";
-import Administration from "@/app/components/Administration/Administration";
+import StudentenLijst from "@/app/components/StudentsList/StudentsList";
+import CoachLijst from "@/app/components/CoachList/CoachList";
+import Administratie from "@/app/components/Administration/Administration";
 
 export default function adminPage() {
   const [activeComponent, setActiveComponent] = useState("Dashboard");
 
   const components: Record<string, JSX.Element> = {
     Dashboard: <Dashboard />,
-    StudentsList: <StudentsList />,
-    CoachList: <CoachList />,
-    Administration: <Administration />,
+    StudentenLijst: <StudentenLijst />,
+    CoachLijst: <CoachLijst />,
+    Administratie: <Administratie />,
   };
 
   return (

@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./StudentsList.module.scss";
 
-export default function StudentsList() {
+export default function StudentenLijst() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
+  const [showOverlay, setShowOverlay] = useState(false);
   const [selectedStudent, setSelectedStudent] = useState(null);
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
 
   const bijlespunt = "/images/logo_location.png";
 
@@ -288,6 +292,37 @@ export default function StudentsList() {
     },
   ];
 
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth <= 767);
+    };
+
+    // Викликаємо при завантаженні та додаємо слухач подій
+    handleResize();
+    window.addEventListener("resize", handleResize);
+
+    // Очищення слухача подій при демонтажі компонента
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const handleStudentClick = (student) => {
+    if (isSmallScreen) {
+      setSelectedStudent(student);
+      setShowOverlay(true); // Показати затемнення
+    } else {
+      setSelectedStudent(student); // Показати лише деталі без затемнення
+    }
+  };
+
+  const handleCloseDetails = () => {
+    setSelectedStudent(null);
+    setShowOverlay(false); // Приховати затемнення
+  };
+
+  const handleAddStudent = () => {
+    router.push("/pages/userRegistration");
+  };
+
   const filteredStudents = students.filter((student) =>
     `${student.name} ${student.surname}`
       .toLowerCase()
@@ -297,14 +332,39 @@ export default function StudentsList() {
   return (
     <div className={styles["page-component"]}>
       <h1 className={styles["page-heading"]}>Studentenlijst</h1>
+      {showOverlay && isSmallScreen && (
+        <div
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100%",
+            height: "100%",
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            zIndex: 999,
+          }}
+        ></div>
+      )}
       <div className={styles["page-component__content"]}>
-        <input
-          type="text"
-          className={styles["page-component__content--search"]}
-          placeholder="Student zoeken"
-          value={searchQuery}
-          onChange={(e) => setSearchQuery(e.target.value)}
-        />
+        <div className={styles["page-component__content--top"]}>
+          <input
+            type="text"
+            className={styles["page-component__content--search"]}
+            placeholder="Student zoeken"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <a
+            href="#"
+            className={styles["page-component__content--add-student"]}
+            onClick={(e) => {
+              e.preventDefault();
+              handleAddStudent();
+            }}
+          >
+            Student toevoegen
+          </a>
+        </div>
         <div className={styles["page-component__content--wrapper"]}>
           <ul className={styles["page-component__content--list"]}>
             {filteredStudents.map((student, index) => (
@@ -314,7 +374,7 @@ export default function StudentsList() {
                   backgroundColor: index % 2 === 0 ? "#f9f9f9" : "#fff",
                 }}
                 className={styles["page-component__content--list-item"]}
-                onClick={() => setSelectedStudent(student)}
+                onClick={() => handleStudentClick(student)}
               >
                 <strong
                   className={styles["page-component__content--list-name"]}
@@ -323,6 +383,9 @@ export default function StudentsList() {
                 </strong>
                 <span className={styles["page-component__content--list-email"]}>
                   {student.email}
+                </span>
+                <span className={styles["page-component__content--list-phone"]}>
+                  {student.phone}
                 </span>
               </li>
             ))}
@@ -378,7 +441,7 @@ export default function StudentsList() {
               </p>
               <button
                 className={styles["student-details__button"]}
-                onClick={() => setSelectedStudent(null)}
+                onClick={handleCloseDetails}
               >
                 Sluiten
               </button>
