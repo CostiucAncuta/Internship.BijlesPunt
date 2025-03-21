@@ -65,20 +65,27 @@ model ContactPerson {
 }
 
 model Coach {
-  id                       Int     @id @default(autoincrement())
-  firstName                String
-  lastName                 String
-  birthDate                DateTime @db.Date
-  socialSecurityNumber     String
-  notes                    String?
+  id                                Int     @id @default(autoincrement())
+  firstNameEncrypted                String            // Store encrypted first name
+  firstNameHash                     String           // Store hash for lookup
+  lastNameEncrypted                 String
+  lastNameHash                      String   
+  birthDate                         DateTime @db.Date
+  socialSecurityNumberEncrypted     String
+  socialSecurityNumberHash          String
+  notes                             String?
 
   subjectsAndLevels       SubjectLevel[]  
 
-  email                    String
-  phoneNumber              String
+  emailEncrypted         String 
+  emailHash              String 
+  phoneNumberEncrypted   String  
+  phoneNumberHash        String 
 
-  street                   String
-  houseNumber              String
+  streetEncrypted        String
+  streetHash             String  
+  houseNumberEncrypted   String
+  houseNumberHash        String   
   postalCode               String
   city                     String
   bus                      String?
