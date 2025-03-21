@@ -14,13 +14,14 @@ import {
 
 const router = Router();
 
-router.get("/all", getStudents);
+router.get("/", getStudents);
 router.post(
-  "/add", verifyAdmin,
+  "/", verifyAdmin,
   [...validateStudent, handleValidationErrors],
   createStudent
 );
-router.put("/update", updateStudent);
-router.delete("/delete/:id", deleteStudent);
+//TODO: Create a ENDPOINT to get a student by ID.
+router.put("/:id", updateStudent);
+router.delete("/:id", deleteStudent);
 
 export default router;
