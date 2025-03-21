@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./StudentsList.module.scss";
 
-export default function StudentsList() {
+export default function StudentenLijst() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStudent, setSelectedStudent] = useState(null);
 

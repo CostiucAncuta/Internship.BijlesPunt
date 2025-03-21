@@ -1,6 +1,6 @@
 import styles from "./Administration.module.scss";
 
-export default function Administration() {
+export default function Administratie() {
   return (
     <div className={styles["page-component"]}>
       <h1 className={styles["page-heading"]}>Administratie</h1>

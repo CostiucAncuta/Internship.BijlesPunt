@@ -3,7 +3,7 @@
 import { useState } from "react";
 import styles from "./CoachList.module.scss";
 
-export default function CoachList() {
+export default function CoachLijst() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCoach, setSelectedCoach] = useState(null);
 
