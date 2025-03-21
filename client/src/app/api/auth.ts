@@ -1,7 +1,9 @@
 //Admin login
+import { API_URL } from '../config';
+
 export const adminLog = async (user: { email: string; password: string }) => {
   try {
-    const response = await fetch("http://localhost:4000/api/auth/login", {
+    const response = await fetch(`${API_URL}/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -39,7 +41,7 @@ export const adminLog = async (user: { email: string; password: string }) => {
 
 export const refreshAccessToken = async () => {
   try {
-    const response = await fetch("http://localhost:4000/api/auth/refresh", {
+    const response = await fetch(`${API_URL}/auth/refresh`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
