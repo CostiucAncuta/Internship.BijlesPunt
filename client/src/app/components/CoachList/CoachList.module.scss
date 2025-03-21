@@ -12,16 +12,37 @@
     margin-top: 0;
     padding: 0;
     width: 100%;
-    .page-component__content--search {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 10px;
-      margin-bottom: 10px;
-      border-radius: 16px;
-      border: 1px solid #ccc;
-      font-family: "Cuprum", sans-serif;
-      font-size: 18px;
-      color: $text-color;
+    .page-component__content--top {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      .page-component__content--search {
+        width: 80%;
+        box-sizing: border-box;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 16px;
+        border: 1px solid #ccc;
+        font-family: "Cuprum", sans-serif;
+        font-size: 18px;
+        color: $text-color;
+      }
+      .page-component__content--add-coach {
+        text-decoration: none;
+        text-transform: uppercase;
+        color: #f9f9f9;
+        text-align: center;
+        width: 20%;
+        font-size: 18px;
+        padding: 11px;
+        border-radius: 16px;
+        background-color: $orange-color;
+        height: 20px;
+        &:hover {
+          color: $orange-color;
+          background-color: $blue-color;
+        }
+      }
     }
     .page-component__content--wrapper {
       display: flex;
@@ -99,6 +120,103 @@
             color: $orange-color;
             background-color: $blue-color;
           }
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .page-component {
+    .page-component__content {
+      .page-component__content--top {
+        .page-component__content--add-coach {
+          width: 20%;
+          font-size: 14px;
+          padding: 0 20px;
+          height: 42px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+      .page-component__content--wrapper {
+        .page-component__content--list {
+          .page-component__content--list-item {
+            flex-wrap: wrap;
+            .page-component__content--list-name {
+              width: 50%;
+              &:hover {
+                color: $orange-color;
+              }
+            }
+            .page-component__content--list-email {
+              width: 50%;
+            }
+            .page-component__content--list-phone {
+              width: 50%;
+            }
+          }
+        }
+        .coach-details {
+          min-width: 35%;
+          .coach-details__category {
+            font-size: 16px;
+          }
+          .coach-details__button {
+            font-size: 16px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .page-component {
+    .page-component__content {
+      .page-component__content--top {
+        .page-component__content--add-coach {
+          width: 20%;
+          font-size: 14px;
+          padding: 0 20px;
+          height: 42px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+      }
+      .page-component__content--wrapper {
+        .page-component__content--list {
+          .page-component__content--list-item {
+            flex-wrap: wrap;
+            .page-component__content--list-name {
+              width: 50%;
+              &:hover {
+                color: $orange-color;
+              }
+            }
+            .page-component__content--list-email {
+              width: 50%;
+            }
+            .page-component__content--list-phone {
+              width: 50%;
+            }
+          }
+        }
+        .coach-details {
+          position: absolute;
+          top: 30%;
+          left: 45%;
+          transform: translate(-50%, -50%);
+          z-index: 1000;
+          background-color: #f9f9f9;
+          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+          border: 1px solid $orange-color;
+          border-radius: 16px;
+          padding: 15px;
+          width: 84%;
+          height: auto;
         }
       }
     }
