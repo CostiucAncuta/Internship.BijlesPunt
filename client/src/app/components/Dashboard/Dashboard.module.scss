@@ -56,13 +56,13 @@
   .page-component {
     .page-component__content {
       margin-right: 20px;
-      gap: 20px;
+      gap: 30px;
       .page-component__item-student,
       .page-component__item-coach,
       .page-component__item-session {
         font-size: 20px;
         min-width: 150px;
-        max-width: 200px;
+        width: 300px;
         .page-component__item-number {
           font-size: 90px;
         }
