@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import styles from "./page.module.scss";
 import { useState } from "react";
+import { contactUsForm } from "./api/inquireForms";
 
 export default function Home() {
   const router = useRouter();
@@ -39,6 +40,19 @@ export default function Home() {
       ...prevFormData,
       [name]: updatedValue,
     }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const result = await contactUsForm(formData);
+      console.log("Form submitted successfully:", result);
+      // Aquí puedes hacer algo como mostrar un mensaje de éxito
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      // Aquí puedes mostrar un mensaje de error
+    }
   };
 
   return (
@@ -159,7 +173,10 @@ export default function Home() {
           </div>
         </div>
         <div className={styles["contact-page__form"]}>
-          <form className={styles["contact-page__form--container"]}>
+          <form
+            className={styles["contact-page__form--container"]}
+            onSubmit={handleSubmit}
+          >
             <h3 className={styles["contact-page__form--heading"]}>
               Contacteer ons
             </h3>
