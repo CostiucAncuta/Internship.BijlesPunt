@@ -4,7 +4,7 @@ import { API_URL } from "../config";
 export const createCoach = async (coachData: any) => {
   let accessToken = sessionStorage.getItem("accessToken");
   try {
-    const response = await fetch(`${API_URL}/api/coaches`, {
+    const response = await fetch(`${API_URL}/coaches`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
