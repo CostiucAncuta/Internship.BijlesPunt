@@ -41,7 +41,7 @@ export default function Header() {
 
   const handleForms = () => {
     setMenuOpen(false);
-    router.push("/pages/formLinks");
+    router.push("/pages/adminPage");
   };
 
   return (
