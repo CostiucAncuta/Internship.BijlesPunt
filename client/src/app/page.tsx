@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import styles from "./page.module.scss";
+import { useState } from "react";
 
 export default function Home() {
   const router = useRouter();
@@ -18,6 +19,27 @@ export default function Home() {
   const location = "/images/logo_location.png";
   const flexible = "/images/flexible.png";
   const quality = "/images/quality.png";
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phoneNumber: "",
+    subject: "",
+    message: "",
+  });
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    let updatedValue = value;
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: updatedValue,
+    }));
+  };
 
   return (
     <div className={styles["page"]}>
@@ -148,6 +170,8 @@ export default function Home() {
                   id="voornaam"
                   type="text"
                   name="firstName"
+                  value={formData.firstName}
+                  onChange={handleInputChange}
                   placeholder="Voornaam"
                   required
                 />
@@ -156,6 +180,8 @@ export default function Home() {
                   id="naam"
                   type="text"
                   name="lastName"
+                  value={formData.lastName}
+                  onChange={handleInputChange}
                   placeholder="Naam"
                   required
                 />
@@ -165,22 +191,37 @@ export default function Home() {
                 id="email"
                 type="email"
                 name="email"
+                value={formData.email}
+                onChange={handleInputChange}
                 placeholder="Uw email"
                 required
               />
               <input
                 className={styles["contact-page__form--input"]}
+                id="phoneNumber"
+                type="text"
+                name="phoneNumber"
+                value={formData.phoneNumber}
+                onChange={handleInputChange}
+                placeholder="Uw telefoonnummer"
+              />
+              <input
+                className={styles["contact-page__form--input"]}
                 id="onderwerp"
                 type="text"
-                name="onderwerp"
+                name="subject"
+                value={formData.subject}
+                onChange={handleInputChange}
                 placeholder="Onderwerp"
-                required
               />
               <textarea
                 className={styles["contact-page__form--textarea"]}
-                id="notities"
+                id="messages"
+                name="message"
+                value={formData.message}
+                onChange={handleInputChange}
                 placeholder="Uw bericht"
-                name="notes"
+                required
               ></textarea>
             </div>
             <div className={styles["contact-page__button-wrapper"]}>
