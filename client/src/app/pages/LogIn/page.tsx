@@ -2,7 +2,7 @@
 
 import styles from "./page.module.scss";
 import { useState } from "react";
-import { adminLog, refreshAccessToken } from "@/app/api/auth";
+import { adminLog } from "@/app/api/auth";
 import { useRouter } from "next/navigation";
 import jwt from "jsonwebtoken";
 
@@ -21,7 +21,7 @@ export default function LogIn() {
     try {
       const result = await adminLog({ email, password });
 
-      console.log("Resultado de adminLog:", result);
+      console.log("Adminlog result:", result);
 
       if (!result.ok) {
         setErrorMessage(
@@ -40,18 +40,20 @@ export default function LogIn() {
       }
 
       const decoded = jwt.decode(accessToken) as jwt.JwtPayload | null;
-      console.log("Token decodificado:", decoded);
+      console.log("Decoded token:", decoded);
 
       if (!decoded || !decoded.role) {
-        setErrorMessage("Ongeldige token, neem contact op met de beheerder.");
+        setErrorMessage(
+          "Ongeldige gebruiker, neem contact op met de beheerder."
+        );
         return;
       }
 
       if (decoded.role === "ADMIN") {
-        console.log("Redirigiendo a /pages/formLinks...");
-        router.push("/pages/formLinks");
+        console.log("Redirecting to /pages/adminPage...");
+        router.push("/pages/adminPage");
       } else if (decoded.role === "COACH" || decoded.role === "STUDENT") {
-        console.log("Redirigiendo a /pages/UsersPage...");
+        console.log("Redirecting to /pages/UsersPage...");
         router.push("/pages/UsersPage");
       } else {
         setErrorMessage("Onbekende rol, neem contact op met de beheerder.");
