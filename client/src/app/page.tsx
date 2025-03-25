@@ -21,6 +21,8 @@ export default function Home() {
   const flexible = "/images/flexible.png";
   const quality = "/images/quality.png";
 
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -29,6 +31,36 @@ export default function Home() {
     subject: "",
     message: "",
   });
+
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+
+    // Validar campos obligatorios
+    if (!formData.firstName) {
+      newErrors.firstName = "Voornaam is verplicht.";
+    }
+    if (!formData.lastName) {
+      newErrors.lastName = "Naam is verplicht.";
+    }
+    if (!formData.email) newErrors.email = "Email is verplicht.";
+
+    if (
+      formData.email &&
+      !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)
+    ) {
+      newErrors.email = "Ongeldig e-mailadres.";
+    }
+
+    if (formData.phoneNumber && !/^\+?\d{8,15}$/.test(formData.phoneNumber)) {
+      newErrors.phoneNumber =
+        "Het telefoonnummer moet tussen de 8 en 15 cijfers bevatten";
+    }
+    if (!formData.message) {
+      newErrors.message = "Bericht is verplicht.";
+    }
+
+    return newErrors;
+  };
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -40,18 +72,43 @@ export default function Home() {
       ...prevFormData,
       [name]: updatedValue,
     }));
+
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+      if (value.trim() !== "") {
+        delete newErrors[name];
+      }
+      return newErrors;
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    const newErrors = validate();
+
+    if (Object.keys(newErrors).length > 0) {
+      console.log(newErrors);
+      setErrors(newErrors);
+
+      return;
+    }
+
     try {
       const result = await contactUsForm(formData);
       console.log("Form submitted successfully:", result);
-      // Aquí puedes hacer algo como mostrar un mensaje de éxito
+
+      // alert("Bericht verzonden.");
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        phoneNumber: "",
+        subject: "",
+        message: "",
+      });
     } catch (error) {
       console.error("Error submitting form:", error);
-      // Aquí puedes mostrar un mensaje de error
     }
   };
 
@@ -182,37 +239,46 @@ export default function Home() {
             </h3>
             <div className={styles["contact-page__form--content"]}>
               <div className={styles["contact-page__form--name"]}>
-                <input
-                  className={styles["contact-page__form--input"]}
-                  id="voornaam"
-                  type="text"
-                  name="firstName"
-                  value={formData.firstName}
-                  onChange={handleInputChange}
-                  placeholder="Voornaam"
-                  required
-                />
-                <input
-                  className={styles["contact-page__form--input"]}
-                  id="naam"
-                  type="text"
-                  name="lastName"
-                  value={formData.lastName}
-                  onChange={handleInputChange}
-                  placeholder="Naam"
-                  required
-                />
+                <div className={styles["input-wrapper"]}>
+                  <input
+                    className={styles["contact-page__form--input"]}
+                    id="voornaam"
+                    type="text"
+                    name="firstName"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
+                    placeholder="Voornaam"
+                  />
+                  {errors.firstName && (
+                    <p className={styles["no-access"]}>{errors.firstName}</p>
+                  )}
+                </div>
+                <div className={styles["input-wrapper"]}>
+                  <input
+                    className={styles["contact-page__form--input"]}
+                    id="naam"
+                    type="text"
+                    name="lastName"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
+                    placeholder="Naam"
+                  />
+                  {errors.lastName && (
+                    <p className={styles["no-access"]}>{errors.lastName}</p>
+                  )}
+                </div>
               </div>
               <input
                 className={styles["contact-page__form--input"]}
                 id="email"
-                type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
                 placeholder="Uw email"
-                required
               />
+              {errors.email && (
+                <p className={styles["no-access"]}>{errors.email}</p>
+              )}
               <input
                 className={styles["contact-page__form--input"]}
                 id="phoneNumber"
@@ -222,6 +288,9 @@ export default function Home() {
                 onChange={handleInputChange}
                 placeholder="Uw telefoonnummer"
               />
+              {errors.phoneNumber && (
+                <p className={styles["no-access"]}>{errors.phoneNumber}</p>
+              )}
               <input
                 className={styles["contact-page__form--input"]}
                 id="onderwerp"
@@ -231,6 +300,9 @@ export default function Home() {
                 onChange={handleInputChange}
                 placeholder="Onderwerp"
               />
+              {errors.subject && (
+                <p className={styles["no-access"]}>{errors.subject}</p>
+              )}
               <textarea
                 className={styles["contact-page__form--textarea"]}
                 id="messages"
@@ -238,8 +310,10 @@ export default function Home() {
                 value={formData.message}
                 onChange={handleInputChange}
                 placeholder="Uw bericht"
-                required
               ></textarea>
+              {errors.message && (
+                <p className={styles["no-access"]}>{errors.message}</p>
+              )}
             </div>
             <div className={styles["contact-page__button-wrapper"]}>
               <button
