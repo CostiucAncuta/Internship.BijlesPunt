@@ -144,11 +144,11 @@ export default function Home() {
               height={180}
             />
             <h3 className={styles["description-page__subheading"]}>
-              Altijd dichtbij
+              Regio Brasschaat
             </h3>
             <p className={styles["description-page__text"]}>
-              Bijles aan huis of in centrum Brasschaat, op wandelafstand van
-              GIB, Mater Dei en GO! Atheneum.
+              Elke school heeft haar eigen DNA. Onze focus? Leerlingen van
+              scholen in Brasschaat en omgeving ondersteunen.
             </p>
           </div>
           <div className={styles["description-page__item"]}>
@@ -161,8 +161,8 @@ export default function Home() {
             />
             <h3 className={styles["description-page__subheading"]}>Flexibel</h3>
             <p className={styles["description-page__text"]}>
-              Een vraag of iets onduidelijk? Loop na je les even binnen en we
-              lossen het samen op!
+              Heb je een vraag, zoek je langdurige begeleiding of wil je je
+              voorbereiden op examens, toelatingsproeven of examencommissie?
             </p>
           </div>
           <div className={styles["description-page__item"]}>
@@ -176,7 +176,7 @@ export default function Home() {
             <h3 className={styles["description-page__subheading"]}>
               Kwaliteit
             </h3>
-            <p className={styles["description-page__text"]}>
+            <p className={styles["description-page__text--kwaliteit"]}>
               Onze coaches worden zorgvuldig geselecteerd en blijven onder
               voortdurende begeleiding.
             </p>
@@ -188,31 +188,13 @@ export default function Home() {
           <h2 className={styles["contact-page__info--heading"]}>Contact</h2>
           <div className={styles["contact-page__info--container"]}>
             <h3 className={styles["contact-page__info--subheading"]}>
-              Kantoor
+              Kantoren
             </h3>
             <p className={styles["contact-page__info--text"]}>
-              Bredabaan 364, 2930 Brasschaat
-            </p>
-          </div>
-          <div className={styles["contact-page__info--container"]}>
-            <h3 className={styles["contact-page__info--subheading"]}>
-              Openingsuren
-            </h3>
-            <p className={styles["contact-page__info--apart-text"]}>
-              <em>Eerste opening op 1 september 2025!</em>
+              Isenbaertlei 38, 2930 Brasschaat (enkel op afspraak)
             </p>
             <p className={styles["contact-page__info--text"]}>
-              <strong>Weekdagen:</strong> van 15:00 tot 18:00 (woensdag vanaf
-              12:00)
-            </p>
-            <p className={styles["contact-page__info--text"]}>
-              <strong>Weekend:</strong> op afspraak
-            </p>
-            <p className={styles["contact-page__info--text"]}>
-              <strong>Buiten openingsuren:</strong> op afspraak
-            </p>
-            <p className={styles["contact-page__info--text"]}>
-              <strong>Schoolvakanties:</strong> op afspraak
+              Bredabaan 364, 2930 Brasschaat (open vanaf 1 september 2025)
             </p>
           </div>
           <div className={styles["contact-page__info--container"]}>

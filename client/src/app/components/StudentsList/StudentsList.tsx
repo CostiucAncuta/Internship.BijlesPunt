@@ -439,12 +439,25 @@ export default function StudentenLijst() {
               <p className={styles["student-details__category"]}>
                 <strong>Telefoonnummer:</strong> {selectedStudent.contactPhone}
               </p>
-              <button
-                className={styles["student-details__button"]}
-                onClick={handleCloseDetails}
-              >
-                Sluiten
-              </button>
+
+              <div className={styles["student-details__buttons"]}>
+                <button
+                  className={styles["student-details__close-button"]}
+                  onClick={handleCloseDetails}
+                >
+                  Sluiten
+                </button>
+                <button
+                  className={styles["student-details__edit-button"]}
+                >
+                  Bewerking
+                </button>
+                <button
+                  className={styles["student-details__delete-button"]}
+                >
+                  Verwijderen
+                </button>
+              </div>
             </div>
           )}
         </div>
