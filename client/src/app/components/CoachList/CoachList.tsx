@@ -23,9 +23,12 @@ export default function CoachLijst() {
     email: string;
     phoneNumber: string;
     socialSecurityNumber: string;
-    birthDate?: string;
-    street?: string;
-    houseNumber?: string;
+    birthDate: string;
+    street: string;
+    houseNumber: string;
+    postalCode: string;
+    city: string;
+    subjectsAndLevels: { subject: string; educationalLevel: string }[];
   };
 
   useEffect(() => {
@@ -167,11 +170,45 @@ export default function CoachLijst() {
                 <strong>Rijksregisternummer:</strong>{" "}
                 {selectedCoach.socialSecurityNumber}
               </p>
-              {/* <p className={styles["coach-details__category"]}>
-                <strong>Vak & Onderwijsniveau:</strong> {selectedCoach.subject}{" "}
-                ({selectedCoach.level})
+              <p className={styles["coach-details__category"]}>
+                <strong>Postcode:</strong> {selectedCoach.postalCode}
               </p>
-              <h3 className={styles["coach-details__subheading"]}>Adres</h3>
+              <p className={styles["coach-details__category"]}>
+                <strong>City:</strong> {selectedCoach.city}
+              </p>
+              <p className={styles["coach-details__category"]}>
+                <strong>Straat:</strong> {selectedCoach.street}
+              </p>
+              <p className={styles["coach-details__category"]}>
+                <strong>Huisnummer:</strong> {selectedCoach.houseNumber}
+              </p>
+              <p className={styles["coach-details__category"]}>
+                <strong>Vak & Onderwijsniveau:</strong>
+                <br />
+                <table className={styles["subjects-table"]}>
+                  <thead>
+                    <tr>
+                      <th>Vak</th>
+                      <th>Onderwijsniveau</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {selectedCoach.subjectsAndLevels.map(
+                      (subjectLevel, index) => (
+                        <tr key={index}>
+                          <td>
+                            <u>{subjectLevel.subject}</u>
+                          </td>
+                          <td>
+                            <i>{subjectLevel.educationalLevel}</i>
+                          </td>
+                        </tr>
+                      )
+                    )}
+                  </tbody>
+                </table>
+              </p>
+              {/*<h3 className={styles["coach-details__subheading"]}>Adres</h3>
               <p className={styles["coach-details__category"]}>
                 {selectedCoach.postalCode} {selectedCoach.city}
               </p>

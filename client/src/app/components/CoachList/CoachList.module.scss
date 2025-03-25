@@ -205,6 +205,37 @@
   }
 }
 
+.subjects-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.subjects-table th,
+.subjects-table td {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.subjects-table th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+.subjects-table td {
+  text-align: center;
+}
+
+.subjects-table u {
+  text-decoration: underline;
+}
+
+.subjects-table i {
+  font-style: italic;
+}
+
+
 @media (max-width: 768px) {
   .page-component {
     .page-component__content {
