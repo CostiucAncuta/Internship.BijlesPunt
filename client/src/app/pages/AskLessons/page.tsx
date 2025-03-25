@@ -60,14 +60,26 @@ export default function AskLessons() {
               >
                 Niveau
               </label>
-              <input
-                className={styles["container-content__form--input"]}
+              <select
                 id="level"
-                type="text"
-                name="level"
-                placeholder="Lager"
-                required
-              />
+                name="options"
+                className={styles["container-content__form--input"]}
+              >
+                <option value="lager">Lager</option>
+                <option value="middelbaar: eerste graad">
+                  Middelbaar: eerste graad
+                </option>
+                <option value="middelbaar: tweede graad">
+                  Middelbaar: tweede graad
+                </option>
+                <option value="middelbaar: derde graad">
+                  Middelbaar: derde graad
+                </option>
+                <option value="examencommissie">Examencommissie</option>
+                <option value="bachelor">Hoger onderwijs: bachelor</option>
+                <option value="master">Hoger onderwijs: master</option>
+                <option value="andere">Andere</option>
+              </select>
               <label
                 htmlFor="voornaam"
                 className={styles["container-content__form--label"]}

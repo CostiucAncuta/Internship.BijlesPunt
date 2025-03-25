@@ -68,6 +68,18 @@ export default function Footer() {
           >
             BijlesPunt
           </a>
+          <a
+            href="#"
+            className={styles["footer__link"]}
+          >
+            Privacybeleid
+          </a>
+          <a
+            href="#"
+            className={styles["footer__link"]}
+          >
+            Zomerkampen
+          </a>
         </div>
         <div className={styles["footer__bottom-creator"]}>
           2025. Alle rechten voorbehouden

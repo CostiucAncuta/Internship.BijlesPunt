@@ -450,7 +450,7 @@ export default function UserRegistration() {
               {errors.student && (
                 <p
                   style={{
-                    color: "red",
+                    color: "#FF9900",
                     marginLeft: "40px",
                     marginTop: "10px",
                   }}
