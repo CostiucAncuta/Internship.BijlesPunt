@@ -10,6 +10,14 @@
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+
+  .no-access {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-left: 0;
+    margin-top: 5px;
+  }
+
   .page {
     position: relative;
     z-index: 1;
@@ -56,7 +64,7 @@
           }
           .error-message {
             font-size: 14px;
-            color: #f9f9f9c7
+            color: #f9f9f9c7;
           }
         }
         .registration-form__subheading {

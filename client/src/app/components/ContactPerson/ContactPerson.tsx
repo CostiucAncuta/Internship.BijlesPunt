@@ -162,9 +162,7 @@ export default function ContactPerson({
                 onChange={handleInputChange}
               />
               {errors["contactPerson.firstName"] && (
-                <p style={{ color: "red" }}>
-                  {errors["contactPerson.firstName"]}
-                </p>
+                <p className="no-access">{errors["contactPerson.firstName"]}</p>
               )}
             </div>
             <div className="registration-form__field">
@@ -181,9 +179,7 @@ export default function ContactPerson({
                 onChange={handleInputChange}
               />
               {errors["contactPerson.lastName"] && (
-                <p style={{ color: "red" }}>
-                  {errors["contactPerson.lastName"]}
-                </p>
+                <p className="no-access">{errors["contactPerson.lastName"]}</p>
               )}
             </div>
             <div className="registration-form__field">
@@ -202,7 +198,7 @@ export default function ContactPerson({
                 placeholder="Vul het e-mailadres van de contactpersoon in"
               />
               {errors["contactPerson.email"] && (
-                <p style={{ color: "red" }}>{errors["contactPerson.email"]}</p>
+                <p className="no-access">{errors["contactPerson.email"]}</p>
               )}
             </div>
             <div className="registration-form__field">
@@ -221,7 +217,7 @@ export default function ContactPerson({
                 maxLength={15}
               />
               {errors["contactPerson.phoneNumber"] && (
-                <p style={{ color: "red" }}>
+                <p className="no-access">
                   {errors["contactPerson.phoneNumber"]}
                 </p>
               )}
@@ -259,7 +255,7 @@ export default function ContactPerson({
                   placeholder="Postcode"
                 />
                 {errors["contactPerson.postalCode"] && (
-                  <p style={{ color: "red" }}>
+                  <p className="no-access">
                     {errors["contactPerson.postalCode"]}
                   </p>
                 )}
@@ -278,7 +274,7 @@ export default function ContactPerson({
                   placeholder="bijv. Brussel"
                 />
                 {errors["contactPerson.city"] && (
-                  <p style={{ color: "red" }}>{errors["contactPerson.city"]}</p>
+                  <p className="no-access">{errors["contactPerson.city"]}</p>
                 )}
               </div>
               <div className="registration-form__field">
@@ -295,9 +291,7 @@ export default function ContactPerson({
                   placeholder="bijv. Grotestraat"
                 />
                 {errors["contactPerson.street"] && (
-                  <p style={{ color: "red" }}>
-                    {errors["contactPerson.street"]}
-                  </p>
+                  <p className="no-access">{errors["contactPerson.street"]}</p>
                 )}
               </div>
               <div className="registration-form__house-flat">
@@ -318,7 +312,7 @@ export default function ContactPerson({
                     placeholder="bijv. 31"
                   />
                   {errors["contactPerson.houseNumber"] && (
-                    <p style={{ color: "red" }}>
+                    <p className="no-access">
                       {errors["contactPerson.houseNumber"]}
                     </p>
                   )}
