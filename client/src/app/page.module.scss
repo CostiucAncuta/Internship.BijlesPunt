@@ -91,12 +91,19 @@
         }
         .description-page__subheading {
           font-family: "Staatliches", sans-serif;
-          font-size: 24px;
+          font-size: 26px;
           margin-bottom: 0;
         }
         .description-page__text {
           text-align: center;
-          font-size: 16px;
+          font-size: 17px;
+          color: $blue-color;
+        }
+        .description-page__text--kwaliteit {
+          text-align: center;
+          font-size: 17px;
+          color: $blue-color;
+          padding: 0 20px;
         }
       }
     }
