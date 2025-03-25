@@ -439,6 +439,7 @@ export default function StudentenLijst() {
               <p className={styles["student-details__category"]}>
                 <strong>Telefoonnummer:</strong> {selectedStudent.contactPhone}
               </p>
+
               <div className={styles["student-details__buttons"]}>
                 <button
                   className={styles["student-details__close-button"]}
