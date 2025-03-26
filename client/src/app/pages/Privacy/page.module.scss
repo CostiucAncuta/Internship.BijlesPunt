@@ -1,0 +1,65 @@
+@import "@/app/globals.scss";
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  height: auto;
+  .modal-window {
+    margin-top: 100px;
+    background-color: #f9f9f9;
+    width: 95%;
+    height: auto;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.3s;
+    .modal-window__content {
+      width: 40%;
+      .modal-window__heading {
+        font-family: "Staatliches", sans-serif;
+        font-size: 40px;
+      }
+      .modal-window__subheading {
+        font-family: "Staatliches", sans-serif;
+        font-size: 30px;
+      }
+      .modal-window__text {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .page {
+    .modal-window {
+      .modal-window__content {
+        width: 60%;
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .page {
+    .modal-window {
+      .modal-window__content {
+        width: 80%;
+      }
+    }
+  }
+}

@@ -16,8 +16,8 @@ export default function Footer() {
   const handleZomerkampen = () => {
     router.push("/pages/zomerkampen");
   };
-  const handleForms = () => {
-    router.push("/pages/formLinks");
+  const handlePrivacy = () => {
+    router.push("/pages/Privacy");
   };
 
   return (
@@ -69,17 +69,6 @@ export default function Footer() {
             }}
           >
             BijlesPunt
-          </a>
-
-          <a
-            href="#"
-            className={styles["footer__link"]}
-            onClick={(e) => {
-              e.preventDefault();
-              handleZomerkampen();
-            }}
-          >
-            Zomerkampen
           </a>
         </div>
         <div className={styles["footer__bottom-creator"]}>

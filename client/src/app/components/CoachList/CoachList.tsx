@@ -276,12 +276,21 @@ export default function CoachLijst() {
               <p className={styles["coach-details__category"]}>
                 {selectedCoach.street} {selectedCoach.houseNumber}
               </p>
-              <button
-                className={styles["coach-details__button"]}
-                onClick={handleCloseDetails}
-              >
-                Sluiten
-              </button>
+              <div className={styles["coach-details__buttons"]}>
+                <button
+                  className={styles["coach-details__close-button"]}
+                  onClick={handleCloseDetails}
+                >
+                  Sluiten
+                </button>
+                <button className={styles["coach-details__edit-button"]}>
+                  Bewerking
+                </button>
+                <button className={styles["coach-details__delete-button"]}>
+                  Verwijderen
+                </button>
+              </div>
+
             </div>
           )}
         </div>
