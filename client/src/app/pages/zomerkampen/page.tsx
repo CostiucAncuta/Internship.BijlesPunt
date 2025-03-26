@@ -1,13 +1,57 @@
-import { useState, useRef, useEffect } from "react";
+"use client";
+
+import { useState } from "react";
 import styles from "./page.module.scss";
 
-export default function AskLessons() {
-  const birthdateRef = useRef(null);
+export default function Zomerkampen() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    OuderFirstName: "",
+    OuderLastName: "",
+    email: "",
+    phoneNumber: "",
+    street: "",
+    houseNumber: "",
+    bus: "",
+    postalCode: "",
+    city: "",
+    dropOffBefore9: false,
+    pickUpAfter16: false,
+    notes: "",
+  });
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value, type } = e.target;
+    const newValue =
+      type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: newValue,
+    }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Handle form submission
+    console.log("Submitting data:", formData);
+  };
+
   return (
     <main className={styles.page}>
+      <form
+        className={styles["registration-form"]}
+        onSubmit={handleSubmit}
+      ></form>
       <div className={styles.container}>
         <div className={styles["container-content"]}>
           <h1 className={styles["container-content__heading"]}>Zomerkampen</h1>
+          <h2 className={styles["registration-form__heading"]}>
+            Verkenningskamp voor jonge makers
+          </h2>
           <form className={styles.form}>
             <div className={styles["form__wrapper"]}>
               <div className={styles["form__name"]}>
@@ -24,6 +68,8 @@ export default function AskLessons() {
                     id="voornaam"
                     type="text"
                     name="firstName"
+                    value={formData.firstName}
+                    onChange={handleInputChange}
                     placeholder="Voornaam"
                     required
                   />
@@ -32,6 +78,8 @@ export default function AskLessons() {
                     id="naam"
                     type="text"
                     name="lastName"
+                    value={formData.lastName}
+                    onChange={handleInputChange}
                     placeholder="Achternaam"
                     required
                   />
@@ -52,6 +100,8 @@ export default function AskLessons() {
                     id="voornaam"
                     type="text"
                     name="firstName"
+                    value={formData.OuderFirstName}
+                    onChange={handleInputChange}
                     placeholder="Voornaam"
                     required
                   />
@@ -60,6 +110,8 @@ export default function AskLessons() {
                     id="naam"
                     type="text"
                     name="lastName"
+                    value={formData.OuderLastName}
+                    onChange={handleInputChange}
                     placeholder="Achternaam"
                     required
                   />
@@ -68,22 +120,24 @@ export default function AskLessons() {
 
               <div className={styles["registration-form__right-side"]}>
                 <div className={styles["registration-form__right-content"]}>
-                  <h2 className={styles["registration-form__heading"]}>
+                  <h3 className={styles["registration-form__heading"]}>
                     Contactgegevens
-                  </h2>
+                  </h3>
                   <div className={styles["registration-form__contact"]}>
                     <div className={styles["registration-form__field"]}>
                       <label
                         className={styles["registration-form__label"]}
                         htmlFor="email"
                       >
-                        E-mailadres van de student
+                        E-mail
                       </label>
                       <input
                         className={styles["registration-form__input"]}
                         id="email"
                         type="email"
                         name="email"
+                        value={formData.email}
+                        onChange={handleInputChange}
                         placeholder="Uw email"
                       />
                     </div>
@@ -99,6 +153,8 @@ export default function AskLessons() {
                         type="tel"
                         id="phone"
                         name="phoneNumber"
+                        value={formData.phoneNumber}
+                        onChange={handleInputChange}
                         placeholder="+(landcode) XXX XXX XXX"
                       />
                     </div>
@@ -120,6 +176,8 @@ export default function AskLessons() {
                         type="text"
                         placeholder="Postcode"
                         name="postalCode"
+                        value={formData.postalCode}
+                        onChange={handleInputChange}
                       />
                     </div>
 
@@ -135,6 +193,8 @@ export default function AskLessons() {
                         id="gemeente"
                         type="text"
                         name="city"
+                        value={formData.city}
+                        onChange={handleInputChange}
                         placeholder="bijv. Brussel"
                       />
                     </div>
@@ -150,6 +210,8 @@ export default function AskLessons() {
                         id="straat"
                         type="text"
                         name="street"
+                        value={formData.street}
+                        onChange={handleInputChange}
                         placeholder="bijv. Grotestraat"
                       />
                     </div>
@@ -167,6 +229,8 @@ export default function AskLessons() {
                           type="text"
                           placeholder="bijv. 31"
                           name="houseNumber"
+                          value={formData.houseNumber}
+                          onChange={handleInputChange}
                         />
                       </div>
                       <div className={styles["registration-form__field"]}>
@@ -182,6 +246,8 @@ export default function AskLessons() {
                           type="text"
                           placeholder="bijv. C24"
                           name="bus"
+                          value={formData.bus}
+                          onChange={handleInputChange}
                         />
                       </div>
                     </div>
@@ -189,24 +255,49 @@ export default function AskLessons() {
                 </div>
               </div>
 
-              <label
-                htmlFor="notities"
-                className={styles["container-content__form--label"]}
-              >
-                Extra info
-              </label>
-              <textarea
-                className={styles["container-content__form--textarea"]}
-                id="notities"
-                placeholder="Uw bericht"
-                name="notes"
-              ></textarea>
-            </div>
-            <div className={styles["contact-page__button-wrapper"]}>
-              <button
-                className={styles["contact-page____button"]}
-                type="submit"
-              >
+              <div className={styles.form__checkboxes}>
+                <p>Voor- en naopvang</p>
+                <div className={styles["checkbox-group"]}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      name="dropOffBefore9"
+                      checked={formData.dropOffBefore9}
+                      onChange={handleInputChange}
+                    />
+                    Kind afzetten voor 09:00
+                  </label>
+                </div>
+                <div className={styles["checkbox-group"]}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      name="pickUpAfter16"
+                      checked={formData.pickUpAfter16}
+                      onChange={handleInputChange}
+                    />
+                    Kind ophalen na 16:00
+                  </label>
+                  <p>
+                    Vink aan wanneer u minstens éénmaal gebruik wil maken van
+                    voor- en / of naopvang.
+                  </p>
+                </div>
+              </div>
+
+              <div className={styles.form__field}>
+                <label className={styles["form__field-label"]}>
+                  Vragen en opmerkingen
+                </label>
+                <textarea
+                  name="comments"
+                  value={formData.notes}
+                  onChange={handleInputChange}
+                  className={styles.form__textarea}
+                />
+              </div>
+
+              <button type="submit" className={styles.form__submit}>
                 Indienen
               </button>
             </div>

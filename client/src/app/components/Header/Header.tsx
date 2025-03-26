@@ -39,6 +39,11 @@ export default function Header() {
     router.push("/pages/AskLessons");
   };
 
+  const handleZomerkampen = () => {
+    setMenuOpen(false);
+    router.push("/pages/zomerkampen");
+  };
+
   const handleForms = () => {
     setMenuOpen(false);
     router.push("/pages/adminPage");
@@ -101,6 +106,17 @@ export default function Header() {
           }}
         >
           Bijles Geven
+        </a>
+
+        <a
+          href="#"
+          className={styles["header__link"]}
+          onClick={(e) => {
+            e.preventDefault();
+            handleZomerkampen();
+          }}
+        >
+          Zomerkampen
         </a>
         <a
           className={styles["header__link-login"]}
