@@ -14,8 +14,8 @@ export default function Header() {
   const logo = "/images/logo_export.png";
   useEffect(() => {
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-      if (window.innerWidth > 768) setMenuOpen(false);
+      setIsMobile(window.innerWidth <= 960);
+      if (window.innerWidth > 960) setMenuOpen(false);
     };
 
     handleResize();
