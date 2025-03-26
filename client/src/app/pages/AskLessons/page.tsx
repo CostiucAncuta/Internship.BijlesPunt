@@ -1,6 +1,19 @@
+"use client";
+
+import { useState } from "react";
 import styles from "./page.module.scss";
 
 export default function AskLessons() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    subject: "",
+    level: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+
   return (
     <main className={styles.page}>
       <div className={styles.container}>
@@ -81,7 +94,7 @@ export default function AskLessons() {
                 <option value="andere">Andere</option>
               </select>
               <label
-                htmlFor="voornaam"
+                htmlFor="email"
                 className={styles["container-content__form--label"]}
               >
                 Email van de contactpersoon{" "}
