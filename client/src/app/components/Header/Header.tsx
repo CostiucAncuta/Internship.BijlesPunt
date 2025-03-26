@@ -119,12 +119,6 @@ export default function Header() {
           Zomerkampen
         </a>
         <a
-          href="#"
-          className={styles["header__link"]}
-        >
-          Zomerkampen
-        </a>
-        <a
           className={styles["header__link-login"]}
           href="#"
           onClick={(e) => {

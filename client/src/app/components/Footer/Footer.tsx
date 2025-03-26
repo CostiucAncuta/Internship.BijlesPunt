@@ -13,9 +13,7 @@ export default function Footer() {
   const handleAskLessons = () => {
     router.push("/pages/AskLessons");
   };
-  const handleZomerkampen = () => {
-    router.push("/pages/zomerkampen");
-  };
+
   const handlePrivacy = () => {
     router.push("/pages/Privacy");
   };
@@ -60,15 +58,21 @@ export default function Footer() {
           >
             Bijles Geven
           </a>
+          <a href="#" className={styles["footer__link"]}>
+            BijlesPunt
+          </a>
           <a
             href="#"
             className={styles["footer__link"]}
             onClick={(e) => {
               e.preventDefault();
-              handleForms();
+              handlePrivacy();
             }}
           >
-            BijlesPunt
+            Privacybeleid
+          </a>
+          <a href="#" className={styles["footer__link"]}>
+            Zomerkampen
           </a>
         </div>
         <div className={styles["footer__bottom-creator"]}>
