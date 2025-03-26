@@ -416,7 +416,7 @@ export default function CoachRegistration() {
                 placeholder="Voornaam van de coach"
               />
               {errors && errors.firstName && (
-                <p className={styles["no-access"]}>{errors.firstName}</p>
+                <p style={{ color: "red" }}>{errors.firstName}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -436,7 +436,7 @@ export default function CoachRegistration() {
                 placeholder="Naam van de coach"
               />
               {errors && errors.lastName && (
-                <p className={styles["no-access"]}>{errors.lastName}</p>
+                <p style={{ color: "red" }}>{errors.lastName}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -458,7 +458,7 @@ export default function CoachRegistration() {
                 onChange={handleInputChange}
               />
               {errors && errors.birthDate && (
-                <p className={styles["no-access"]}>{errors.birthDate}</p>
+                <p style={{ color: "red" }}>{errors.birthDate}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -478,9 +478,7 @@ export default function CoachRegistration() {
                 placeholder="Vul het rijksregisternummer in"
               />
               {errors && errors.socialSecurityNumber && (
-                <p className={styles["no-access"]}>
-                  {errors.socialSecurityNumber}
-                </p>
+                <p style={{ color: "red" }}>{errors.socialSecurityNumber}</p>
               )}
             </div>
             <div className={styles["registration-form__textarea"]}>
@@ -622,7 +620,7 @@ export default function CoachRegistration() {
                     placeholder="Uw email"
                   />
                   {errors && errors.email && (
-                    <p className={styles["no-access"]}>{errors.email}</p>
+                    <p style={{ color: "red" }}>{errors.email}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -675,7 +673,7 @@ export default function CoachRegistration() {
                     placeholder="Postcode"
                   />
                   {errors && errors.postalCode && (
-                    <p className={styles["no-access"]}>{errors.postalCode}</p>
+                    <p style={{ color: "red" }}>{errors.postalCode}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -695,7 +693,7 @@ export default function CoachRegistration() {
                     placeholder="bijv. Brussel"
                   />
                   {errors && errors.city && (
-                    <p className={styles["no-access"]}>{errors.city}</p>
+                    <p style={{ color: "red" }}>{errors.city}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -715,7 +713,7 @@ export default function CoachRegistration() {
                     placeholder="bijv. Grotestraat"
                   />
                   {errors && errors.street && (
-                    <p sclassName={styles["no-access"]}>{errors.street}</p>
+                    <p style={{ color: "red" }}>{errors.street}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__house-flat"]}>
@@ -736,9 +734,7 @@ export default function CoachRegistration() {
                       placeholder="bijv. 31"
                     />
                     {errors && errors.houseNumber && (
-                      <p className={styles["no-access"]}>
-                        {errors.houseNumber}
-                      </p>
+                      <p style={{ color: "red" }}>{errors.houseNumber}</p>
                     )}
                   </div>
                   <div className={styles["registration-form__field"]}>

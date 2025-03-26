@@ -290,6 +290,7 @@ export default function CoachLijst() {
                   Verwijderen
                 </button>
               </div>
+
             </div>
           )}
         </div>

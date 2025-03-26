@@ -1,0 +1,178 @@
+@import "@/app/globals.scss";
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+
+  .container {
+    margin-top: 100px;
+    background-color: #f9f9f9;
+    width: 95%;
+    height: auto;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+    animation-delay: 0.3s;
+    .container-content {
+      width: 40%;
+      .container-content__heading {
+        font-family: "Staatliches", sans-serif;
+        font-size: 40px;
+      }
+      .form {
+        width: 100%;
+        .form__wrapper {
+          display: flex;
+          flex-direction: column;
+          .form__name {
+            display: flex;
+            flex-direction: column;
+            .form__name--label {
+              font-weight: bold;
+              font-size: 16px;
+              margin-bottom: 6px;
+              .form__name--required {
+                color: $orange-color;
+              }
+            }
+            .form__name--inputs {
+              display: flex;
+              flex-direction: row;
+              width: 100%;
+              gap: 6%;
+              .form__name--input {
+                width: 47%;
+                font-family: "Cuprum", sans-serif;
+                font-size: 16px;
+                color: $text-color;
+                height: 30px;
+                border: none;
+                border-bottom: 1px solid $text-color;
+                background-color: #f9f9f9;
+                outline: none;
+                margin-bottom: 10px;
+                &:hover {
+                  border-bottom: 1px solid $orange-color;
+                }
+              }
+            }
+          }
+          .container-content__form--label {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 6px;
+            .container-content__form--required {
+              color: $orange-color;
+            }
+          }
+          .container-content__form--input {
+            width: 100%;
+            font-family: "Cuprum", sans-serif;
+            font-size: 16px;
+            color: $text-color;
+            height: 30px;
+            border: none;
+            border-bottom: 1px solid $text-color;
+            background-color: #f9f9f9;
+            outline: none;
+            margin-bottom: 10px;
+            &:hover {
+              border-bottom: 1px solid $orange-color;
+            }
+          }
+
+          .form__checkboxes {
+            margin: 20px 0;
+
+            .checkbox-group {
+              margin-bottom: 10px;
+
+              label {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+
+                input[type="checkbox"] {
+                  accent-color: #ff9900;
+                  width: 18px;
+                  height: 18px;
+                }
+              }
+            }
+          }
+
+          .form__textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 8px 0;
+            font-family: "Cuprum", sans-serif;
+            font-size: 16px;
+            border: none;
+            border-bottom: 1px solid #3c4858;
+            background-color: transparent;
+            outline: none;
+            resize: vertical;
+
+            &:focus {
+              border-bottom: 2px solid #ff9900;
+            }
+          }
+
+          .form__submit {
+            margin-top: 20px;
+            padding: 10px 24px;
+            background-color: #ff9900;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-family: "Cuprum", sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            float: right;
+
+            &:hover {
+              background-color: darken(#ff9900, 10%);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .page {
+      .container {
+        .container-content {
+          width: 60%;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 767px) {
+    .page {
+      .container {
+        .container-content {
+          width: 80%;
+        }
+      }
+    }
+  }
+}
