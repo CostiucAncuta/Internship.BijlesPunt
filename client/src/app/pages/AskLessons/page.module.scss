@@ -136,6 +136,12 @@
   }
 }
 
+.no-access {
+  color: #ac1b1b;
+  border-radius: 8px; /* Ajusta el valor para más o menos curvatura */
+  padding: 2px;
+}
+
 @media (min-width: 768px) and (max-width: 1024px) {
   .page {
     .container {

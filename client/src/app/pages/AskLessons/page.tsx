@@ -4,15 +4,72 @@ import { useState } from "react";
 import styles from "./page.module.scss";
 
 export default function AskLessons() {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
     subject: "",
     level: "",
     email: "",
-    phone: "",
+    phoneNumber: "",
     message: "",
   });
+
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+
+    if (!formData.firstName) {
+      newErrors.firstName = "Voornaam is verplicht.";
+    }
+    if (!formData.lastName) {
+      newErrors.lastName = "Naam is verplicht.";
+    }
+    if (!formData.subject) {
+      newErrors.subject = "U moet het vereiste onderwerp kiezen.";
+    }
+    if (!formData.level) {
+      newErrors.level = "Het niveau is verplicht.";
+    }
+    if (!formData.email) newErrors.email = "Email is verplicht.";
+
+    if (
+      formData.email &&
+      !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)
+    ) {
+      newErrors.email = "Ongeldig e-mailadres.";
+    }
+
+    if (formData.phoneNumber && !/^\+?\d{8,15}$/.test(formData.phoneNumber)) {
+      newErrors.phoneNumber =
+        "Het telefoonnummer moet tussen de 8 en 15 cijfers bevatten";
+    }
+    if (!formData.message) {
+      newErrors.message = "Bericht is verplicht.";
+    }
+
+    return newErrors;
+  };
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    let updatedValue = value;
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: updatedValue,
+    }));
+
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+      if (value.trim() !== "") {
+        delete newErrors[name];
+      }
+      return newErrors;
+    });
+  };
 
   return (
     <main className={styles.page}>
@@ -38,16 +95,24 @@ export default function AskLessons() {
                     type="text"
                     name="firstName"
                     placeholder="Voornaam student"
-                    required
+                    value={formData.firstName}
+                    onChange={handleInputChange}
                   />
+                  {errors.firstName && (
+                    <p className={styles["no-access"]}>{errors.firstName}</p>
+                  )}
                   <input
                     className={styles["form__name--input"]}
                     id="naam"
                     type="text"
                     name="lastName"
                     placeholder="Achternaam student"
-                    required
+                    value={formData.lastName}
+                    onChange={handleInputChange}
                   />
+                  {errors.lastName && (
+                    <p className={styles["no-access"]}>{errors.lastName}</p>
+                  )}
                 </div>
               </div>
               <label
@@ -65,8 +130,12 @@ export default function AskLessons() {
                 type="text"
                 name="reason"
                 placeholder="Wiskunde"
-                required
+                value={formData.subject}
+                onChange={handleInputChange}
               />
+              {errors.subject && (
+                <p className={styles["no-access"]}>{errors.subject}</p>
+              )}
               <label
                 htmlFor="level"
                 className={styles["container-content__form--label"]}
@@ -107,8 +176,12 @@ export default function AskLessons() {
                 id="email"
                 type="email"
                 name="email"
-                required
+                value={formData.email}
+                onChange={handleInputChange}
               />
+              {errors.email && (
+                <p className={styles["no-access"]}>{errors.email}</p>
+              )}
               <label
                 htmlFor="phone-number"
                 className={styles["container-content__form--label"]}
@@ -123,8 +196,12 @@ export default function AskLessons() {
                 id="phone-number"
                 type="tel"
                 name="phone-number"
-                required
+                value={formData.phoneNumber}
+                onChange={handleInputChange}
               />
+              {errors.phone && (
+                <p className={styles["no-access"]}>{errors.phoneNumber}</p>
+              )}
               <label
                 htmlFor="notities"
                 className={styles["container-content__form--label"]}
@@ -136,12 +213,17 @@ export default function AskLessons() {
                 id="notities"
                 placeholder="Uw bericht"
                 name="notes"
+                value={formData.message}
+                onChange={handleInputChange}
               ></textarea>
+              {errors.message && (
+                <p className={styles["no-access"]}>{errors.message}</p>
+              )}
             </div>
             <div className={styles["contact-page__button-wrapper"]}>
               <button
-                className={styles["contact-page____button"]}
                 type="submit"
+                className={styles["contact-page____button"]}
               >
                 Indienen
               </button>
