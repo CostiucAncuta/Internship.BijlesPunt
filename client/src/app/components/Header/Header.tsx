@@ -5,14 +5,26 @@ import styles from "./Header.module.scss";
 import Image from "next/image";
 import { FiMenu, FiX } from "react-icons/fi";
 import { useRouter } from "next/navigation";
+import jwt from "jsonwebtoken";
 
 export default function Header() {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [user, setUser] = useState<{ name: string | null } | null>(null);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
 
   const logo = "/images/logo_export.png";
+
   useEffect(() => {
+    const storedToken = sessionStorage.getItem("accessToken");
+    if (storedToken) {
+      const decoded = jwt.decode(storedToken) as jwt.JwtPayload;
+      if (decoded && decoded.name) {
+        setUser({ name: decoded.name });
+      }
+    }
+
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 768);
       if (window.innerWidth > 768) setMenuOpen(false);
@@ -25,7 +37,22 @@ export default function Header() {
   }, []);
 
   const handleLogIn = () => {
+    const accessToken = sessionStorage.getItem("accessToken");
+    if (accessToken) {
+      const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
+      if (decoded && decoded.name) {
+        setUser({ name: decoded.name });
+        setDropdownOpen(true);
+      }
+    }
     setMenuOpen(false);
+    router.push("/pages/LogIn");
+  };
+
+  const handleLogout = () => {
+    sessionStorage.removeItem("accessToken");
+    setUser(null);
+    setDropdownOpen(false);
     router.push("/pages/LogIn");
   };
 
@@ -42,6 +69,10 @@ export default function Header() {
   const handleForms = () => {
     setMenuOpen(false);
     router.push("/pages/adminPage");
+  };
+
+  const toggleDropdown = () => {
+    setDropdownOpen((prevState) => !prevState);
   };
 
   return (
@@ -102,22 +133,38 @@ export default function Header() {
         >
           Bijles Geven
         </a>
-        <a
-          href="#"
-          className={styles["header__link"]}
-        >
+        <a href="#" className={styles["header__link"]}>
           Zomerkampen
         </a>
-        <a
-          className={styles["header__link-login"]}
-          href="#"
-          onClick={(e) => {
-            e.preventDefault();
-            handleLogIn();
-          }}
-        >
-          Inloggen
-        </a>
+
+        {user ? (
+          <div className={styles["user-dropdown"]}>
+            <a
+              onClick={toggleDropdown}
+              className={styles["header__link-login"]}
+            >
+              {user.name} <span>▼</span>
+            </a>
+            {dropdownOpen && (
+              <div className={styles["dropdown-menu"]}>
+                <ul>
+                  <li onClick={handleLogout}>Uitloggen</li>
+                </ul>
+              </div>
+            )}
+          </div>
+        ) : (
+          <a
+            className={styles["header__link-login"]}
+            href="#"
+            onClick={(e) => {
+              e.preventDefault();
+              handleLogIn();
+            }}
+          >
+            Inloggen
+          </a>
+        )}
       </nav>
     </header>
   );

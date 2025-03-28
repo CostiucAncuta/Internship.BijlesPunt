@@ -715,7 +715,7 @@ export default function CoachRegistration() {
                     placeholder="bijv. Grotestraat"
                   />
                   {errors && errors.street && (
-                    <p sclassName={styles["no-access"]}>{errors.street}</p>
+                    <p className={styles["no-access"]}>{errors.street}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__house-flat"]}>

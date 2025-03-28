@@ -150,7 +150,11 @@ export default function CoachLijst() {
               <h2 className={styles["coach-details__heading"]}>
                 Coachgegevens
               </h2>
+
               <img src={bijlespunt} alt="" width={"200"} />
+              <h3 className={styles["coach-details__subheading"]}>
+                Persoonlijke Gegevens
+              </h3>
               <p className={styles["coach-details__category"]}>
                 <strong>Voornaam:</strong> {selectedCoach.firstName}
               </p>
@@ -170,6 +174,7 @@ export default function CoachLijst() {
                 <strong>Rijksregisternummer:</strong>{" "}
                 {selectedCoach.socialSecurityNumber}
               </p>
+              <h3 className={styles["coach-details__subheading"]}>Adres</h3>
               <p className={styles["coach-details__category"]}>
                 <strong>Postcode:</strong> {selectedCoach.postalCode}
               </p>
@@ -184,7 +189,8 @@ export default function CoachLijst() {
               </p>
               <p className={styles["coach-details__category"]}>
                 <strong>Vak & Onderwijsniveau:</strong>
-                <br />
+              </p>
+              <section className={styles["coach-details__category"]}>
                 <table className={styles["subjects-table"]}>
                   <thead>
                     <tr>
@@ -207,14 +213,14 @@ export default function CoachLijst() {
                     )}
                   </tbody>
                 </table>
-              </p>
-              {/*<h3 className={styles["coach-details__subheading"]}>Adres</h3>
+              </section>
+
               <p className={styles["coach-details__category"]}>
                 {selectedCoach.postalCode} {selectedCoach.city}
               </p>
               <p className={styles["coach-details__category"]}>
                 {selectedCoach.street} {selectedCoach.houseNumber}
-              </p> */}
+              </p>
               <div className={styles["coach-details__buttons"]}>
                 <button
                   className={styles["coach-details__close-button"]}
