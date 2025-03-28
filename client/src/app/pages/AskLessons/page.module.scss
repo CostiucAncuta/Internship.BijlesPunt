@@ -70,6 +70,15 @@
                 }
               }
             }
+            .form__name--errors {
+              display: flex;
+              flex-direction: row;
+              width: 100%;
+              gap: 6%;
+              .no-access {
+                width: 47%;
+              }
+            }
           }
           .container-content__form--label {
             font-weight: bold;
@@ -137,8 +146,8 @@
 }
 
 .no-access {
+  margin-top: 0;
   color: #ac1b1b;
-  border-radius: 8px; /* Ajusta el valor para más o menos curvatura */
   padding: 2px;
 }
 
