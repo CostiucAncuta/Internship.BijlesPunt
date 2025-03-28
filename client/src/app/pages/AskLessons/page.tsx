@@ -98,9 +98,6 @@ export default function AskLessons() {
                     value={formData.firstName}
                     onChange={handleInputChange}
                   />
-                  {errors.firstName && (
-                    <p className={styles["no-access"]}>{errors.firstName}</p>
-                  )}
                   <input
                     className={styles["form__name--input"]}
                     id="naam"
@@ -110,6 +107,9 @@ export default function AskLessons() {
                     value={formData.lastName}
                     onChange={handleInputChange}
                   />
+                  {errors.firstName && (
+                    <p className={styles["no-access"]}>{errors.firstName}</p>
+                  )}
                   {errors.lastName && (
                     <p className={styles["no-access"]}>{errors.lastName}</p>
                   )}
