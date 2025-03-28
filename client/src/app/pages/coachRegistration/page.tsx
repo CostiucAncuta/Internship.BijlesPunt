@@ -302,6 +302,65 @@ export default function CoachRegistration() {
     setBackendValidationFailed(false);
   };
 
+  const formatRijksregister = (value: string) => {
+    // Видаляємо всі нецифрові символи
+    let digitsOnly = value.replace(/\D/g, "");
+
+    // Обмежуємо довжину до 11 цифр
+    if (digitsOnly.length > 11) {
+      digitsOnly = digitsOnly.slice(0, 11);
+    }
+
+    // Форматуємо як YY.MM.DD-XXX.XX
+    let formatted = "";
+    if (digitsOnly.length > 0) formatted += digitsOnly.slice(0, 2);
+    if (digitsOnly.length > 2) formatted += "." + digitsOnly.slice(2, 4);
+    if (digitsOnly.length > 4) formatted += "." + digitsOnly.slice(4, 6);
+    if (digitsOnly.length > 6) formatted += "-" + digitsOnly.slice(6, 9);
+    if (digitsOnly.length > 9) formatted += "." + digitsOnly.slice(9, 11);
+
+    return formatted;
+  };
+
+  const validateRijksregister = (value: string) => {
+    const regex = /^\d{2}\.\d{2}\.\d{2}-\d{3}\.\d{2}$/;
+    if (!regex.test(value)) return "Ongeldig formaat (bijv. 96.07.15-721.13)";
+
+    const digitsOnly = value.replace(/\D/g, "");
+    const birthDate = `19${digitsOnly.slice(0, 2)}-${digitsOnly.slice(
+      2,
+      4
+    )}-${digitsOnly.slice(4, 6)}`;
+
+    if (isNaN(Date.parse(birthDate))) return "Ongeldige geboortedatum";
+
+    return "";
+  };
+
+  const handleNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const rawValue = e.target.value;
+    const cursorPosition = e.target.selectionStart || 0;
+
+    const digitsBeforeFormat = formData.socialSecurityNumber.replace(
+      /\D/g,
+      ""
+    ).length;
+    const formattedValue = formatRijksregister(rawValue);
+    const digitsAfterFormat = formattedValue.replace(/\D/g, "").length;
+
+    setFormData((prev) => ({ ...prev, socialSecurityNumber: formattedValue }));
+
+    const error = validateRijksregister(formattedValue);
+    setErrors((prev) => ({ ...prev, socialSecurityNumber: error }));
+
+    // Відновлення позиції курсора після додавання точок і дефісів
+    setTimeout(() => {
+      let newCursorPos =
+        cursorPosition + (digitsAfterFormat - digitsBeforeFormat);
+      e.target.setSelectionRange(newCursorPos, newCursorPos);
+    }, 0);
+  };
+
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBackendValidationFailed(false);
@@ -390,65 +449,6 @@ export default function CoachRegistration() {
         U heeft geen toegang tot deze pagina.
       </p>
     );
-
-  const formatRijksregister = (value: string) => {
-    // Видаляємо всі нецифрові символи
-    let digitsOnly = value.replace(/\D/g, "");
-
-    // Обмежуємо довжину до 11 цифр
-    if (digitsOnly.length > 11) {
-      digitsOnly = digitsOnly.slice(0, 11);
-    }
-
-    // Форматуємо як YY.MM.DD-XXX.XX
-    let formatted = "";
-    if (digitsOnly.length > 0) formatted += digitsOnly.slice(0, 2);
-    if (digitsOnly.length > 2) formatted += "." + digitsOnly.slice(2, 4);
-    if (digitsOnly.length > 4) formatted += "." + digitsOnly.slice(4, 6);
-    if (digitsOnly.length > 6) formatted += "-" + digitsOnly.slice(6, 9);
-    if (digitsOnly.length > 9) formatted += "." + digitsOnly.slice(9, 11);
-
-    return formatted;
-  };
-
-  const validateRijksregister = (value: string) => {
-    const regex = /^\d{2}\.\d{2}\.\d{2}-\d{3}\.\d{2}$/;
-    if (!regex.test(value)) return "Ongeldig formaat (bijv. 96.07.15-721.13)";
-
-    const digitsOnly = value.replace(/\D/g, "");
-    const birthDate = `19${digitsOnly.slice(0, 2)}-${digitsOnly.slice(
-      2,
-      4
-    )}-${digitsOnly.slice(4, 6)}`;
-
-    if (isNaN(Date.parse(birthDate))) return "Ongeldige geboortedatum";
-
-    return "";
-  };
-
-  const handleNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawValue = e.target.value;
-    const cursorPosition = e.target.selectionStart || 0;
-
-    const digitsBeforeFormat = formData.socialSecurityNumber.replace(
-      /\D/g,
-      ""
-    ).length;
-    const formattedValue = formatRijksregister(rawValue);
-    const digitsAfterFormat = formattedValue.replace(/\D/g, "").length;
-
-    setFormData((prev) => ({ ...prev, socialSecurityNumber: formattedValue }));
-
-    const error = validateRijksregister(formattedValue);
-    setErrors((prev) => ({ ...prev, socialSecurityNumber: error }));
-
-    // Відновлення позиції курсора після додавання точок і дефісів
-    setTimeout(() => {
-      let newCursorPos =
-        cursorPosition + (digitsAfterFormat - digitsBeforeFormat);
-      e.target.setSelectionRange(newCursorPos, newCursorPos);
-    }, 0);
-  };
 
   return (
     <main className={styles.page}>

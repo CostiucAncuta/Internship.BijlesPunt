@@ -1,6 +1,108 @@
+"use client";
+
+import { useState } from "react";
+import { submitLessonRequest } from "@/app/api/lessonRequest";
 import styles from "./page.module.scss";
 
 export default function AskLessons() {
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    subject: "",
+    level: "",
+    email: "",
+    phoneNumber: "",
+    message: "",
+  });
+
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+
+    if (!formData.firstName) {
+      newErrors.firstName = "Voornaam is verplicht.";
+    }
+    if (!formData.lastName) {
+      newErrors.lastName = "Naam is verplicht.";
+    }
+    if (!formData.subject) {
+      newErrors.subject = "U moet het vereiste onderwerp kiezen.";
+    }
+    if (!formData.level) {
+      newErrors.level = "Het niveau is verplicht.";
+    }
+    if (!formData.email) newErrors.email = "Email is verplicht.";
+
+    if (
+      formData.email &&
+      !/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)
+    ) {
+      newErrors.email = "Ongeldig e-mailadres.";
+    }
+
+    if (!formData.phoneNumber) {
+      newErrors.phoneNumber =
+        "Het telefoonnummer moet tussen de 8 en 15 cijfers bevatten";
+    }
+    if (!formData.message) {
+      newErrors.message = "Bericht is verplicht.";
+    }
+
+    return newErrors;
+  };
+
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    let updatedValue = value;
+
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: updatedValue,
+    }));
+
+    setErrors((prevErrors) => {
+      const newErrors = { ...prevErrors };
+      if (value.trim() !== "") {
+        delete newErrors[name];
+      }
+      return newErrors;
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    const newErrors = validate();
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    // setIsLoading(true);
+    try {
+      const result = await submitLessonRequest(formData);
+      console.log("Lesaanvraag succesvol verzonden:", result);
+      alert("Uw aanvraag is verzonden!");
+      // Очистити форму, якщо треба:
+      setFormData({
+        firstName: "",
+        lastName: "",
+        subject: "",
+        level: "",
+        email: "",
+        phoneNumber: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Verzendfout:", error);
+      alert("Er is iets misgegaan bij het verzenden.");
+    }
+  };
+
   return (
     <main className={styles.page}>
       <div className={styles.container}>
@@ -8,7 +110,7 @@ export default function AskLessons() {
           <h1 className={styles["container-content__heading"]}>
             Bijles aanvragen
           </h1>
-          <form className={styles.form}>
+          <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles["form__wrapper"]}>
               <div className={styles["form__name"]}>
                 <label
@@ -25,7 +127,8 @@ export default function AskLessons() {
                     type="text"
                     name="firstName"
                     placeholder="Voornaam student"
-                    required
+                    value={formData.firstName}
+                    onChange={handleInputChange}
                   />
                   <input
                     className={styles["form__name--input"]}
@@ -33,12 +136,21 @@ export default function AskLessons() {
                     type="text"
                     name="lastName"
                     placeholder="Achternaam student"
-                    required
+                    value={formData.lastName}
+                    onChange={handleInputChange}
                   />
+                </div>
+                <div className={styles["form__name--errors"]}>
+                  {errors.firstName && (
+                    <p className={styles["no-access"]}>{errors.firstName}</p>
+                  )}
+                  {errors.lastName && (
+                    <p className={styles["no-access"]}>{errors.lastName}</p>
+                  )}
                 </div>
               </div>
               <label
-                htmlFor="reason"
+                htmlFor="subject"
                 className={styles["container-content__form--label"]}
               >
                 Wat zoek je hulp voor?{" "}
@@ -48,12 +160,16 @@ export default function AskLessons() {
               </label>
               <input
                 className={styles["container-content__form--input"]}
-                id="reason"
+                id="subject"
                 type="text"
-                name="reason"
+                name="subject"
                 placeholder="Wiskunde"
-                required
+                value={formData.subject}
+                onChange={handleInputChange}
               />
+              {errors.subject && (
+                <p className={styles["no-access"]}>{errors.subject}</p>
+              )}
               <label
                 htmlFor="level"
                 className={styles["container-content__form--label"]}
@@ -62,7 +178,9 @@ export default function AskLessons() {
               </label>
               <select
                 id="level"
-                name="options"
+                name="level"
+                value={formData.level}
+                onChange={handleInputChange}
                 className={styles["container-content__form--input"]}
               >
                 <option value="lager">Lager</option>
@@ -80,8 +198,11 @@ export default function AskLessons() {
                 <option value="master">Hoger onderwijs: master</option>
                 <option value="andere">Andere</option>
               </select>
+              {errors.level && (
+                <p className={styles["no-access"]}>{errors.level}</p>
+              )}
               <label
-                htmlFor="voornaam"
+                htmlFor="email"
                 className={styles["container-content__form--label"]}
               >
                 Email van de contactpersoon{" "}
@@ -94,10 +215,14 @@ export default function AskLessons() {
                 id="email"
                 type="email"
                 name="email"
-                required
+                value={formData.email}
+                onChange={handleInputChange}
               />
+              {errors.email && (
+                <p className={styles["no-access"]}>{errors.email}</p>
+              )}
               <label
-                htmlFor="phone-number"
+                htmlFor="phoneNumber"
                 className={styles["container-content__form--label"]}
               >
                 Telefoonnummer{" "}
@@ -107,28 +232,37 @@ export default function AskLessons() {
               </label>
               <input
                 className={styles["container-content__form--input"]}
-                id="phone-number"
+                id="phoneNumber"
                 type="tel"
-                name="phone-number"
-                required
+                name="phoneNumber"
+                value={formData.phoneNumber}
+                onChange={handleInputChange}
               />
+              {errors.phoneNumber && (
+                <p className={styles["no-access"]}>{errors.phoneNumber}</p>
+              )}
               <label
-                htmlFor="notities"
+                htmlFor="message"
                 className={styles["container-content__form--label"]}
               >
                 Extra info
               </label>
               <textarea
                 className={styles["container-content__form--textarea"]}
-                id="notities"
+                id="message"
                 placeholder="Uw bericht"
-                name="notes"
+                name="message"
+                value={formData.message}
+                onChange={handleInputChange}
               ></textarea>
+              {errors.message && (
+                <p className={styles["no-access"]}>{errors.message}</p>
+              )}
             </div>
             <div className={styles["contact-page__button-wrapper"]}>
               <button
-                className={styles["contact-page____button"]}
                 type="submit"
+                className={styles["contact-page____button"]}
               >
                 Indienen
               </button>
