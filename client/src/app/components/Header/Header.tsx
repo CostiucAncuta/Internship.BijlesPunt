@@ -36,8 +36,8 @@ export default function Header() {
     window.addEventListener("storage", checkUser);
 
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-      if (window.innerWidth > 768) setMenuOpen(false);
+      setIsMobile(window.innerWidth <= 960);
+      if (window.innerWidth > 960) setMenuOpen(false);
     };
 
     handleResize();
@@ -94,6 +94,11 @@ export default function Header() {
   const handleAskLessons = () => {
     setMenuOpen(false);
     router.push("/pages/AskLessons");
+  };
+
+  const handleZomerkampen = () => {
+    setMenuOpen(false);
+    router.push("/pages/zomerkampen");
   };
 
   const handleForms = () => {
@@ -163,7 +168,14 @@ export default function Header() {
         >
           Bijles Geven
         </a>
-        <a href="#" className={styles["header__link"]}>
+        <a
+          href="#"
+          className={styles["header__link"]}
+          onClick={(e) => {
+            e.preventDefault();
+            handleZomerkampen();
+          }}
+        >
           Zomerkampen
         </a>
 
