@@ -34,6 +34,24 @@ export const createCoach = async (coachData: any) => {
   }
 };
 
+export const getCoaches = async (): Promise<any[] | null> => {
+  try {
+    const response = await fetch(`${API_URL}/coaches`, {
+      method: "GET",
+      credentials: "include"
+    })
+
+    if (!response.ok) {
+      throw new Error('Failed to fetch coaches data')
+    }
+    return await response.json();
+
+  } catch (error) {
+    console.log('Error fetching coaches data:', error);
+    return null;
+  }
+}
+
 export const searchCoaches = async (firstName: string) => {
   try {
     const response = await fetch(

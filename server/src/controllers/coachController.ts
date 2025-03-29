@@ -143,7 +143,12 @@ export const deleteCoach = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
 
-    // Delete related SubjectLevels first (Prisma will handle this automatically due to the relation)
+    await prisma.subjectLevel.deleteMany({
+      where: {
+        coachId: Number(id),
+      },
+    });
+
     await prisma.coach.delete({
       where: { id: Number(id) },
     });
