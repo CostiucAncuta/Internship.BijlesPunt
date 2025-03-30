@@ -69,6 +69,54 @@
   color: $blue-color;
 }
 
+.user-dropdown {
+  position: relative;
+  display: inline-block;
+
+  &:hover .dropdown-menu {
+    display: block;
+  }
+
+  .header__link-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+ 
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%; 
+    left: 20%;
+   
+    background: white;
+    box-shadow: 0px 10px 10px black;
+    border-radius: 5px;
+    padding: 10px;
+    z-index: 1000;
+    white-space: nowrap; 
+
+
+      a {
+        text-decoration: none;
+        color: $blue-color;
+        cursor: pointer;
+        padding: 20px;
+        display: block;
+        transition: transform 0.5s ease-in-out;
+        &:hover {
+          // background-color: $orange-color;
+          color: $orange-color;
+          border: 5px $blue-color;
+          border-radius: 5px;
+          transform: scale(1.2);
+        }
+      }
+    
+  }
+}
+
 @media (max-width: 960px) {
   .burger-button {
     display: block;
