@@ -64,6 +64,7 @@ export const createCoach = async (req: Request, res: Response) => {
     const user = req.user;
     console.log("Authenticated admin:", user);
     const coachData: CoachData = req.body;
+
     const birthDateFormatted = new Date(coachData.birthDate);
 
     // Encrypt and hash sensitive fields
