@@ -88,7 +88,7 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
         }
 
         const newAccessToken = generateToken({ id: decoded.id, name: decoded.name, email: decoded.email, role: decoded.role });
-        const newRefreshToken = generateRefreshToken({ id: user.id, name: decoded.name, email: user.email, role: user.role });
+        const newRefreshToken = generateRefreshToken({ id: user.id,  email: user.email, role: user.role });
 
         const hashedNewRefreshToken = await hashRefreshToken(newRefreshToken);
         await prisma.user.update({
@@ -110,28 +110,28 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
     }
 };
 
-// export const logout = async (req: Request, res: Response): Promise <void> => {
-//     const { refreshToken } = req.cookies;
+export const logout = async (req: Request, res: Response): Promise <void> => {
+    const { refreshToken } = req.cookies;
 
-//     if (!refreshToken) {
-//         res.status(204).send();
-//         return;
-//     }
+    if (!refreshToken) {
+        res.status(204).send();
+        return;
+    }
 
-//     try {
-//         await prisma.user.updateMany({
-//             where: { refreshToken },
-//             data: { refreshToken: null },
-//         });
+    try {
+        await prisma.user.updateMany({
+            where: { refreshToken },
+            data: { refreshToken: null },
+        });
 
-//         res.clearCookie('refreshToken', {
-//             httpOnly: true,
-//             secure: process.env.NODE_ENV === 'production',
-//             sameSite: 'strict',
-//         });
-//         res.status(200).json({ ok: true, message: "Uitgelogd!" });
-//     } catch (error) {
-//         console.error("Error trying to log in: ", error);
-//         res.status(500).json({ ok: false, message: "Fout bij het uitloggen." });
-//     }
-// };
+        res.clearCookie('refreshToken', {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'strict',
+        });
+        res.status(200).json({ ok: true, message: "Uitgelogd!" });
+    } catch (error) {
+        console.error("Error trying to log in: ", error);
+        res.status(500).json({ ok: false, message: "Fout bij het uitloggen." });
+    }
+};
