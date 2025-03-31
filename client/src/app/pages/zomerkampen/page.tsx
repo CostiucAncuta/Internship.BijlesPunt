@@ -219,40 +219,42 @@ export default function Zomerkampen() {
                           />
                         </div>
 
-                        <div className={styles["registration-form__field"]}>
-                          <label
-                            className={styles["registration-form__label"]}
-                            htmlFor="huisnummer"
-                          >
-                            Huisnummer
-                          </label>
-                          <input
-                            className={styles["registration-form__input"]}
-                            id="huisnummer"
-                            type="text"
-                            placeholder="bijv. 31"
-                            name="houseNumber"
-                            value={formData.houseNumber}
-                            onChange={handleInputChange}
-                          />
-                        </div>
+                        <div className={styles["house-number-bus-container"]}>
+                          <div className={styles["registration-form__field"]}>
+                            <label
+                              className={styles["registration-form__label"]}
+                              htmlFor="huisnummer"
+                            >
+                              Huisnummer
+                            </label>
+                            <input
+                              className={styles["registration-form__input"]}
+                              id="huisnummer"
+                              type="text"
+                              placeholder="bijv. 31"
+                              name="houseNumber"
+                              value={formData.houseNumber}
+                              onChange={handleInputChange}
+                            />
+                          </div>
 
-                        <div className={styles["registration-form__field"]}>
-                          <label
-                            className={styles["registration-form__label"]}
-                            htmlFor="bus"
-                          >
-                            Bus
-                          </label>
-                          <input
-                            className={styles["registration-form__input"]}
-                            id="bus"
-                            type="text"
-                            placeholder="bijv. C24"
-                            name="bus"
-                            value={formData.bus}
-                            onChange={handleInputChange}
-                          />
+                          <div className={styles["registration-form__field"]}>
+                            <label
+                              className={styles["registration-form__label"]}
+                              htmlFor="bus"
+                            >
+                              Bus
+                            </label>
+                            <input
+                              className={styles["registration-form__input"]}
+                              id="bus"
+                              type="text"
+                              placeholder="bijv. C24"
+                              name="bus"
+                              value={formData.bus}
+                              onChange={handleInputChange}
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
