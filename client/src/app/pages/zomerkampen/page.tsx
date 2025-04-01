@@ -5,6 +5,7 @@ import styles from "./page.module.scss";
 
 export default function Zomerkampen() {
   const [formData, setFormData] = useState({
+    selectedPeriod: "",
     firstName: "",
     lastName: "",
     OuderFirstName: "",
@@ -34,6 +35,13 @@ export default function Zomerkampen() {
     }));
   };
 
+  const handlePeriodChange = (period: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      selectedPeriod: period,
+    }));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     console.log("Submitting data:", formData);
@@ -47,6 +55,37 @@ export default function Zomerkampen() {
           <h2 className={styles["registration-form__heading"]}>
             Verkenningskamp voor jonge makers
           </h2>
+          <div className={styles["period-selection"]}>
+            <p className={styles["period-selection__label"]}>
+              Selecteer periode
+            </p>
+            <div className={styles["period-selection__options"]}>
+              <label className={styles["period-option"]}>
+                <input
+                  type="radio"
+                  name="period"
+                  value="01/07/2025-04/07/2025"
+                  checked={formData.selectedPeriod === "01/07/2025-04/07/2025"}
+                  onChange={(e) => handlePeriodChange(e.target.value)}
+                />
+                <span className={styles["period-text"]}>
+                  01/07/2025 - 04/07/2025 (156 €)
+                </span>
+              </label>
+              <label className={styles["period-option"]}>
+                <input
+                  type="radio"
+                  name="period"
+                  value="07/07/2025-11/07/2025"
+                  checked={formData.selectedPeriod === "07/07/2025-11/07/2025"}
+                  onChange={(e) => handlePeriodChange(e.target.value)}
+                />
+                <span className={styles["period-text"]}>
+                  07/07/2025 - 11/07/2025 (195 €)
+                </span>
+              </label>
+            </div>
+          </div>
           <form className={styles.form} onSubmit={handleSubmit}>
             <div className={styles["form__wrapper"]}>
               <div className={styles["form__name"]}>
@@ -262,7 +301,7 @@ export default function Zomerkampen() {
                 </div>
 
                 <div className={styles.form__checkboxes}>
-                  <p>Voor- en naopvang</p>
+                  <p>Voor- en naopvang*</p>
                   <div className={styles["checkbox-group"]}>
                     <label>
                       <input
@@ -285,7 +324,7 @@ export default function Zomerkampen() {
                       Kind ophalen na 16:00
                     </label>
                     <p>
-                      Vink aan wanneer u minstens éénmaal gebruik wil maken van
+                      *Vink aan wanneer u minstens éénmaal gebruik wil maken van
                       voor- en / of naopvang.
                     </p>
                   </div>
@@ -304,10 +343,14 @@ export default function Zomerkampen() {
                 </div>
               </div>
             </div>
-
-            <button type="submit" className={styles.form__submit}>
-              Indienen
-            </button>
+            <div className={styles["registration-form__button-wrapper"]}>
+              <button
+                className={styles["registration-form__button"]}
+                type="submit"
+              >
+                Indienen
+              </button>
+            </div>
           </form>
         </div>
       </div>

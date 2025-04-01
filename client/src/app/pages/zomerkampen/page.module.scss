@@ -14,6 +14,8 @@
 .page {
   display: flex;
   justify-content: center;
+  align-items: center;
+  margin-bottom: 60px;
   height: 100%;
 
   .container {
@@ -29,10 +31,64 @@
     animation: fadeInUp 1s ease-out forwards;
     animation-delay: 0.3s;
     .container-content {
-      width: 40%;
+      width: 60%;
+      margin-bottom: 60px;
       .container-content__heading {
         font-family: "Staatliches", sans-serif;
         font-size: 40px;
+      }
+
+      .period-selection {
+        margin: 20px 0 30px;
+
+        &_label {
+          font-weight: bold;
+          margin-bottom: 10px;
+        }
+        &_options {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+      }
+      .period-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+
+        input[type="radio"] {
+          appearance: none;
+          -webkit-appearance: none;
+          width: 20px;
+          height: 20px;
+          border: 2px solid #3c4858;
+          border-radius: 50%;
+          outline: none;
+          cursor: pointer;
+          position: relative;
+
+          &:checked {
+            border-color: $orange-color;
+
+            &:after {
+              content: "";
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+              width: 12px;
+              height: 12px;
+              background-color: $orange-color;
+              border-radius: 50%;
+            }
+          }
+        }
+
+        .period-text {
+          font-family: "Cuprum", sans-serif;
+          font-size: 16px;
+        }
       }
       .form {
         width: 100%;
@@ -133,23 +189,24 @@
               border-bottom: 2px solid #ff9900;
             }
           }
-
-          .form__submit {
-            margin-top: 20px;
-            padding: 10px 24px;
-            background-color: #ff9900;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-family: "Cuprum", sans-serif;
-            font-size: 16px;
-            cursor: pointer;
-            text-transform: uppercase;
-            float: right;
-
-            &:hover {
-              background-color: darken(#ff9900, 10%);
-            }
+        }
+      }
+      .registration-form__button-wrapper {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-top: 30px;
+        .registration-form__button {
+          color: #f9f9f9;
+          background-color: $orange-color;
+          border: none;
+          padding: 12px 80px;
+          font-family: "Cuprum", sans-serif;
+          font-size: 20px;
+          cursor: pointer;
+          border-radius: 10px;
+          &:hover {
+            background-color: darken($orange-color, 10%);
           }
         }
       }
@@ -240,44 +297,11 @@
   }
 }
 
-@media (min-width: 1025px) {
-  .container {
-    .container-content {
-      width: 60%;
-
-      .registration-form__address {
-        .registration-form__field:nth-child(1),
-        .registration-form__field:nth-child(2) {
-          flex: 0 0 calc(50% - 40px); // Fixed width with gap consideration
-        }
-
-        .street-row {
-          align-items: flex-start;
-
-          .registration-form__field:nth-child(1) {
-            flex: 2;
-          }
-
-          .house-number-bus-container {
-            flex: 1;
-            display: flex;
-            gap: 20px;
-
-            .registration-form__field {
-              flex: 1;
-            }
-          }
-        }
-      }
-    }
-  }
-}
-
 @media (max-width: 1024px) {
   .container {
     .container-content {
       width: 80%;
-      padding: 0 20px;
+      padding: 0 10%;
 
       .registration-form__address {
         flex-direction: column;
