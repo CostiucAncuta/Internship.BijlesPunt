@@ -18,6 +18,15 @@ export default function Footer() {
     router.push("/pages/Privacy");
   };
 
+  const handleZomerkampen = () => {
+    router.push("/pages/zomerkampen");
+  };
+
+  const handleMailtoClick = (e: any) => {
+    e.preventDefault();
+    window.open("mailto:info@bijlespunt.be", "_blank");
+  };
+
   return (
     <footer className={styles.footer}>
       <div className={styles["footer__top"]}>
@@ -26,7 +35,10 @@ export default function Footer() {
           <p className={styles["footer__top-text"]}>BE0700384738</p>
         </div>
         <div className={styles["footer__top-link"]}>
-          <a href="#" className={styles["footer__top-link--info"]}>
+          <a
+            onClick={handleMailtoClick}
+            className={styles["footer__top-link--info"]}
+          >
             info@bijlespunt.be
           </a>
         </div>
@@ -71,7 +83,14 @@ export default function Footer() {
           >
             Privacybeleid
           </a>
-          <a href="#" className={styles["footer__link"]}>
+          <a
+            href="#"
+            className={styles["footer__link"]}
+            onClick={(e) => {
+              e.preventDefault();
+              handleZomerkampen();
+            }}
+          >
             Zomerkampen
           </a>
         </div>
