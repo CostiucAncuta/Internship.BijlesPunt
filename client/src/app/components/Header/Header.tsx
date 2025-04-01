@@ -6,6 +6,7 @@ import Image from "next/image";
 import { FiMenu, FiX } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import jwt from "jsonwebtoken";
+import { logout } from "@/app/api/auth";
 
 export default function Header() {
   const router = useRouter();
@@ -66,23 +67,21 @@ export default function Header() {
   }, []);
 
   const handleLogIn = () => {
-    // const accessToken = sessionStorage.getItem("accessToken");
-    // if (accessToken) {
-    //   const decoded = jwt.decode(accessToken) as jwt.JwtPayload;
-    //   if (decoded && decoded.name) {
-    //     setUser({ name: decoded.name });
-    //     setDropdownOpen(true);
-    //     return;
-    //   }
-    // }
-    // setMenuOpen(false);
+    setMenuOpen(false);
     router.push("/pages/LogIn");
   };
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     sessionStorage.removeItem("accessToken");
     setUser(null);
-    // setDropdownOpen(false);
+
+    try {
+      const result = await logout();
+
+      console.log("Logged out:", result);
+    } catch (error) {
+      console.error("imposivol");
+    }
     router.push("/pages/LogIn");
   };
 
@@ -105,10 +104,6 @@ export default function Header() {
     setMenuOpen(false);
     router.push("/pages/adminPage");
   };
-
-  // const toggleDropdown = () => {
-  //   setDropdownOpen((prevState) => !prevState);
-  // };
 
   return (
     <header className={styles.header}>
@@ -181,9 +176,7 @@ export default function Header() {
 
         {user ? (
           <div className={styles["user-dropdown"]}>
-            <a className={styles["header__link-login"]}>
-              {user.name} <span>☰</span>
-            </a>
+            <a className={styles["header__link-login"]}>{user.name}</a>
             <div className={styles["dropdown-menu"]}>
               <div className={styles["dropdown-menu-options"]}>
                 {user.role === "ADMIN" ? (

@@ -1,6 +1,13 @@
+"use client";
+
 import styles from "./page.module.scss";
 
 export default function GiveLessons() {
+  const handleMailtoClick = (e: any) => {
+    e.preventDefault();
+    window.open("mailto:info@bijlespunt.be", "_blank");
+  };
+
   return (
     <main className={styles.page}>
       <div className={styles["modal-window"]}>
@@ -11,7 +18,10 @@ export default function GiveLessons() {
             BijlesPunt deelplatform brengen we coaches en studenten in contact
             met elkaar. Meer weten of zin in een vrijblijvend gesprek? Laat het
             ons weten via{" "}
-            <a href="#" className={styles["modal-window__link"]}>
+            <a
+              className={styles["modal-window__link"]}
+              onClick={handleMailtoClick}
+            >
               info@bijlespunt.be
             </a>
             .

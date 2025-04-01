@@ -60,3 +60,25 @@ export const refreshAccessToken = async () => {
     return null;
   }
 };
+
+export const logout = async () => {
+  try {
+    const response = await fetch(`${API_URL}/auth/logout`, {
+      method: "POST",
+      credentials: "include",
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      console.log(data.message, "Logged out!");
+      return { ok: true, message: data.message };
+    } else {
+      console.error(data.message);
+      return { ok: false, message: data.message };
+    }
+  } catch (error) {
+    console.error("Error logging out.");
+    return { ok: false, message: "Error logging out." };
+  }
+};
