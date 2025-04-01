@@ -475,7 +475,7 @@ export default function CoachRegistration() {
                 placeholder="Voornaam van de coach"
               />
               {errors && errors.firstName && (
-                <p style={{ color: "red" }}>{errors.firstName}</p>
+                <p className={styles["no-access"]}>{errors.firstName}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -495,7 +495,7 @@ export default function CoachRegistration() {
                 placeholder="Naam van de coach"
               />
               {errors && errors.lastName && (
-                <p style={{ color: "red" }}>{errors.lastName}</p>
+                <p className={styles["no-access"]}>{errors.lastName}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -517,7 +517,7 @@ export default function CoachRegistration() {
                 onChange={handleInputChange}
               />
               {errors && errors.birthDate && (
-                <p style={{ color: "red" }}>{errors.birthDate}</p>
+                <p className={styles["no-access"]}>{errors.birthDate}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -537,7 +537,9 @@ export default function CoachRegistration() {
                 placeholder="Vul het rijksregisternummer in"
               />
               {errors && errors.socialSecurityNumber && (
-                <p style={{ color: "red" }}>{errors.socialSecurityNumber}</p>
+                <p className={styles["no-access"]}>
+                  {errors.socialSecurityNumber}
+                </p>
               )}
             </div>
             <div className={styles["registration-form__textarea"]}>
@@ -637,10 +639,11 @@ export default function CoachRegistration() {
               </div>
               {errors && errors.duplicateSubject && (
                 <p
+                  className={styles["no-access"]}
                   style={{
-                    color: "red",
                     marginLeft: "40px",
                     marginTop: "10px",
+                    marginRight: "40px",
                   }}
                 >
                   {errors.duplicateSubject}
@@ -648,10 +651,11 @@ export default function CoachRegistration() {
               )}
               {errors && errors.subjects && (
                 <p
+                  className={styles["no-access"]}
                   style={{
-                    color: "red",
                     marginLeft: "40px",
                     marginTop: "10px",
+                    marginRight: "40px",
                   }}
                 >
                   {errors.subjects}
@@ -679,7 +683,7 @@ export default function CoachRegistration() {
                     placeholder="Uw email"
                   />
                   {errors && errors.email && (
-                    <p style={{ color: "red" }}>{errors.email}</p>
+                    <p className={styles["no-access"]}>{errors.email}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -703,10 +707,11 @@ export default function CoachRegistration() {
                 </div>
                 {errors && errors.contact && (
                   <p
+                    className={styles["no-access"]}
                     style={{
-                      color: "red",
                       marginLeft: "40px",
                       marginTop: "10px",
+                      marginRight: "40px",
                     }}
                   >
                     {errors.contact}
@@ -732,7 +737,7 @@ export default function CoachRegistration() {
                     placeholder="Postcode"
                   />
                   {errors && errors.postalCode && (
-                    <p style={{ color: "red" }}>{errors.postalCode}</p>
+                    <p className={styles["no-access"]}>{errors.postalCode}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -752,7 +757,7 @@ export default function CoachRegistration() {
                     placeholder="bijv. Brussel"
                   />
                   {errors && errors.city && (
-                    <p style={{ color: "red" }}>{errors.city}</p>
+                    <p className={styles["no-access"]}>{errors.city}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -772,9 +777,7 @@ export default function CoachRegistration() {
                     placeholder="bijv. Grotestraat"
                   />
                   {errors && errors.street && (
-
                     <p className={styles["no-access"]}>{errors.street}</p>
-
                   )}
                 </div>
                 <div className={styles["registration-form__house-flat"]}>
@@ -795,7 +798,9 @@ export default function CoachRegistration() {
                       placeholder="bijv. 31"
                     />
                     {errors && errors.houseNumber && (
-                      <p style={{ color: "red" }}>{errors.houseNumber}</p>
+                      <p className={styles["no-access"]}>
+                        {errors.houseNumber}
+                      </p>
                     )}
                   </div>
                   <div className={styles["registration-form__field"]}>
