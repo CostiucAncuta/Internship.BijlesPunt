@@ -52,13 +52,146 @@ export default function Zomerkampen() {
       <div className={styles.container}>
         <div className={styles["container-content"]}>
           <h1 className={styles["container-content__heading"]}>Zomerkampen</h1>
+          <div className={styles["camp-description"]}>
+            <p className={styles["camp-description__main"]}>
+              Heeft jouw zoon of dochter een onuitputtelijke experimenteer- en
+              maakdrang? Dan is dit zomerkamp de perfecte oplossing!
+            </p>
+
+            <div className={styles["camp-description__columns"]}>
+              <div className={styles["description-column"]}>
+                <h3>Wat gaan we doen?</h3>
+                <p>
+                  De kinderen worden meegenomen in de wereld van de
+                  maaktechnologie. Op maat van hun leeftijd, gaan we aan de slag
+                  met 3D tekenen, scannen en printen, elektriciteit,
+                  programmeren, snijplotten enz.
+                </p>
+                <p>
+                  Dit verkenningskamp is ideaal om te proeven van een aantal
+                  maakconcepten, met als belangrijkste doel de deelnemers te
+                  inspireren.
+                </p>
+                <p>
+                  Tijdens dit creatieve kamp komen, naast de hardere
+                  STEM-wetenschappen, belangrijke zachte vaardigheden aan bod.
+                </p>
+                <p>
+                  Kinderen leren samen te werken, elkaar te helpen, ideeën te
+                  presenteren en rekening te houden met elkaars interesses en
+                  talenten.
+                </p>
+                <p>
+                  Kortom, dit kamp biedt een ideale basis voor toekomstige
+                  wetenschappers en ondernemers!
+                </p>
+              </div>
+
+              <div className={styles["description-column"]}>
+                <h3>Dagplanning</h3>
+                <div className={styles["schedule"]}>
+                  <div className={styles["schedule-item"]}>
+                    <span>08h00 - 09h00</span>
+                    <span>vooropvang (*)</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>09h00 - 09h30</span>
+                    <span>onthaal</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>09h30 - 10h30</span>
+                    <span>leren van een nieuwe concept</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>10h30 - 10h50</span>
+                    <span>snackpauze</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>10h50 - 12h00</span>
+                    <span>experimenteren nieuwe concept</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>12h00 - 13h00</span>
+                    <span>middagpauze</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>13h00 - 14h40</span>
+                    <span>werken aan dagproject</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>14h40 - 15h00</span>
+                    <span>snackpauze</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>15h00 - 15h40</span>
+                    <span>afwerken dagproject</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>15h40 - 16h00</span>
+                    <span>afsluiten dag</span>
+                  </div>
+                  <div className={styles["schedule-item"]}>
+                    <span>16h00 - 18h00</span>
+                    <span>naopvang (*)</span>
+                  </div>
+                </div>
+                <p className={styles["schedule-note"]}>
+                  (*) er zijn geen activiteiten voorzien tijdens voor- en
+                  naopvang
+                </p>
+              </div>
+
+              <div className={styles["description-column"]}>
+                <h3>Praktisch</h3>
+                <div className={styles["practical-info"]}>
+                  <div className={styles["practical-info__column"]}>
+                    <div className={styles["info-item"]}>
+                      <strong>Data</strong>
+                      <div className={styles["info-content"]}>
+                        <p>di 1 juli 2025 - vr 4 juli 2025</p>
+                        <p>ma 7 juli 2025 - vr 11 juli 2025</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={styles["info-item"]}>
+                    <strong>Uren</strong>
+                    <div className={styles["info-content"]}>
+                      <p>9h - 16h</p>
+                      <p>vooropvang vanaf 8h</p>
+                      <p>naopvang tot 18h</p>
+                    </div>
+                  </div>
+                  <div className={styles["info-item"]}>
+                    <strong>Locatie</strong>
+                    <div className={styles["info-content"]}>
+                      <p>Bredabaan 364</p>
+                      <p>2930 Brasschaat</p>
+                    </div>
+                  </div>
+                  <div className={styles["info-item"]}>
+                    <strong>Leeftijd</strong>
+                    <div className={styles["info-content"]}>
+                      <p>10 tot 14 jaar</p>
+                    </div>
+                  </div>
+                  <div className={styles["info-item"]}>
+                    <strong>Prijs</strong>
+                    <div className={styles["info-content"]}>
+                      <p>156 € (4 dagen)</p>
+                      <p>195 € (5 dagen)</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
           <h2 className={styles["registration-form__heading"]}>
-            Verkenningskamp voor jonge makers
+            <strong>Inschrijven</strong>
           </h2>
           <div className={styles["period-selection"]}>
-            <p className={styles["period-selection__label"]}>
+            <h3 className={styles["period-selection__label"]}>
               Selecteer periode
-            </p>
+            </h3>
             <div className={styles["period-selection__options"]}>
               <label className={styles["period-option"]}>
                 <input
@@ -301,7 +434,7 @@ export default function Zomerkampen() {
                 </div>
 
                 <div className={styles.form__checkboxes}>
-                  <p>Voor- en naopvang*</p>
+                  <p>Voor- en naopvang</p>
                   <div className={styles["checkbox-group"]}>
                     <label>
                       <input
