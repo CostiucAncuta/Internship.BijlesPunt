@@ -17,6 +17,9 @@ export default function Footer() {
   const handlePrivacy = () => {
     router.push("/pages/Privacy");
   };
+  const summerCamps = () => {
+    router.push("/pages/summerCamps");
+  };
 
   return (
     <footer className={styles.footer}>
@@ -71,7 +74,14 @@ export default function Footer() {
           >
             Privacybeleid
           </a>
-          <a href="#" className={styles["footer__link"]}>
+          <a
+            href="#"
+            className={styles["footer__link"]}
+            onClick={(e) => {
+              e.preventDefault();
+              summerCamps();
+            }}
+          >
             Zomerkampen
           </a>
         </div>

@@ -59,7 +59,9 @@ export default function Zomerkampen() {
             </p>
 
             <div className={styles["camp-description__columns"]}>
-              <div className={styles["description-column"]}>
+              <div
+                className={`${styles["description-column"]} ${styles["what-we-do"]}`}
+              >
                 <h3>Wat gaan we doen?</h3>
                 <p>
                   De kinderen worden meegenomen in de wereld van de
@@ -86,99 +88,100 @@ export default function Zomerkampen() {
                   wetenschappers en ondernemers!
                 </p>
               </div>
-
-              <div className={styles["description-column"]}>
-                <h3>Dagplanning</h3>
-                <div className={styles["schedule"]}>
-                  <div className={styles["schedule-item"]}>
-                    <span>08h00 - 09h00</span>
-                    <span>vooropvang (*)</span>
+              <div className={styles["bottom-columns"]}>
+                <div className={styles["description-column"]}>
+                  <h3>Dagplanning</h3>
+                  <div className={styles["schedule"]}>
+                    <div className={styles["schedule-item"]}>
+                      <span>08h00 - 09h00</span>
+                      <span>vooropvang (*)</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>09h00 - 09h30</span>
+                      <span>onthaal</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>09h30 - 10h30</span>
+                      <span>leren van een nieuwe concept</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>10h30 - 10h50</span>
+                      <span>snackpauze</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>10h50 - 12h00</span>
+                      <span>experimenteren nieuwe concept</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>12h00 - 13h00</span>
+                      <span>middagpauze</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>13h00 - 14h40</span>
+                      <span>werken aan dagproject</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>14h40 - 15h00</span>
+                      <span>snackpauze</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>15h00 - 15h40</span>
+                      <span>afwerken dagproject</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>15h40 - 16h00</span>
+                      <span>afsluiten dag</span>
+                    </div>
+                    <div className={styles["schedule-item"]}>
+                      <span>16h00 - 18h00</span>
+                      <span>naopvang (*)</span>
+                    </div>
                   </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>09h00 - 09h30</span>
-                    <span>onthaal</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>09h30 - 10h30</span>
-                    <span>leren van een nieuwe concept</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>10h30 - 10h50</span>
-                    <span>snackpauze</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>10h50 - 12h00</span>
-                    <span>experimenteren nieuwe concept</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>12h00 - 13h00</span>
-                    <span>middagpauze</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>13h00 - 14h40</span>
-                    <span>werken aan dagproject</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>14h40 - 15h00</span>
-                    <span>snackpauze</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>15h00 - 15h40</span>
-                    <span>afwerken dagproject</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>15h40 - 16h00</span>
-                    <span>afsluiten dag</span>
-                  </div>
-                  <div className={styles["schedule-item"]}>
-                    <span>16h00 - 18h00</span>
-                    <span>naopvang (*)</span>
-                  </div>
+                  <p className={styles["schedule-note"]}>
+                    (*) er zijn geen activiteiten voorzien tijdens voor- en
+                    naopvang
+                  </p>
                 </div>
-                <p className={styles["schedule-note"]}>
-                  (*) er zijn geen activiteiten voorzien tijdens voor- en
-                  naopvang
-                </p>
-              </div>
 
-              <div className={styles["description-column"]}>
-                <h3>Praktisch</h3>
-                <div className={styles["practical-info"]}>
-                  <div className={styles["practical-info__column"]}>
-                    <div className={styles["info-item"]}>
-                      <strong>Data</strong>
-                      <div className={styles["info-content"]}>
-                        <p>di 1 juli 2025 - vr 4 juli 2025</p>
-                        <p>ma 7 juli 2025 - vr 11 juli 2025</p>
+                <div className={styles["description-column"]}>
+                  <h3>Praktisch</h3>
+                  <div className={styles["practical-info"]}>
+                    <div className={styles["practical-info__column"]}>
+                      <div className={styles["info-item"]}>
+                        <strong>Data</strong>
+                        <div className={styles["info-content"]}>
+                          <p>di 1 juli 2025 - vr 4 juli 2025</p>
+                          <p>ma 7 juli 2025 - vr 11 juli 2025</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                  <div className={styles["info-item"]}>
-                    <strong>Uren</strong>
-                    <div className={styles["info-content"]}>
-                      <p>9h - 16h</p>
-                      <p>vooropvang vanaf 8h</p>
-                      <p>naopvang tot 18h</p>
+                    <div className={styles["info-item"]}>
+                      <strong>Uren</strong>
+                      <div className={styles["info-content"]}>
+                        <p>9h - 16h</p>
+                        <p>vooropvang vanaf 8h</p>
+                        <p>naopvang tot 18h</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className={styles["info-item"]}>
-                    <strong>Locatie</strong>
-                    <div className={styles["info-content"]}>
-                      <p>Bredabaan 364</p>
-                      <p>2930 Brasschaat</p>
+                    <div className={styles["info-item"]}>
+                      <strong>Locatie</strong>
+                      <div className={styles["info-content"]}>
+                        <p>Bredabaan 364</p>
+                        <p>2930 Brasschaat</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className={styles["info-item"]}>
-                    <strong>Leeftijd</strong>
-                    <div className={styles["info-content"]}>
-                      <p>10 tot 14 jaar</p>
+                    <div className={styles["info-item"]}>
+                      <strong>Leeftijd</strong>
+                      <div className={styles["info-content"]}>
+                        <p>10 tot 14 jaar</p>
+                      </div>
                     </div>
-                  </div>
-                  <div className={styles["info-item"]}>
-                    <strong>Prijs</strong>
-                    <div className={styles["info-content"]}>
-                      <p>156 € (4 dagen)</p>
-                      <p>195 € (5 dagen)</p>
+                    <div className={styles["info-item"]}>
+                      <strong>Prijs</strong>
+                      <div className={styles["info-content"]}>
+                        <p>156 € (4 dagen)</p>
+                        <p>195 € (5 dagen)</p>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -258,7 +261,7 @@ export default function Zomerkampen() {
                   <h3 className={styles["registration-form__subheading"]}>
                     Contactgegevens
                   </h3>
-                  <div className={styles["registration-form__contact-details"]}>
+                  <div className={styles["registration-form__contacts"]}>
                     <div className={styles["form__name"]}>
                       <label
                         htmlFor="ouderVoornaam"
@@ -331,11 +334,13 @@ export default function Zomerkampen() {
                         />
                       </div>
                     </div>
+                  </div>
 
-                    <h3 className={styles["registration-form__subheading"]}>
-                      Adres
-                    </h3>
-                    <div className={styles["registration-form__address"]}>
+                  <h3 className={styles["registration-form__subheading"]}>
+                    Adres
+                  </h3>
+                  <div className={styles["registration-form__address"]}>
+                    <div className={styles["postcode-gemeente-row"]}>
                       <div className={styles["registration-form__field"]}>
                         <label
                           className={styles["registration-form__label"]}
@@ -371,62 +376,62 @@ export default function Zomerkampen() {
                           placeholder="bijv. Brussel"
                         />
                       </div>
+                    </div>
 
-                      <div className={styles["street-row"]}>
+                    <div className={styles["street-row"]}>
+                      <div className={styles["registration-form__field"]}>
+                        <label
+                          className={styles["registration-form__label"]}
+                          htmlFor="straat"
+                        >
+                          Straat
+                        </label>
+                        <input
+                          className={styles["registration-form__input"]}
+                          id="straat"
+                          type="text"
+                          name="street"
+                          value={formData.street}
+                          onChange={handleInputChange}
+                          placeholder="bijv. Grotestraat"
+                        />
+                      </div>
+
+                      <div className={styles["house-number-bus-container"]}>
                         <div className={styles["registration-form__field"]}>
                           <label
                             className={styles["registration-form__label"]}
-                            htmlFor="straat"
+                            htmlFor="huisnummer"
                           >
-                            Straat
+                            Huisnummer
                           </label>
                           <input
                             className={styles["registration-form__input"]}
-                            id="straat"
+                            id="huisnummer"
                             type="text"
-                            name="street"
-                            value={formData.street}
+                            placeholder="bijv. 31"
+                            name="houseNumber"
+                            value={formData.houseNumber}
                             onChange={handleInputChange}
-                            placeholder="bijv. Grotestraat"
                           />
                         </div>
 
-                        <div className={styles["house-number-bus-container"]}>
-                          <div className={styles["registration-form__field"]}>
-                            <label
-                              className={styles["registration-form__label"]}
-                              htmlFor="huisnummer"
-                            >
-                              Huisnummer
-                            </label>
-                            <input
-                              className={styles["registration-form__input"]}
-                              id="huisnummer"
-                              type="text"
-                              placeholder="bijv. 31"
-                              name="houseNumber"
-                              value={formData.houseNumber}
-                              onChange={handleInputChange}
-                            />
-                          </div>
-
-                          <div className={styles["registration-form__field"]}>
-                            <label
-                              className={styles["registration-form__label"]}
-                              htmlFor="bus"
-                            >
-                              Bus
-                            </label>
-                            <input
-                              className={styles["registration-form__input"]}
-                              id="bus"
-                              type="text"
-                              placeholder="bijv. C24"
-                              name="bus"
-                              value={formData.bus}
-                              onChange={handleInputChange}
-                            />
-                          </div>
+                        <div className={styles["registration-form__field"]}>
+                          <label
+                            className={styles["registration-form__label"]}
+                            htmlFor="bus"
+                          >
+                            Bus
+                          </label>
+                          <input
+                            className={styles["registration-form__input"]}
+                            id="bus"
+                            type="text"
+                            placeholder="bijv. C24"
+                            name="bus"
+                            value={formData.bus}
+                            onChange={handleInputChange}
+                          />
                         </div>
                       </div>
                     </div>
