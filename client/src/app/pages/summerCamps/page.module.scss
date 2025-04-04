@@ -21,7 +21,7 @@
   .container {
     margin-top: 100px;
     background-color: #f9f9f9;
-    width: 85%;
+    width: 95%;
     height: auto;
     border-top-left-radius: 12px;
     border-top-right-radius: 12px;
@@ -31,7 +31,7 @@
     animation: fadeInUp 1s ease-out forwards;
     animation-delay: 0.3s;
     .container-content {
-      width: 70%;
+      width: 40%;
       margin-bottom: 60px;
       .container-content__heading {
         font-family: "Staatliches", sans-serif;
@@ -54,14 +54,63 @@
           gap: 40px;
           margin-top: 20px;
 
-          .what-we-do {
-            width: 100%;
+          .description-with-image {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+
+            .what-we-do {
+              width: 100%;
+
+              &__content {
+                display: flex;
+                gap: 40px;
+                align-items: flex-start;
+              }
+
+              &__first-paragraph {
+                flex: 1;
+              }
+
+              .camp-image {
+                flex: 0 0 400px;
+                margin-top: 0;
+
+                img {
+                  border-radius: 12px;
+                  width: 100%;
+                  height: auto;
+                }
+              }
+            }
           }
 
           .bottom-columns {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
+            gap: 120px;
+          }
+
+          &__button-wrapper {
+            display: flex;
+            justify-content: left;
+            width: 100%;
+
+            &_button {
+              color: #f9f9f9;
+              background-color: $orange-color;
+              border: none;
+              padding: 10px 10px;
+              font-family: "Cuprum", sans-serif;
+              font-size: 20px;
+              cursor: pointer;
+              border-radius: 10px;
+              transition: background-color 0.3s ease;
+
+              &:hover {
+                background-color: darken($orange-color, 10%);
+              }
+            }
           }
         }
 
@@ -217,14 +266,13 @@
             flex-direction: column;
             gap: 20px;
             .registration-form__subheading {
-              margin-top: 0;
-              margin-bottom: 20px;
+              margin-top: 40px;
               font-weight: bold;
             }
             .registration-form__contact-content {
               display: flex;
               flex-direction: column;
-              gap: 30px;
+              gap: 10px;
             }
 
             .registration-form__field {
@@ -292,7 +340,7 @@
             .registration-form__address {
               display: flex;
               flex-direction: column;
-              gap: 20px;
+              gap: 10px;
 
               // Postcode and Gemeente row
               .postcode-gemeente-row {
@@ -420,6 +468,13 @@
       padding: 0 10%;
       .camp-description {
         &__columns {
+          .description-with-image {
+            gap: 20px;
+
+            .camp-image {
+              flex: 0 0 350px;
+            }
+          }
           .bottom-columns {
             gap: 30px;
           }
@@ -445,7 +500,6 @@
   }
 }
 
-// Media query for mobile screens
 @media (max-width: 767px) {
   .page {
     .container {
@@ -454,15 +508,33 @@
         width: 90%;
         .camp-description {
           &__columns {
-            gap: 30px;
-            .what-we-do {
-              width: 100%;
+            gap: 40px;
+            .description-with-image {
+              flex-direction: column;
+              margin-bottom: -30px;
+              .what-we-do {
+                &__content {
+                  flex-direction: column;
+                  gap: 10px;
+                }
+                .camp-image {
+                  flex: none;
+                  width: 100%;
+                  // margin-bottom: 0;
+                }
+                &__bottom {
+                  margin-top: 0;
+                }
+              }
             }
-
+            .description__columns-bottom {
+              // flex-direction: column;
+              margin-top: 0;
+            }
             .bottom-columns {
               display: grid;
               grid-template-columns: 1fr;
-              gap: 40px;
+              gap: 10px;
             }
           }
         }
