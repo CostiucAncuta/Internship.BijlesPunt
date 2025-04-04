@@ -21,25 +21,37 @@ export const getStudents = async (req: Request, res: Response) => {
 
     // Decrypt data before sending response
     const processedStudents = students.map((student) => {
-      const decryptFirstName = decryptData(student.firstNameEncrypted);
-      const decryptLastName = decryptData(student.lastNameEncrypted);
-      const decryptEmail = student.emailEncrypted
-        ? decryptData(student.emailEncrypted)
-        : null;
-      const decryptPhoneNumber = student.phoneNumberEncrypted
-        ? decryptData(student.phoneNumberEncrypted)
-        : null;
-      const decryptStreet = decryptData(student.streetEncrypted);
-      const decryptHouseNumber = decryptData(student.houseNumberEncrypted);
-
       return {
         ...student,
-        firstName: decryptFirstName,
-        lastName: decryptLastName,
-        email: decryptEmail,
-        phoneNumber: decryptPhoneNumber,
-        street: decryptStreet,
-        houseNumber: decryptHouseNumber,
+        firstName: decryptData(student.firstNameEncrypted),
+        lastName: decryptData(student.lastNameEncrypted),
+        email: student.emailEncrypted ? decryptData(student.emailEncrypted) : null,
+        phoneNumber: student.phoneNumberEncrypted ? decryptData(student.phoneNumberEncrypted) : null,
+        street: decryptData(student.streetEncrypted),
+        houseNumber: decryptData(student.houseNumberEncrypted),
+
+        contactPerson: student.contactPerson
+          ? {
+              id: student.contactPerson.id,
+              firstName: decryptData(student.contactPerson.firstNameEncrypted),
+              lastName: decryptData(student.contactPerson.lastNameEncrypted),
+              email: student.contactPerson.emailEncrypted
+                ? decryptData(student.contactPerson.emailEncrypted)
+                : null,
+              phoneNumber: student.contactPerson.phoneNumberEncrypted
+                ? decryptData(student.contactPerson.phoneNumberEncrypted)
+                : null,
+              street: student.contactPerson.streetEncrypted
+                ? decryptData(student.contactPerson.streetEncrypted)
+                : "",
+              houseNumber: student.contactPerson.houseNumberEncrypted
+                ? decryptData(student.contactPerson.houseNumberEncrypted)
+                : "",
+              bus: student.contactPerson.bus,
+              postalCode: student.contactPerson.postalCode,
+              city: student.contactPerson.city,
+            }
+          : null, 
       };
     });
 
