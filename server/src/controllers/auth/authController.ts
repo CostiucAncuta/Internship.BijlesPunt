@@ -82,7 +82,14 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
             where: { id: decoded.id },
         });
 
-        if (!user || user.refreshToken !== refreshToken) {
+        if (!user || !user.refreshToken) {
+            res.status(403).json({ ok: false, message: "Refresh token is ongeldig of verlopen." });
+            return;
+        }
+        
+
+        const isTokenValid = await verifyHashedRefreshToken(user.refreshToken, refreshToken);
+        if (!isTokenValid) {
             res.status(403).json({ ok: false, message: "Refresh token is ongeldig of verlopen." });
             return;
         }

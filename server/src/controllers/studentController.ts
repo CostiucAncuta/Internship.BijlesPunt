@@ -13,7 +13,11 @@ const encryptAndHash = (field: string) => {
 
 export const getStudents = async (req: Request, res: Response) => {
   try {
-    const students = await prisma.student.findMany();
+    const students = await prisma.student.findMany({
+      include: {
+        contactPerson: true,
+      }
+    });
 
     // Decrypt data before sending response
     const processedStudents = students.map((student) => {

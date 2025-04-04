@@ -7,6 +7,11 @@ export const createStudent = async (
 ) => {
   let accessToken = sessionStorage.getItem("accessToken");
 
+  if (!accessToken) {
+    console.error("No access token found.");
+    return;
+}
+
   try {
     const response = await fetch(`${API_URL}/students`, {
       method: "POST",
