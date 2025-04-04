@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./StudentsList.module.scss";
-import { getStudent } from "@/app/api/studentsApi";
+import { getStudent, deleteStudent } from "@/app/api/studentsApi";
 
 export default function StudentenLijst() {
   const router = useRouter();
@@ -24,8 +24,8 @@ export default function StudentenLijst() {
     lastName: string;
     birthDate: string;
     school: string;
-    yearOfStudy: string;
-    fieldOfStudy: string;
+    studyYear: string;
+    studyField: string;
     email: string;
     phoneNumber: string;
     postalCode: string;
@@ -37,6 +37,10 @@ export default function StudentenLijst() {
       lastName: string;
       email: string;
       phoneNumber: string;
+      postalCode: string;
+      city: string;
+      street: string;
+      houseNumber: string;
     };
   };
 
@@ -73,6 +77,24 @@ export default function StudentenLijst() {
       setShowOverlay(true); // Показати затемнення
     } else {
       setSelectedStudent(student); // Показати лише деталі без затемнення
+    }
+  };
+
+  const handleDeleteStudent = async (id: number) => {
+    try {
+      await deleteStudent(id);
+
+      setStudent((prevStudents) =>
+        prevStudents.filter((student) => student.id !== id)
+      );
+
+      if (selectedStudent?.id === id) {
+        setSelectedStudent(null);
+        setShowOverlay(false);
+      }
+    } catch (error) {
+      console.error("Error deleting student:", error);
+      alert("Error deleting student.");
     }
   };
 
@@ -160,6 +182,9 @@ export default function StudentenLijst() {
                 Studentgegevens
               </h2>
               <img src={bijlespunt} alt="" width={"200"} />
+              <h3 className={styles["student-details__subheading"]}>
+                Persoonlijke Gegevens
+              </h3>
               <p className={styles["student-details__category"]}>
                 <strong>Voornaam:</strong> {selectedStudent.firstName}
               </p>
@@ -179,10 +204,10 @@ export default function StudentenLijst() {
                 <strong>School:</strong> {selectedStudent.school}
               </p>
               <p className={styles["student-details__category"]}>
-                <strong>Studiejaar:</strong> {selectedStudent.yearOfStudy}
+                <strong>Studiejaar:</strong> {selectedStudent.studyYear}
               </p>
               <p className={styles["student-details__category"]}>
-                <strong>Studiegebied:</strong> {selectedStudent.fieldOfStudy}
+                <strong>Studiegebied:</strong> {selectedStudent.studyField}
               </p>
               <h3 className={styles["student-details__subheading"]}>Adres</h3>
               <p className={styles["student-details__category"]}>
@@ -197,8 +222,12 @@ export default function StudentenLijst() {
                     Contactpersoon
                   </h3>
                   <p className={styles["student-details__category"]}>
-                    <strong>Naam:</strong>{" "}
+                    <strong>Voornaam:</strong>{" "}
                     {selectedStudent.contactPerson.firstName}
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Naam:</strong>{" "}
+                    {selectedStudent.contactPerson.lastName}
                   </p>
                   <p className={styles["student-details__category"]}>
                     <strong>Email:</strong>{" "}
@@ -208,6 +237,27 @@ export default function StudentenLijst() {
                     <strong>Telefoonnummer:</strong>{" "}
                     {selectedStudent.contactPerson.phoneNumber}
                   </p>
+                  <h3 className={styles["student-details__subheading"]}>
+                    Contactpersoon Adres
+                  </h3>
+                  {selectedStudent.contactPerson.postalCode ||
+                  selectedStudent.contactPerson.street ||
+                  selectedStudent.contactPerson.houseNumber ? (
+                    <>
+                      <p className={styles["student-details__category"]}>
+                        {selectedStudent.contactPerson.postalCode}{" "}
+                        {selectedStudent.contactPerson.city}
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        {selectedStudent.contactPerson.street}{" "}
+                        {selectedStudent.contactPerson.houseNumber}
+                      </p>
+                    </>
+                  ) : (
+                    <p className={styles["student-details__category"]}>
+                      <i>Same Student address</i>
+                    </p>
+                  )}
                 </>
               ) : (
                 <p className={styles["student-details__category"]}>
@@ -225,7 +275,10 @@ export default function StudentenLijst() {
                 <button className={styles["student-details__edit-button"]}>
                   Bewerking
                 </button>
-                <button className={styles["student-details__delete-button"]}>
+                <button
+                  className={styles["student-details__delete-button"]}
+                  onClick={() => handleDeleteStudent(selectedStudent?.id)}
+                >
                   Verwijderen
                 </button>
               </div>

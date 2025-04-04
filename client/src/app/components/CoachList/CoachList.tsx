@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./CoachList.module.scss";
-import { getCoaches } from "@/app/api/coachesApi";
+import { getCoaches, deleteCoach } from "@/app/api/coachesApi";
 
 export default function CoachLijst() {
   const router = useRouter();
@@ -67,6 +67,25 @@ export default function CoachLijst() {
     }
   };
 
+  const handleDeleteCoach = async (id: number) => {
+    try {
+      await deleteCoach(id);
+
+      setCoaches((prevCoaches) =>
+        prevCoaches.filter((coaches) => coaches.id !== id)
+      );
+
+      if (selectedCoach?.id === id) {
+        setSelectedCoach(null);
+        setShowOverlay(false);
+      }
+
+      // alert("Coach successfully deleted.");
+    } catch (error) {
+      console.log("Error deleting coach", error);
+      alert("Error deleting coach.");
+    }
+  };
   const handleCloseDetails = () => {
     setSelectedCoach(null);
     setShowOverlay(false); // Приховати затемнення
@@ -224,7 +243,10 @@ export default function CoachLijst() {
                 <button className={styles["coach-details__edit-button"]}>
                   Bewerking
                 </button>
-                <button className={styles["coach-details__delete-button"]}>
+                <button
+                  className={styles["coach-details__delete-button"]}
+                  onClick={() => handleDeleteCoach(selectedCoach.id)}
+                >
                   Verwijderen
                 </button>
               </div>

@@ -52,6 +52,26 @@ export const getCoaches = async (): Promise<any[] | null> => {
   }
 }
 
+export const deleteCoach = async (id: number) => {
+  try {
+    const response = await fetch(`${API_URL}/coaches/${id}`, {
+      method: "DELETE",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+    })
+
+    if (response.ok) {
+      console.log(response)
+      return;
+    } else {
+      const errorData = await response.json();
+      throw new Error(errorData.error || "Unknown error.")
+    }
+  } catch (error) {
+    console.log(error);
+  }
+}
+
 export const searchCoaches = async (firstName: string) => {
   try {
     const response = await fetch(

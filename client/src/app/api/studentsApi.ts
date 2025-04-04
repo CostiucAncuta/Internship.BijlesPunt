@@ -43,7 +43,13 @@ export const createStudent = async (
 
 export const getStudent = async () => {
   try {
-    const response = await fetch(`${API_URL}/students`);
+    const response = await fetch(`${API_URL}/students`,{
+      method: "GET",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
     if (!response.ok) {
       throw new Error("Error fetching students");
@@ -54,6 +60,28 @@ export const getStudent = async () => {
     throw error;
   }
 };
+
+//TODO: API delete
+
+export const deleteStudent = async (id: number) => {
+  try {
+    const response = await fetch(`${API_URL}/students/${id}`, {
+      method: "DELETE",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+    })
+    if (response.ok) {
+      console.log(response)
+      return;
+    } else {
+      const errorData = await response.json();
+      throw new Error(errorData.error || "Unknown error.");
+    }
+  } catch (error) {
+    console.log(error);
+   
+  }
+}
 
 export const searchStudent = async (firstName: string) => {
   try {
@@ -73,6 +101,7 @@ export const searchStudent = async (firstName: string) => {
     throw error;
   }
 };
+
 
 //TODO: API update
 // export const updateStudent = async (id: any, studentData: any) => {
@@ -95,4 +124,3 @@ export const searchStudent = async (firstName: string) => {
 //     throw error;
 //   }
 // };
-//TODO: API delete
