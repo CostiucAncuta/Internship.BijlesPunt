@@ -9,8 +9,8 @@ export default function Zomerkampen() {
     selectedPeriod: "",
     firstName: "",
     lastName: "",
-    OuderFirstName: "",
-    OuderLastName: "",
+    parentFirstName: "",
+    parentLastName: "",
     email: "",
     phoneNumber: "",
     street: "",
@@ -49,9 +49,47 @@ export default function Zomerkampen() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Submitting data:", formData);
+
+    try {
+      const response = await fetch("/api/summer-camps", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        alert(
+          "Inschrijving succesvol! We nemen zo snel mogelijk contact met u op."
+        );
+        // Reset form
+        setFormData({
+          selectedPeriod: "",
+          firstName: "",
+          lastName: "",
+          parentFirstName: "",
+          parentLastName: "",
+          email: "",
+          phoneNumber: "",
+          street: "",
+          houseNumber: "",
+          bus: "",
+          postalCode: "",
+          city: "",
+          dropOffBefore9: false,
+          pickUpAfter16: false,
+          notes: "",
+        });
+      } else {
+        alert("Er is iets misgegaan. Probeer het later opnieuw.");
+      }
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      alert("Er is iets misgegaan. Probeer het later opnieuw.");
+    }
   };
 
   return (
@@ -113,14 +151,15 @@ export default function Zomerkampen() {
 
               <div className={styles["description-button-wrapper"]}>
                 <button
-                  className={styles["description-button"]}
+                  type="button"
+                  className={styles["description-button-wrapper__button"]}
                   onClick={scrollToRegistration}
                 >
                   Inschrijven
                 </button>
               </div>
 
-              <div className={styles["bottom-columns"]}>
+              <div className={styles["camp-description__bottom-columns"]}>
                 <div className={styles["description-column"]}>
                   <h3>Dagplanning</h3>
                   <div className={styles["schedule"]}>
@@ -314,8 +353,8 @@ export default function Zomerkampen() {
                             className={styles["form__name--input"]}
                             id="ouderVoornaam"
                             type="text"
-                            name="OuderFirstName"
-                            value={formData.OuderFirstName}
+                            name="parentFirstName"
+                            value={formData.parentFirstName}
                             onChange={handleInputChange}
                             placeholder="Voornaam"
                             required
@@ -324,8 +363,8 @@ export default function Zomerkampen() {
                             className={styles["form__name--input"]}
                             id="ouderNaam"
                             type="text"
-                            name="OuderLastName"
-                            value={formData.OuderLastName}
+                            name="parentLastName"
+                            value={formData.parentLastName}
                             onChange={handleInputChange}
                             placeholder="Achternaam"
                             required

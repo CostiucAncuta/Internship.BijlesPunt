@@ -5,6 +5,7 @@ import contactPersonRoutes from "./routes/contactPersonRoutes";
 import coachRoutes from "./routes/coachRoutes";
 import authRoutes from "./routes/authRoutes";
 import formRoutes from "./routes/inquireFormsRoutes";
+import summerCampsRoutes from "./routes/summerCampsRoutes";
 import cookieParser from "cookie-parser";
 
 const app = express();
@@ -20,11 +21,11 @@ app.use(express.json());
 app.use(cors(corsOptions));
 app.use(cookieParser());
 
-
 app.use("/api/students", studentRoutes);
 app.use("/api/contact", contactPersonRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/coaches", coachRoutes);
 app.use("/api/contact-form", formRoutes);
+app.use("/api/summer-Camps", summerCampsRoutes);
 
 export default app;
