@@ -214,13 +214,6 @@ export default function CoachLijst() {
                   </tbody>
                 </table>
               </section>
-
-              <p className={styles["coach-details__category"]}>
-                {selectedCoach.postalCode} {selectedCoach.city}
-              </p>
-              <p className={styles["coach-details__category"]}>
-                {selectedCoach.street} {selectedCoach.houseNumber}
-              </p>
               <div className={styles["coach-details__buttons"]}>
                 <button
                   className={styles["coach-details__close-button"]}
