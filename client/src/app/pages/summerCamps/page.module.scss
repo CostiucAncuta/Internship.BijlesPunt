@@ -17,9 +17,62 @@
   align-items: center;
   margin-bottom: 60px;
   height: 100%;
+  flex-direction: column;
+
+  .banner {
+    width: 100%;
+    background-color: $blue-color;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+    margin-bottom: 20px;
+
+    h1 {
+      font-family: "Staatliches", sans-serif;
+      font-size: 48px;
+      margin-bottom: 10px;
+      letter-spacing: 0.2em;
+
+      .orange {
+        color: $orange-color;
+      }
+    }
+
+    h2 {
+      font-family: "Cuprum", sans-serif;
+      font-size: 24px;
+      margin-bottom: 20px;
+
+      &.orange {
+        color: $orange-color;
+      }
+    }
+
+    p {
+      font-family: "Cuprum", sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+    .banner-button {
+      color: #f9f9f9;
+      background-color: $orange-color;
+      border: none;
+      padding: 12px 40px;
+      font-family: "Cuprum", sans-serif;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        background-color: #f9f9f9;
+        color: $orange-color;
+      }
+    }
+  }
 
   .container {
-    margin-top: 100px;
+    margin-top: 40px;
     background-color: #f9f9f9;
     width: 95%;
     height: auto;
@@ -33,10 +86,10 @@
     .container-content {
       width: 40%;
       margin-bottom: 60px;
-      .container-content__heading {
-        font-family: "Staatliches", sans-serif;
-        font-size: 40px;
-      }
+      // .container-content__heading {
+      //   font-family: "Staatliches", sans-serif;
+      //   font-size: 40px;
+      // }
 
       .camp-description {
         margin: 30px 0;
@@ -96,6 +149,7 @@
             display: flex;
             flex-direction: column;
             align-items: flex-start;
+            line-height: 1.5;
           }
           .description-button-wrapper {
             display: flex;

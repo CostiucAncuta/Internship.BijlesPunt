@@ -84,14 +84,34 @@ export default function Zomerkampen() {
 
   return (
     <main className={styles.page}>
+      <div className={styles.banner}>
+        <h1>
+          <span className={styles.orange}>MAKERS</span> ZOMERKAMP
+        </h1>
+        <h2 className={styles.orange}>Verkenningskamp voor jonge makers</h2>
+        <p>
+          3D printen, programmeren,
+          <br />
+          snijplotten, elektronische circuits bouwen
+          <br />
+          en meer!
+        </p>
+        <button
+          type="button"
+          className={styles["banner-button"]}
+          onClick={scrollToRegistration}
+        >
+          Inschrijven
+        </button>
+      </div>
       <div className={styles.container}>
         <div className={styles["container-content"]}>
-          <h1 className={styles["container-content__heading"]}>Zomerkampen</h1>
+          {/* <h1 className={styles["container-content__heading"]}>Zomerkampen</h1> */}
           <div className={styles["camp-description"]}>
-            <p className={styles["camp-description__main"]}>
+            <h4 className={styles["camp-description__main"]}>
               Heeft jouw zoon of dochter een onuitputtelijke experimenteer- en
               maakdrang? Dan is dit zomerkamp de perfecte oplossing!
-            </p>
+            </h4>
 
             <div className={styles["camp-description__columns"]}>
               <div className={styles["description-with-image"]}>
