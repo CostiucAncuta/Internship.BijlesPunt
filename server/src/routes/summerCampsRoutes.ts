@@ -1,5 +1,5 @@
 import express from "express";
-import { getSummerCamps, summerCamps } from "controllers/summerCamps";
+import { getSummerCamps, summerCamps } from "../controllers/summerCamps";
 
 const router = express.Router();
 

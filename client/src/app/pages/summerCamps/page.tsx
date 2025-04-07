@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import styles from "./page.module.scss";
 import Image from "next/image";
+import { summerCampsForm } from "../../api/summerCampsApi";
 
 export default function Zomerkampen() {
   const [formData, setFormData] = useState({
@@ -53,39 +54,28 @@ export default function Zomerkampen() {
     e.preventDefault();
 
     try {
-      const response = await fetch("/api/summer-camps", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
+      await summerCampsForm(formData);
+      alert(
+        "Inschrijving succesvol! We nemen zo snel mogelijk contact met u op."
+      );
+      // Reset form
+      setFormData({
+        selectedPeriod: "",
+        firstName: "",
+        lastName: "",
+        parentFirstName: "",
+        parentLastName: "",
+        email: "",
+        phoneNumber: "",
+        street: "",
+        houseNumber: "",
+        bus: "",
+        postalCode: "",
+        city: "",
+        dropOffBefore9: false,
+        pickUpAfter16: false,
+        notes: "",
       });
-
-      if (response.ok) {
-        alert(
-          "Inschrijving succesvol! We nemen zo snel mogelijk contact met u op."
-        );
-        // Reset form
-        setFormData({
-          selectedPeriod: "",
-          firstName: "",
-          lastName: "",
-          parentFirstName: "",
-          parentLastName: "",
-          email: "",
-          phoneNumber: "",
-          street: "",
-          houseNumber: "",
-          bus: "",
-          postalCode: "",
-          city: "",
-          dropOffBefore9: false,
-          pickUpAfter16: false,
-          notes: "",
-        });
-      } else {
-        alert("Er is iets misgegaan. Probeer het later opnieuw.");
-      }
     } catch (error) {
       console.error("Error submitting form:", error);
       alert("Er is iets misgegaan. Probeer het later opnieuw.");

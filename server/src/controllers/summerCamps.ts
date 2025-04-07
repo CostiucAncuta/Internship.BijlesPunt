@@ -16,8 +16,8 @@ interface SummerCamps {
   postalCode: string;
   city: string;
   selectedPeriod: string;
-  dropOffBefore9: string;
-  pickUpAfter16: string;
+  dropOffBefore9: boolean;
+  pickUpAfter16: boolean;
   notes: string;
 }
 
@@ -76,6 +76,6 @@ export const getSummerCamps = async (req: Request, res: Response) => {
     res.status(200).json(summerCamps);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Error getting the contact forms" });
+    res.status(500).json({ error: "Error getting the SummerCamps info" });
   }
 };

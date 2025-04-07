@@ -26,6 +26,6 @@ app.use("/api/contact", contactPersonRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/coaches", coachRoutes);
 app.use("/api/contact-form", formRoutes);
-app.use("/api/summer-Camps", summerCampsRoutes);
+app.use("/api/summer-camps", summerCampsRoutes);
 
 export default app;
