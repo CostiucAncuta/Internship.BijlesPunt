@@ -30,7 +30,9 @@ export const createStudent = async (
 
     if (response.ok) {
       const result = await response.json();
+      console.log(result);
       return result;
+      
     } else {
       throw new Error("API fout");
     }

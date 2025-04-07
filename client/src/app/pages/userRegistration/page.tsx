@@ -200,7 +200,6 @@ export default function UserRegistration() {
       } else {
         response = await createStudent(studentData);
       }
-
       alert("Succesvol geregistreerde student!");
       // router.push("/");
     } catch (error: any) {

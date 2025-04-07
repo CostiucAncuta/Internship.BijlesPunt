@@ -232,20 +232,19 @@ export const updateStudent = async (req: Request, res: Response) => {
   }
 };
 
-export const deleteStudent = async (req: Request, res: Response) => {
+export const deleteStudent = async (req: Request, res: Response): Promise<Response> => {
   try {
     const { id } = req.params;
     const studentId = Number(id);
 
     const student = await prisma.student.findUnique({
       where: { id: studentId },
-      include: { contactPerson: true }, 
+      include: { contactPerson: true },
     });
 
     if (!student) {
       return res.status(404).json({ error: "Student not found" });
     }
-
 
     if (student.contactPersonId) {
       await prisma.contactPerson.delete({
@@ -255,10 +254,10 @@ export const deleteStudent = async (req: Request, res: Response) => {
 
     await prisma.student.delete({ where: { id: studentId } });
 
-    res.status(204).send(); 
+    return res.status(204).send(); 
   } catch (error) {
     console.error("Error deleting student:", error);
-    res.status(500).json({ error: "Error deleting student." });
+    return res.status(500).json({ error: "Error deleting student." });
   }
 };
 

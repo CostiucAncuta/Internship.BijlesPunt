@@ -48,7 +48,7 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true, //The cookie won't be accesible with JS, avoiding XSS attacks.
             secure: process.env.NODE_ENV === 'production', //In production the cookie can be sent only in HTTPS
-            sameSite: 'strict',
+            sameSite: 'strict', //Other sites can't use your cookies
             maxAge: cookieAge, 
           });
 

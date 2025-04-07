@@ -2,7 +2,7 @@ import { Router } from "express";
 import {
   getStudents,
   createStudent,
-  deleteStudent,
+  // deleteStudent,
   updateStudent,
 } from "../controllers/studentController";
 
@@ -22,6 +22,6 @@ router.post(
 );
 //TODO: Create a ENDPOINT to get a student by ID.
 router.put("/:id", updateStudent);
-router.delete("/:id", deleteStudent);
+// router.delete("/:id", deleteStudent);
 
 export default router;

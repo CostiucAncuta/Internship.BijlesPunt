@@ -33,16 +33,3 @@ export const contactForm = async (req: Request, res: Response) => {
         res.status(500).json({ error: "Error sending message" });
     }
 };
-
-export const getContactForm = async (req: Request, res: Response) => {
-    try {
-        // Fetching all contact forms from the database
-        const contactForms = await prisma.contactForm.findMany();
-        
-        // Returning the correct variable in the response
-        res.status(200).json(contactForms);
-    } catch (error) {
-        console.error(error);
-        res.status(500).json({ error: "Error getting the contact forms" });
-    }
-};
