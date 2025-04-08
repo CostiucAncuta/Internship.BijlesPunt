@@ -22,6 +22,7 @@ interface SummerCamps {
 }
 
 export const summerCamps = async (req: Request, res: Response) => {
+  //gets data from request
   const {
     firstName,
     lastName,
@@ -41,6 +42,7 @@ export const summerCamps = async (req: Request, res: Response) => {
   }: SummerCamps = req.body;
 
   try {
+    //saves to DB
     const summerCamps = await prisma.summerCamps.create({
       data: {
         firstName,
