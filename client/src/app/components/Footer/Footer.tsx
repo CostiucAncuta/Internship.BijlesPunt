@@ -20,6 +20,10 @@ export default function Footer() {
   const summerCamps = () => {
     router.push("/pages/summerCamps");
   };
+  const handleMailtoClick = (e: any) => {
+    e.preventDefault();
+    window.open("mailto:info@bijlespunt.be", "_blank");
+  };
 
   return (
     <footer className={styles.footer}>

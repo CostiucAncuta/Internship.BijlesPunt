@@ -1,28 +1,20 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import styles from "./page.module.scss";
 import Image from "next/image";
 import { summerCampsForm } from "../../api/summerCampsApi";
+import { useSummerCampValidation } from "../../hooks/useSummerCampValidation";
 
 export default function Zomerkampen() {
-  const [formData, setFormData] = useState({
-    selectedPeriod: "",
-    firstName: "",
-    lastName: "",
-    parentFirstName: "",
-    parentLastName: "",
-    email: "",
-    phoneNumber: "",
-    street: "",
-    houseNumber: "",
-    bus: "",
-    postalCode: "",
-    city: "",
-    dropOffBefore9: false,
-    pickUpAfter16: false,
-    notes: "",
-  });
+  const {
+    formData,
+    errors,
+    handleInputChange,
+    handlePeriodChange,
+    validateOnSubmit,
+    resetForm,
+  } = useSummerCampValidation();
 
   const registrationFormRef = useRef<HTMLDivElement>(null);
 
@@ -30,52 +22,20 @@ export default function Zomerkampen() {
     registrationFormRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value, type } = e.target;
-    const newValue =
-      type === "checkbox" ? (e.target as HTMLInputElement).checked : value;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: newValue,
-    }));
-  };
-
-  const handlePeriodChange = (period: string) => {
-    setFormData((prev) => ({
-      ...prev,
-      selectedPeriod: period,
-    }));
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const isValid = validateOnSubmit();
+
+    if (!isValid) {
+      return;
+    }
 
     try {
       await summerCampsForm(formData);
       alert(
         "Inschrijving succesvol! We nemen zo snel mogelijk contact met u op."
       );
-      // Reset form
-      setFormData({
-        selectedPeriod: "",
-        firstName: "",
-        lastName: "",
-        parentFirstName: "",
-        parentLastName: "",
-        email: "",
-        phoneNumber: "",
-        street: "",
-        houseNumber: "",
-        bus: "",
-        postalCode: "",
-        city: "",
-        dropOffBefore9: false,
-        pickUpAfter16: false,
-        notes: "",
-      });
+      resetForm();
     } catch (error) {
       console.error("Error submitting form:", error);
       alert("Er is iets misgegaan. Probeer het later opnieuw.");
@@ -307,6 +267,11 @@ export default function Zomerkampen() {
                   </span>
                 </label>
               </div>
+              {errors.selectedPeriod && (
+                <p className={styles["error-message"]}>
+                  {errors.selectedPeriod}
+                </p>
+              )}
             </div>
             <form className={styles.form} onSubmit={handleSubmit}>
               <div className={styles["form__wrapper"]}>
@@ -316,29 +281,46 @@ export default function Zomerkampen() {
                     className={styles["form__name--label"]}
                   >
                     Naam kind{" "}
-                    <span className={styles["form__name--required"]}>*</span>
+                    <span className={styles["form__name--required"]}></span>
                   </label>
                   <div className={styles["form__name--inputs"]}>
-                    <input
-                      className={styles["form__name--input"]}
-                      id="voornaam"
-                      type="text"
-                      name="firstName"
-                      value={formData.firstName}
-                      onChange={handleInputChange}
-                      placeholder="Voornaam"
-                      required
-                    />
-                    <input
-                      className={styles["form__name--input"]}
-                      id="naam"
-                      type="text"
-                      name="lastName"
-                      value={formData.lastName}
-                      onChange={handleInputChange}
-                      placeholder="Achternaam"
-                      required
-                    />
+                    <div className={styles["input-wrapper"]}>
+                      <input
+                        className={`${styles["form__name--input"]} ${
+                          errors.firstName ? styles.error : ""
+                        }`}
+                        id="voornaam"
+                        type="text"
+                        name="firstName"
+                        placeholder="Voornaam kind"
+                        value={formData.firstName}
+                        onChange={handleInputChange}
+                      />
+                      {errors.firstName && (
+                        <p className={styles["error-message"]}>
+                          {errors.firstName}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className={styles["input-wrapper"]}>
+                      <input
+                        className={`${styles["form__name--input"]} ${
+                          errors.lastName ? styles.error : ""
+                        }`}
+                        id="naam"
+                        type="text"
+                        name="lastName"
+                        value={formData.lastName}
+                        onChange={handleInputChange}
+                        placeholder="Achternaam"
+                      />
+                      {errors.lastName && (
+                        <p className={styles["error-message"]}>
+                          {errors.lastName}
+                        </p>
+                      )}
+                    </div>
                   </div>
                 </div>
 
@@ -354,31 +336,47 @@ export default function Zomerkampen() {
                           className={styles["form__name--label"]}
                         >
                           Naam ouder of voogd{" "}
-                          <span className={styles["form__name--required"]}>
-                            *
-                          </span>
+                          <span
+                            className={styles["form__name--required"]}
+                          ></span>
                         </label>
                         <div className={styles["form__name--inputs"]}>
-                          <input
-                            className={styles["form__name--input"]}
-                            id="ouderVoornaam"
-                            type="text"
-                            name="parentFirstName"
-                            value={formData.parentFirstName}
-                            onChange={handleInputChange}
-                            placeholder="Voornaam"
-                            required
-                          />
-                          <input
-                            className={styles["form__name--input"]}
-                            id="ouderNaam"
-                            type="text"
-                            name="parentLastName"
-                            value={formData.parentLastName}
-                            onChange={handleInputChange}
-                            placeholder="Achternaam"
-                            required
-                          />
+                          <div className={styles["input-wrapper"]}>
+                            <input
+                              className={`${styles["form__name--input"]} ${
+                                errors.parentFirstName ? styles.error : ""
+                              }`}
+                              id="ouderVoornaam"
+                              type="text"
+                              name="parentFirstName"
+                              value={formData.parentFirstName}
+                              onChange={handleInputChange}
+                              placeholder="Voornaam"
+                            />
+                            {errors.parentFirstName && (
+                              <p className={styles["error-message"]}>
+                                {errors.parentFirstName}
+                              </p>
+                            )}
+                          </div>
+                          <div className={styles["input-wrapper"]}>
+                            <input
+                              className={`${styles["form__name--input"]} ${
+                                errors.parentLastName ? styles.error : ""
+                              }`}
+                              id="ouderNaam"
+                              type="text"
+                              name="parentLastName"
+                              value={formData.parentLastName}
+                              onChange={handleInputChange}
+                              placeholder="Achternaam"
+                            />
+                            {errors.parentLastName && (
+                              <p className={styles["error-message"]}>
+                                {errors.parentLastName}
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </div>
                       <div
@@ -391,15 +389,24 @@ export default function Zomerkampen() {
                           >
                             E-mail
                           </label>
-                          <input
-                            className={styles["registration-form__input"]}
-                            id="email"
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleInputChange}
-                            placeholder="Uw email"
-                          />
+                          <div className={styles["input-wrapper"]}>
+                            <input
+                              className={`${
+                                styles["registration-form__input"]
+                              } ${errors.email ? styles.error : ""}`}
+                              id="email"
+                              type="email"
+                              name="email"
+                              value={formData.email}
+                              onChange={handleInputChange}
+                              placeholder="Uw email"
+                            />
+                            {errors.email && (
+                              <p className={styles["error-message"]}>
+                                {errors.email}
+                              </p>
+                            )}
+                          </div>
                         </div>
 
                         <div className={styles["registration-form__field"]}>
@@ -409,15 +416,25 @@ export default function Zomerkampen() {
                           >
                             Telefoonnummer:
                           </label>
-                          <input
-                            className={styles["registration-form__input"]}
-                            id="phone"
-                            type="tel"
-                            name="phoneNumber"
-                            value={formData.phoneNumber}
-                            onChange={handleInputChange}
-                            placeholder="+(landcode) XXX XXX XXX"
-                          />
+                          <div className={styles["input-wrapper"]}>
+                            <input
+                              className={`${
+                                styles["registration-form__input"]
+                              } ${errors.phoneNumber ? styles.error : ""}`}
+                              id="phone"
+                              type="tel"
+                              name="phoneNumber"
+                              value={formData.phoneNumber}
+                              onChange={handleInputChange}
+                              placeholder="+(landcode) XXX XXX XXX"
+                              maxLength={15}
+                            />
+                            {errors.phoneNumber && (
+                              <p className={styles["error-message"]}>
+                                {errors.phoneNumber}
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -434,15 +451,24 @@ export default function Zomerkampen() {
                           >
                             Postcode
                           </label>
-                          <input
-                            className={styles["registration-form__input"]}
-                            id="postcode"
-                            type="text"
-                            placeholder="Postcode"
-                            name="postalCode"
-                            value={formData.postalCode}
-                            onChange={handleInputChange}
-                          />
+                          <div className={styles["input-wrapper"]}>
+                            <input
+                              className={`${
+                                styles["registration-form__input"]
+                              } ${errors.postalCode ? styles.error : ""}`}
+                              id="postcode"
+                              type="text"
+                              placeholder="Postcode"
+                              name="postalCode"
+                              value={formData.postalCode}
+                              onChange={handleInputChange}
+                            />
+                            {errors.postalCode && (
+                              <p className={styles["error-message"]}>
+                                {errors.postalCode}
+                              </p>
+                            )}
+                          </div>
                         </div>
 
                         <div className={styles["registration-form__field"]}>
@@ -452,15 +478,24 @@ export default function Zomerkampen() {
                           >
                             Gemeente
                           </label>
-                          <input
-                            className={styles["registration-form__input"]}
-                            id="gemeente"
-                            type="text"
-                            name="city"
-                            value={formData.city}
-                            onChange={handleInputChange}
-                            placeholder="bijv. Brussel"
-                          />
+                          <div className={styles["input-wrapper"]}>
+                            <input
+                              className={`${
+                                styles["registration-form__input"]
+                              } ${errors.city ? styles.error : ""}`}
+                              id="gemeente"
+                              type="text"
+                              name="city"
+                              value={formData.city}
+                              onChange={handleInputChange}
+                              placeholder="bijv. Brussel"
+                            />
+                            {errors.city && (
+                              <p className={styles["error-message"]}>
+                                {errors.city}
+                              </p>
+                            )}
+                          </div>
                         </div>
                       </div>
 
@@ -472,15 +507,24 @@ export default function Zomerkampen() {
                           >
                             Straat
                           </label>
-                          <input
-                            className={styles["registration-form__input"]}
-                            id="straat"
-                            type="text"
-                            name="street"
-                            value={formData.street}
-                            onChange={handleInputChange}
-                            placeholder="bijv. Grotestraat"
-                          />
+                          <div className={styles["input-wrapper"]}>
+                            <input
+                              className={`${
+                                styles["registration-form__input"]
+                              } ${errors.street ? styles.error : ""}`}
+                              id="straat"
+                              type="text"
+                              name="street"
+                              value={formData.street}
+                              onChange={handleInputChange}
+                              placeholder="bijv. Grotestraat"
+                            />
+                            {errors.street && (
+                              <p className={styles["error-message"]}>
+                                {errors.street}
+                              </p>
+                            )}
+                          </div>
                         </div>
 
                         <div className={styles["house-number-bus-container"]}>
@@ -491,15 +535,24 @@ export default function Zomerkampen() {
                             >
                               Huisnummer
                             </label>
-                            <input
-                              className={styles["registration-form__input"]}
-                              id="huisnummer"
-                              type="text"
-                              placeholder="bijv. 31"
-                              name="houseNumber"
-                              value={formData.houseNumber}
-                              onChange={handleInputChange}
-                            />
+                            <div className={styles["input-wrapper"]}>
+                              <input
+                                className={`${
+                                  styles["registration-form__input"]
+                                } ${errors.houseNumber ? styles.error : ""}`}
+                                id="huisnummer"
+                                type="text"
+                                placeholder="bijv. 31"
+                                name="houseNumber"
+                                value={formData.houseNumber}
+                                onChange={handleInputChange}
+                              />
+                              {errors.houseNumber && (
+                                <p className={styles["error-message"]}>
+                                  {errors.houseNumber}
+                                </p>
+                              )}
+                            </div>
                           </div>
 
                           <div className={styles["registration-form__field"]}>
@@ -548,7 +601,7 @@ export default function Zomerkampen() {
                         Kind ophalen na 16:00
                       </label>
                       <p>
-                        *Vink aan wanneer u minstens éénmaal gebruik wil maken
+                        Vink aan wanneer u minstens éénmaal gebruik wil maken
                         van voor- en / of naopvang.
                       </p>
                     </div>

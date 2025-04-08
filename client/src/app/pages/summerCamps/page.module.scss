@@ -86,10 +86,6 @@
     .container-content {
       width: 40%;
       margin-bottom: 60px;
-      // .container-content__heading {
-      //   font-family: "Staatliches", sans-serif;
-      //   font-size: 40px;
-      // }
 
       .camp-description {
         margin: 30px 0;
@@ -105,10 +101,9 @@
           display: flex;
           flex-direction: column;
           gap: 10px;
-          margin-top: 20px;
+          margin-top: 10px;
 
           .description-with-image {
-            margin-bottom: 0px;
             display: flex;
             gap: 40px;
             align-items: flex-start;
@@ -125,7 +120,7 @@
               &__first-paragraph {
                 flex: 1;
                 p {
-                  margin: 0; // Remove default margin to better control spacing
+                  margin: 0;
                   line-height: 1.5;
                 }
               }
@@ -145,7 +140,7 @@
             }
           }
           .description__columns-bottom {
-            margin-top: 0; // Change this from 10px to 0
+            margin-top: 0;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
@@ -188,7 +183,7 @@
           }
 
           p {
-            margin-bottom: 15px;
+            margin-bottom: 5px;
             line-height: 1.5;
           }
         }
@@ -248,6 +243,14 @@
           flex-direction: column;
           gap: 10px;
         }
+        .error-message {
+          color: #8b0000;
+          font-size: 14px;
+          margin-top: 8px;
+          font-weight: 500;
+          padding-left: 8px;
+          font-family: "Cuprum", sans-serif;
+        }
       }
       .period-option {
         display: flex;
@@ -288,11 +291,25 @@
           font-size: 16px;
         }
       }
+      .error-message {
+        color: #8b0000; // Dark red color
+        font-size: 14px;
+        margin-top: 4px;
+        margin-bottom: 8px;
+        font-weight: 500;
+        padding-left: 8px;
+        font-family: "Cuprum", sans-serif;
+      }
       .form {
         width: 100%;
         .form__wrapper {
           display: flex;
           flex-direction: column;
+          .input-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 47%;
+          }
           .form__name {
             display: flex;
             flex-direction: column;
@@ -309,19 +326,26 @@
               flex-direction: row;
               width: 100%;
               gap: 20%;
-              .form__name--input {
+              .input-wrapper {
                 width: 47%;
-                font-family: "Cuprum", sans-serif;
-                font-size: 16px;
-                color: $text-color;
-                height: 30px;
-                border: none;
-                border-bottom: 1px solid $text-color;
-                background-color: #f9f9f9;
-                outline: none;
-                margin-bottom: 10px;
-                &:hover {
-                  border-bottom: 1px solid $orange-color;
+
+                .form__name--input {
+                  width: 100%;
+                  font-family: "Cuprum", sans-serif;
+                  font-size: 16px;
+                  color: $text-color;
+                  height: 30px;
+                  border: none;
+                  border-bottom: 1px solid $text-color;
+                  background-color: #f9f9f9;
+                  outline: none;
+                  margin-bottom: 10px;
+                  &:hover {
+                    border-bottom: 1px solid $orange-color;
+                  }
+                  &.error {
+                    border-bottom: 1px solid #8b0000;
+                  }
                 }
               }
             }
@@ -384,9 +408,8 @@
                 .form__name--inputs {
                   display: flex;
                   gap: 20%;
-
-                  .form__name--input {
-                    width: 47%;
+                  .input-wrapper {
+                    width: calc(50% - 10px);
                   }
                 }
               }
@@ -398,6 +421,13 @@
 
                 .registration-form__field {
                   width: 47%;
+                  .input-wrapper {
+                    width: 100%;
+
+                    .registration-form__input {
+                      width: 100%;
+                    }
+                  }
                 }
               }
             }
@@ -415,6 +445,14 @@
 
                 .registration-form__field {
                   width: 47%;
+
+                  .input-wrapper {
+                    width: 100%;
+
+                    .registration-form__input {
+                      width: 100%;
+                    }
+                  }
                 }
               }
 
@@ -424,7 +462,15 @@
                 gap: 20%;
 
                 .registration-form__field {
-                  width: 47%;
+                  width: 47%; // Match the width used in address fields
+
+                  .input-wrapper {
+                    width: 100%;
+
+                    .registration-form__input {
+                      width: 100%;
+                    }
+                  }
                 }
 
                 .house-number-bus-container {
@@ -460,6 +506,9 @@
 
                 &:hover {
                   border-bottom: 1px solid $orange-color;
+                }
+                &.error {
+                  border-bottom: 1px solid #8b0000;
                 }
               }
             }
@@ -500,6 +549,9 @@
 
             &:focus {
               border-bottom: 2px solid #ff9900;
+            }
+            &.error {
+              border-bottom: 1px solid #8b0000;
             }
           }
         }
@@ -611,7 +663,6 @@
               }
             }
             .description__columns-bottom {
-              // flex-direction: column;
               margin-top: 0;
             }
             .camp-description__bottom-columns {
@@ -625,10 +676,17 @@
           .registration-form__contacts {
             .registration-form__contact-details {
               flex-direction: column;
-              gap: 10px;
+              gap: 20px;
 
               .registration-form__field {
                 width: 100%;
+                .input-wrapper {
+                  width: 100%;
+                }
+
+                & + .registration-form__field {
+                  margin-top: 20px;
+                }
               }
             }
 
@@ -638,7 +696,7 @@
                 gap: 20px;
 
                 .form__name--input {
-                  width: 47%;
+                  width: 100%;
                 }
               }
             }
@@ -646,28 +704,41 @@
             .registration-form__address {
               .postcode-gemeente-row {
                 flex-direction: column;
-                gap: 10px;
+                gap: 0;
 
                 .registration-form__field {
                   width: 100%;
+
+                  & + .registration-form__field {
+                    margin-top: 20px;
+                  }
                 }
               }
 
               .street-row {
                 flex-direction: column;
-                gap: 10px;
+                gap: 0;
 
                 .registration-form__field {
                   width: 100%;
+
+                  & + .registration-form__field {
+                    margin-top: 20px;
+                  }
                 }
 
                 .house-number-bus-container {
                   width: 100%;
-                  flex-direction: row;
-                  gap: 20px;
+                  flex-direction: column;
+                  gap: 0;
+                  margin-top: 20px;
 
                   .registration-form__field {
-                    flex: 1;
+                    width: 100%;
+
+                    & + .registration-form__field {
+                      margin-top: 20px;
+                    }
                   }
                 }
               }
