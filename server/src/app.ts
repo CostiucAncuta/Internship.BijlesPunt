@@ -7,6 +7,7 @@ import authRoutes from "./routes/authRoutes";
 import formRoutes from "./routes/inquireFormsRoutes";
 import summerCampsRoutes from "./routes/summerCampsRoutes";
 import cookieParser from "cookie-parser";
+import lessonRequestRoutes from "./routes/lessonRequestRoutes";
 
 const app = express();
 
@@ -27,5 +28,6 @@ app.use("/api/auth", authRoutes);
 app.use("/api/coaches", coachRoutes);
 app.use("/api/contact-form", formRoutes);
 app.use("/api/summer-camps", summerCampsRoutes);
+app.use("/api/lesson-request", lessonRequestRoutes);
 
 export default app;

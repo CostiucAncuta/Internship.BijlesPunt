@@ -29,7 +29,10 @@ export default function Footer() {
           <p className={styles["footer__top-text"]}>BE0700384738</p>
         </div>
         <div className={styles["footer__top-link"]}>
-          <a href="#" className={styles["footer__top-link--info"]}>
+          <a
+            onClick={handleMailtoClick}
+            className={styles["footer__top-link--info"]}
+          >
             info@bijlespunt.be
           </a>
         </div>

@@ -279,6 +279,11 @@ export default function CoachRegistration() {
       if (updatedValue.length > 15) return;
     }
 
+    if (name === "socialSecurityNumber") {
+      updatedValue = value.replace(/[^0-9]/g, "");
+      if (updatedValue.length > 11) return;
+    }
+
     setFormData((prev) => ({
       ...prev,
       [name]: updatedValue,
@@ -392,65 +397,6 @@ export default function CoachRegistration() {
       </p>
     );
 
-  const formatRijksregister = (value: string) => {
-    // Видаляємо всі нецифрові символи
-    let digitsOnly = value.replace(/\D/g, "");
-
-    // Обмежуємо довжину до 11 цифр
-    if (digitsOnly.length > 11) {
-      digitsOnly = digitsOnly.slice(0, 11);
-    }
-
-    // Форматуємо як YY.MM.DD-XXX.XX
-    let formatted = "";
-    if (digitsOnly.length > 0) formatted += digitsOnly.slice(0, 2);
-    if (digitsOnly.length > 2) formatted += "." + digitsOnly.slice(2, 4);
-    if (digitsOnly.length > 4) formatted += "." + digitsOnly.slice(4, 6);
-    if (digitsOnly.length > 6) formatted += "-" + digitsOnly.slice(6, 9);
-    if (digitsOnly.length > 9) formatted += "." + digitsOnly.slice(9, 11);
-
-    return formatted;
-  };
-
-  const validateRijksregister = (value: string) => {
-    const regex = /^\d{2}\.\d{2}\.\d{2}-\d{3}\.\d{2}$/;
-    if (!regex.test(value)) return "Ongeldig formaat (bijv. 96.07.15-721.13)";
-
-    const digitsOnly = value.replace(/\D/g, "");
-    const birthDate = `19${digitsOnly.slice(0, 2)}-${digitsOnly.slice(
-      2,
-      4
-    )}-${digitsOnly.slice(4, 6)}`;
-
-    if (isNaN(Date.parse(birthDate))) return "Ongeldige geboortedatum";
-
-    return "";
-  };
-
-  const handleNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawValue = e.target.value;
-    const cursorPosition = e.target.selectionStart || 0;
-
-    const digitsBeforeFormat = formData.socialSecurityNumber.replace(
-      /\D/g,
-      ""
-    ).length;
-    const formattedValue = formatRijksregister(rawValue);
-    const digitsAfterFormat = formattedValue.replace(/\D/g, "").length;
-
-    setFormData((prev) => ({ ...prev, socialSecurityNumber: formattedValue }));
-
-    const error = validateRijksregister(formattedValue);
-    setErrors((prev) => ({ ...prev, socialSecurityNumber: error }));
-
-    // Відновлення позиції курсора після додавання точок і дефісів
-    setTimeout(() => {
-      let newCursorPos =
-        cursorPosition + (digitsAfterFormat - digitsBeforeFormat);
-      e.target.setSelectionRange(newCursorPos, newCursorPos);
-    }, 0);
-  };
-
   return (
     <main className={styles.page}>
       <form className={styles["registration-form"]} onSubmit={onSubmit}>
@@ -476,7 +422,7 @@ export default function CoachRegistration() {
                 placeholder="Voornaam van de coach"
               />
               {errors && errors.firstName && (
-                <p style={{ color: "red" }}>{errors.firstName}</p>
+                <p className={styles["no-access"]}>{errors.firstName}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -496,7 +442,7 @@ export default function CoachRegistration() {
                 placeholder="Naam van de coach"
               />
               {errors && errors.lastName && (
-                <p style={{ color: "red" }}>{errors.lastName}</p>
+                <p className={styles["no-access"]}>{errors.lastName}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -518,7 +464,7 @@ export default function CoachRegistration() {
                 onChange={handleInputChange}
               />
               {errors && errors.birthDate && (
-                <p style={{ color: "red" }}>{errors.birthDate}</p>
+                <p className={styles["no-access"]}>{errors.birthDate}</p>
               )}
             </div>
             <div className={styles["registration-form__field"]}>
@@ -534,11 +480,13 @@ export default function CoachRegistration() {
                 type="text"
                 name="socialSecurityNumber"
                 value={formData.socialSecurityNumber}
-                onChange={handleNumberChange}
+                onChange={handleInputChange}
                 placeholder="Vul het rijksregisternummer in"
               />
               {errors && errors.socialSecurityNumber && (
-                <p style={{ color: "red" }}>{errors.socialSecurityNumber}</p>
+                <p className={styles["no-access"]}>
+                  {errors.socialSecurityNumber}
+                </p>
               )}
             </div>
             <div className={styles["registration-form__textarea"]}>
@@ -638,10 +586,11 @@ export default function CoachRegistration() {
               </div>
               {errors && errors.duplicateSubject && (
                 <p
+                  className={styles["no-access"]}
                   style={{
-                    color: "red",
                     marginLeft: "40px",
                     marginTop: "10px",
+                    marginRight: "40px",
                   }}
                 >
                   {errors.duplicateSubject}
@@ -649,10 +598,11 @@ export default function CoachRegistration() {
               )}
               {errors && errors.subjects && (
                 <p
+                  className={styles["no-access"]}
                   style={{
-                    color: "red",
                     marginLeft: "40px",
                     marginTop: "10px",
+                    marginRight: "40px",
                   }}
                 >
                   {errors.subjects}
@@ -680,7 +630,7 @@ export default function CoachRegistration() {
                     placeholder="Uw email"
                   />
                   {errors && errors.email && (
-                    <p style={{ color: "red" }}>{errors.email}</p>
+                    <p className={styles["no-access"]}>{errors.email}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -704,10 +654,11 @@ export default function CoachRegistration() {
                 </div>
                 {errors && errors.contact && (
                   <p
+                    className={styles["no-access"]}
                     style={{
-                      color: "red",
                       marginLeft: "40px",
                       marginTop: "10px",
+                      marginRight: "40px",
                     }}
                   >
                     {errors.contact}
@@ -733,7 +684,7 @@ export default function CoachRegistration() {
                     placeholder="Postcode"
                   />
                   {errors && errors.postalCode && (
-                    <p style={{ color: "red" }}>{errors.postalCode}</p>
+                    <p className={styles["no-access"]}>{errors.postalCode}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -753,7 +704,7 @@ export default function CoachRegistration() {
                     placeholder="bijv. Brussel"
                   />
                   {errors && errors.city && (
-                    <p style={{ color: "red" }}>{errors.city}</p>
+                    <p className={styles["no-access"]}>{errors.city}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__field"]}>
@@ -773,7 +724,7 @@ export default function CoachRegistration() {
                     placeholder="bijv. Grotestraat"
                   />
                   {errors && errors.street && (
-                    <p style={{ color: "red" }}>{errors.street}</p>
+                    <p className={styles["no-access"]}>{errors.street}</p>
                   )}
                 </div>
                 <div className={styles["registration-form__house-flat"]}>
@@ -794,7 +745,9 @@ export default function CoachRegistration() {
                       placeholder="bijv. 31"
                     />
                     {errors && errors.houseNumber && (
-                      <p style={{ color: "red" }}>{errors.houseNumber}</p>
+                      <p className={styles["no-access"]}>
+                        {errors.houseNumber}
+                      </p>
                     )}
                   </div>
                   <div className={styles["registration-form__field"]}>
