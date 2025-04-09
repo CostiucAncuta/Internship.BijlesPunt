@@ -52,6 +52,29 @@ export const getCoaches = async (): Promise<any[] | null> => {
   }
 }
 
+// export const getCoachById = async (id: number, coachData: any) => {
+//   try{}
+// }
+export const editCoach = async (id: number, coachData: any) => {
+  try {
+    const response = await fetch(`${API_URL}/coaches/${id}`, {
+      method: "PATCH",
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: "include",
+      body: JSON.stringify(coachData),
+    })
+
+    if (response.ok) {
+      console.log(response)
+      return;
+    }
+  } catch (error) {
+    console.log("Network error:", error)
+  }
+}
+
 export const deleteCoach = async (id: number) => {
   try {
     const response = await fetch(`${API_URL}/coaches/${id}`, {

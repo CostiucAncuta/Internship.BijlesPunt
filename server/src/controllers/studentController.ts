@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
+import { assertExists } from "../utils/assert";
 const { validationResult } = require("express-validator");
 
 const prisma = new PrismaClient();
@@ -232,7 +233,7 @@ export const updateStudent = async (req: Request, res: Response) => {
   }
 };
 
-export const deleteStudent = async (req: Request, res: Response): Promise<Response> => {
+export const deleteStudent = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const studentId = Number(id);
@@ -242,9 +243,7 @@ export const deleteStudent = async (req: Request, res: Response): Promise<Respon
       include: { contactPerson: true },
     });
 
-    if (!student) {
-      return res.status(404).json({ error: "Student not found" });
-    }
+    assertExists(student, "Student not found");
 
     if (student.contactPersonId) {
       await prisma.contactPerson.delete({
@@ -254,10 +253,10 @@ export const deleteStudent = async (req: Request, res: Response): Promise<Respon
 
     await prisma.student.delete({ where: { id: studentId } });
 
-    return res.status(204).send(); 
+    res.status(204).send(); 
   } catch (error) {
     console.error("Error deleting student:", error);
-    return res.status(500).json({ error: "Error deleting student." });
+    res.status(500).json({ error: "Error deleting student." });
   }
 };
 
