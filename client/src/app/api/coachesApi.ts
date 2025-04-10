@@ -52,9 +52,25 @@ export const getCoaches = async (): Promise<any[] | null> => {
   }
 }
 
-// export const getCoachById = async (id: number, coachData: any) => {
-//   try{}
-// }
+export const getCoachById = async (id: number) => {
+  try{
+    const response = await fetch(`${API_URL}/coaches/${id}`,{
+      method:"GET",
+      credentials: "include"
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Failed fetching coach data');
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.log('Error fetching coach data: ', error);
+    return null;
+  }
+};
+
 export const editCoach = async (id: number, coachData: any) => {
   try {
     const response = await fetch(`${API_URL}/coaches/${id}`, {
@@ -66,10 +82,15 @@ export const editCoach = async (id: number, coachData: any) => {
       body: JSON.stringify(coachData),
     })
 
-    if (response.ok) {
-      console.log(response)
-      return;
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Error updating coach');
     }
+  
+      const updatedCoach = await response.json();
+      return updatedCoach;
+    
+    
   } catch (error) {
     console.log("Network error:", error)
   }
