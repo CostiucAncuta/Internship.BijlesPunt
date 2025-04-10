@@ -15,6 +15,10 @@ export default function StudentenLijst() {
     null
   );
   const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [studentToDelete, setStudentToDelete] = useState<StudentType | null>(
+    null
+  );
 
   const bijlespunt = "/images/logo_location.png";
 
@@ -80,7 +84,12 @@ export default function StudentenLijst() {
     }
   };
 
-  const handleDeleteStudent = async (id: number) => {
+  const handleDeleteStudent = (student: StudentType) => {
+    setStudentToDelete(selectedStudent);
+    setShowConfirmModal(true);
+  };
+
+  const handleConfirmDeleteStudent = async (id: number) => {
     try {
       await deleteStudent(id);
 
@@ -277,10 +286,36 @@ export default function StudentenLijst() {
                 </button>
                 <button
                   className={styles["student-details__delete-button"]}
-                  onClick={() => handleDeleteStudent(selectedStudent?.id)}
+                  onClick={() => {
+                    setStudentToDelete(selectedStudent);
+                    setShowConfirmModal(true);
+                  }}
                 >
                   Verwijderen
                 </button>
+              </div>
+            </div>
+          )}
+          {showConfirmModal && studentToDelete && (
+            <div className={styles["confirm-modal"]}>
+              <div className={styles["confirm-modal__content"]}>
+                <h3>
+                  Weet je zeker dat je student {studentToDelete.firstName}{" "}
+                  {studentToDelete.lastName} wilt verwijderen?
+                </h3>
+                <div className={styles["confirm-modal__buttons"]}>
+                  <button
+                    onClick={() => {
+                      handleConfirmDeleteStudent(studentToDelete.id);
+                      setShowConfirmModal(false);
+                    }}
+                  >
+                    Ja, verwijderen
+                  </button>
+                  <button onClick={() => setShowConfirmModal(false)}>
+                    Annuleren
+                  </button>
+                </div>
               </div>
             </div>
           )}
