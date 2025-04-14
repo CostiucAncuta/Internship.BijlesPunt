@@ -35,7 +35,7 @@ export default function Zomerkampen() {
     try {
       await summerCampsForm(formData);
       toast.success(
-        "Inschrijving succesvol! We nemen zo snel mogelijk contact met u op.",
+        `Je boeking is bevestigd! Een bevestigingsmail is verzonden naar ${formData.email}.`,
         {
           duration: 4000,
           position: "center",
