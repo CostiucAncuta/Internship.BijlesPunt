@@ -17,11 +17,9 @@ export default function Footer() {
   const handlePrivacy = () => {
     router.push("/pages/Privacy");
   };
-
-  const handleZomerkampen = () => {
-    router.push("/pages/zomerkampen");
+  const summerCamps = () => {
+    router.push("/pages/summerCamps");
   };
-
   const handleMailtoClick = (e: any) => {
     e.preventDefault();
     window.open("mailto:info@bijlespunt.be", "_blank");
@@ -88,7 +86,7 @@ export default function Footer() {
             className={styles["footer__link"]}
             onClick={(e) => {
               e.preventDefault();
-              handleZomerkampen();
+              summerCamps();
             }}
           >
             Zomerkampen

@@ -37,8 +37,8 @@ export default function Header() {
     window.addEventListener("storage", checkUser);
 
     const handleResize = () => {
-      setIsMobile(window.innerWidth <= 960);
-      if (window.innerWidth > 960) setMenuOpen(false);
+      setIsMobile(window.innerWidth <= 768);
+      if (window.innerWidth > 768) setMenuOpen(false);
     };
 
     handleResize();
@@ -95,9 +95,9 @@ export default function Header() {
     router.push("/pages/AskLessons");
   };
 
-  const handleZomerkampen = () => {
+  const handlesummerCamps = () => {
     setMenuOpen(false);
-    router.push("/pages/zomerkampen");
+    router.push("/pages/summerCamps");
   };
 
   const handleForms = () => {
@@ -168,7 +168,7 @@ export default function Header() {
           className={styles["header__link"]}
           onClick={(e) => {
             e.preventDefault();
-            handleZomerkampen();
+            handlesummerCamps();
           }}
         >
           Zomerkampen

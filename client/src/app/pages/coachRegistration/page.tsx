@@ -194,6 +194,7 @@ export default function CoachRegistration() {
     }
   };
 
+  //Prevents the user from selecting the same subject multiple times and Ensures at least one subject-level pair exists.
   useEffect(() => {
     setErrors((prevErrors) => {
       const newErrors = { ...prevErrors };
