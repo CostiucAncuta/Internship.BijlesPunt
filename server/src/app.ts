@@ -7,6 +7,7 @@ import authRoutes from "./routes/authRoutes";
 import formRoutes from "./routes/inquireFormsRoutes";
 import cookieParser from "cookie-parser";
 import lessonRequestRoutes from "./routes/lessonRequestRoutes";
+import dotenv from "dotenv";
 
 const app = express();
 
@@ -21,12 +22,13 @@ app.use(express.json());
 app.use(cors(corsOptions));
 app.use(cookieParser());
 
-
 app.use("/api/students", studentRoutes);
 app.use("/api/contact", contactPersonRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/coaches", coachRoutes);
 app.use("/api/contact-form", formRoutes);
 app.use("/api/lesson-request", lessonRequestRoutes);
+
+dotenv.config();
 
 export default app;

@@ -58,6 +58,11 @@ export default function AskLessons() {
     const { name, value } = e.target;
     let updatedValue = value;
 
+    if (name === "phoneNumber") {
+      updatedValue = value.replace(/[^0-9+]/g, ""); // Allow only digits and "+"
+      if (updatedValue.length > 15) return;
+    }
+
     setFormData((prevFormData) => ({
       ...prevFormData,
       [name]: updatedValue,
@@ -183,6 +188,7 @@ export default function AskLessons() {
                 onChange={handleInputChange}
                 className={styles["container-content__form--input"]}
               >
+                <option value="default">Kies het niveau</option>
                 <option value="lager">Lager</option>
                 <option value="middelbaar: eerste graad">
                   Middelbaar: eerste graad
