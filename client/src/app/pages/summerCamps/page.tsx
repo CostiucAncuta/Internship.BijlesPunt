@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import { Toaster } from "react-hot-toast";
+import toast from "react-hot-toast";
 import styles from "./page.module.scss";
 import Image from "next/image";
 import { summerCampsForm } from "../../api/summerCampsApi";
@@ -32,18 +34,35 @@ export default function Zomerkampen() {
 
     try {
       await summerCampsForm(formData);
-      alert(
-        "Inschrijving succesvol! We nemen zo snel mogelijk contact met u op."
+      toast.success(
+        "Inschrijving succesvol! We nemen zo snel mogelijk contact met u op.",
+        {
+          duration: 4000,
+          position: "center",
+          className: `${styles["toast-notification"]} ${styles["toast-notification--success"]}`,
+          icon: "🎉",
+        }
       );
       resetForm();
     } catch (error) {
       console.error("Error submitting form:", error);
-      alert("Er is iets misgegaan. Probeer het later opnieuw.");
+      toast.error("Er is iets misgegaan. Probeer het later opnieuw.", {
+        duration: 4000,
+        position: "center",
+        className: `${styles["toast-notification"]} ${styles["toast-notification--error"]}`,
+      });
     }
   };
 
   return (
     <main className={styles.page}>
+      <Toaster
+        containerStyle={{
+          top: "50%",
+          left: "50%",
+          transform: "translate(-50%, -50%)",
+        }}
+      />
       <div className={styles.banner}>
         <h1>
           <span className={styles.orange}>MAKERS</span> ZOMERKAMP
@@ -104,10 +123,7 @@ export default function Zomerkampen() {
                 <p>
                   Dit verkenningskamp is ideaal om te proeven van een aantal
                   maakconcepten, met als belangrijkste doel de deelnemers te
-                  inspireren.
-                </p>
-                <p>
-                  Tijdens dit creatieve kamp komen, naast de hardere
+                  inspireren. Tijdens dit creatieve kamp komen, naast de hardere
                   STEM-wetenschappen, belangrijke zachte vaardigheden aan bod.
                   Kinderen leren samen te werken, elkaar te helpen, ideeën te
                   presenteren en rekening te houden met elkaars interesses en
