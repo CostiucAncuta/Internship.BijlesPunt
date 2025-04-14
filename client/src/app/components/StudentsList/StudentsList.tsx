@@ -375,25 +375,100 @@ export default function StudentenLijst() {
                       onChange={handleInputChange}
                     />
                   </p>
-                  <h3 className={styles["student-details__subheading"]}>
-                    Contactpersoon Gegevens
-                  </h3>
-                  <p className={styles["student-details__category"]}>
-                    <strong>Voornaam: </strong>
-                    <input
-                      name="firstName"
-                      value={editedStudent.contactPerson?.firstName || ""}
-                      onChange={handleContactChange}
-                    />
-                  </p>
-                  <p className={styles["student-details__category"]}>
-                    <strong>Naam: </strong>
-                    <input
-                      name="lastName"
-                      value={editedStudent.contactPerson?.lastName || ""}
-                      onChange={handleContactChange}
-                    />
-                  </p>
+                  {editedStudent.contactPerson ? (
+                    <>
+                      <h3 className={styles["student-details__subheading"]}>
+                        Contactpersoon Gegevens
+                      </h3>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Voornaam: </strong>
+                        <input
+                          name="firstName"
+                          value={editedStudent.contactPerson.firstName || ""}
+                          onChange={handleContactChange}
+                        />
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Naam: </strong>
+                        <input
+                          name="lastName"
+                          value={editedStudent.contactPerson.lastName || ""}
+                          onChange={handleContactChange}
+                        />
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Email: </strong>
+                        <input
+                          name="email"
+                          value={editedStudent.contactPerson.email || ""}
+                          onChange={handleContactChange}
+                        />
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Telefoonnummer: </strong>
+                        <input
+                          name="phoneNumber"
+                          value={editedStudent.contactPerson.phoneNumber || ""}
+                          onChange={handleContactChange}
+                        />
+                      </p>
+
+                      <h3 className={styles["student-details__subheading"]}>
+                        Contactpersoon adres
+                      </h3>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Straat: </strong>
+                        <input
+                          name="street"
+                          value={editedStudent.contactPerson.street || ""}
+                          onChange={handleContactChange}
+                        />
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Postcode: </strong>
+                        <input
+                          name="postalCode"
+                          value={editedStudent.contactPerson.postalCode || ""}
+                          onChange={handleContactChange}
+                        />
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Gemeente: </strong>
+                        <input
+                          name="city"
+                          value={editedStudent.contactPerson.city || ""}
+                          onChange={handleContactChange}
+                        />
+                      </p>
+                    </>
+                  ) : (
+                    <button
+                      className={styles["student-details__edit-button"]}
+                      onClick={() => {
+                        setEditedStudent((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                contactPerson: {
+                                  firstName: "",
+                                  lastName: "",
+                                  email: "",
+                                  phoneNumber: "",
+                                  postalCode: "",
+                                  city: "",
+                                  street: "",
+                                  houseNumber: "",
+                                  bus: "",
+                                },
+                              }
+                            : prev
+                        );
+                      }}
+                    >
+                      Voeg contactpersoon toe
+                    </button>
+                  )}
+
                   <div className={styles["student-details__buttons"]}>
                     <button
                       onClick={handleSaveEdit}
