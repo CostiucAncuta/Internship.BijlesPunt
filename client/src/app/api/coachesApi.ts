@@ -92,7 +92,7 @@ export const editCoach = async (id: number, coachData: any) => {
     
     
   } catch (error) {
-    console.log("Network error:", error)
+    console.log("Error:", error)
   }
 }
 

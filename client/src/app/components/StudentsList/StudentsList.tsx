@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./StudentsList.module.scss";
-import { getStudent, deleteStudent } from "@/app/api/studentsApi";
+import { getStudent, deleteStudent, editStudent } from "@/app/api/studentsApi";
 
 export default function StudentenLijst() {
   const router = useRouter();
@@ -19,6 +19,8 @@ export default function StudentenLijst() {
   const [studentToDelete, setStudentToDelete] = useState<StudentType | null>(
     null
   );
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedStudent, setEditedStudent] = useState<StudentType | null>(null);
 
   const bijlespunt = "/images/logo_location.png";
 
@@ -36,15 +38,17 @@ export default function StudentenLijst() {
     city: string;
     street: string;
     houseNumber: string;
+    bus?: string;
     contactPerson?: {
-      firstName: string;
-      lastName: string;
-      email: string;
-      phoneNumber: string;
-      postalCode: string;
-      city: string;
-      street: string;
-      houseNumber: string;
+      firstName?: string;
+      lastName?: string;
+      email?: string;
+      phoneNumber?: string;
+      postalCode?: string;
+      city?: string;
+      street?: string;
+      houseNumber?: string;
+      bus?: string;
     };
   };
 
@@ -84,6 +88,57 @@ export default function StudentenLijst() {
     }
   };
 
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!editedStudent) return;
+    const { name, value } = e.target;
+    setEditedStudent({ ...editedStudent, [name]: value });
+  };
+
+  const handleEditStudent = async (id: number, studentData: any) => {
+    try {
+      await editStudent(id, studentData);
+    } catch (error) {
+      console.log("Error editing data: ", error);
+      alert("Error editing student.");
+    }
+  };
+
+  const handleStartEdit = () => {
+    if (!selectedStudent) return;
+    setIsEditing(true);
+
+    setEditedStudent({
+      ...selectedStudent,
+      contactPerson: selectedStudent.contactPerson ?? {
+        firstName: "",
+        lastName: "",
+        email: "",
+        phoneNumber: "",
+        postalCode: "",
+        city: "",
+        street: "",
+        houseNumber: "",
+        bus: "",
+      },
+    });
+  };
+
+  const handleContactChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+
+    setEditedStudent((prev) => {
+      if (!prev) return prev;
+
+      return {
+        ...prev,
+        contactPerson: {
+          ...(prev.contactPerson ?? {}),
+          [name]: value,
+        },
+      };
+    });
+  };
+
   const handleDeleteStudent = (student: StudentType) => {
     setStudentToDelete(selectedStudent);
     setShowConfirmModal(true);
@@ -104,6 +159,24 @@ export default function StudentenLijst() {
     } catch (error) {
       console.error("Error deleting student:", error);
       alert("Error deleting student.");
+    }
+  };
+
+  const handleSaveEdit = async () => {
+    if (!editedStudent) return;
+
+    try {
+      await handleEditStudent(editedStudent.id, editedStudent);
+
+      setStudent((prev) =>
+        prev.map((c) => (c.id === editedStudent.id ? editedStudent : c))
+      );
+      setSelectedStudent(editedStudent);
+      setIsEditing(false);
+      alert("Student succesvol bijgewerkt.");
+    } catch (error) {
+      console.log("Edit error: ", error);
+      alert("Fout bij het bijwerken van student.");
     }
   };
 
@@ -187,113 +260,281 @@ export default function StudentenLijst() {
           </ul>
           {selectedStudent && (
             <div className={styles["student-details"]}>
-              <h2 className={styles["student-details__heading"]}>
-                Studentgegevens
-              </h2>
-              <img src={bijlespunt} alt="" width={"200"} />
-              <h3 className={styles["student-details__subheading"]}>
-                Persoonlijke Gegevens
-              </h3>
-              <p className={styles["student-details__category"]}>
-                <strong>Voornaam:</strong> {selectedStudent.firstName}
-              </p>
-              <p className={styles["student-details__category"]}>
-                <strong>Naam:</strong> {selectedStudent.lastName}
-              </p>
-              <p className={styles["student-details__category"]}>
-                <strong>Email:</strong> {selectedStudent.email}
-              </p>
-              <p className={styles["student-details__category"]}>
-                <strong>Telefoonnummer:</strong> {selectedStudent.phoneNumber}
-              </p>
-              <p className={styles["student-details__category"]}>
-                <strong>Geboortedatum:</strong> {selectedStudent.birthDate}
-              </p>
-              <p className={styles["student-details__category"]}>
-                <strong>School:</strong> {selectedStudent.school}
-              </p>
-              <p className={styles["student-details__category"]}>
-                <strong>Studiejaar:</strong> {selectedStudent.studyYear}
-              </p>
-              <p className={styles["student-details__category"]}>
-                <strong>Studiegebied:</strong> {selectedStudent.studyField}
-              </p>
-              <h3 className={styles["student-details__subheading"]}>Adres</h3>
-              <p className={styles["student-details__category"]}>
-                {selectedStudent.postalCode} {selectedStudent.city}
-              </p>
-              <p className={styles["student-details__category"]}>
-                {selectedStudent.street} {selectedStudent.houseNumber}
-              </p>
-              {selectedStudent?.contactPerson ? (
+              {isEditing && editedStudent ? (
                 <>
+                  <h2 className={styles["student-details__heading"]}>
+                    Student Bewerken
+                  </h2>
                   <h3 className={styles["student-details__subheading"]}>
-                    Contactpersoon
+                    Persoonlijke Gegevens
                   </h3>
                   <p className={styles["student-details__category"]}>
-                    <strong>Voornaam:</strong>{" "}
-                    {selectedStudent.contactPerson.firstName}
+                    <strong>Voornaam: </strong>
+                    <input
+                      name="firstName"
+                      value={editedStudent.firstName}
+                      onChange={handleInputChange}
+                    />
                   </p>
                   <p className={styles["student-details__category"]}>
-                    <strong>Naam:</strong>{" "}
-                    {selectedStudent.contactPerson.lastName}
+                    <strong>Naam: </strong>
+                    <input
+                      name="lastName"
+                      value={editedStudent.lastName}
+                      onChange={handleInputChange}
+                    />
                   </p>
                   <p className={styles["student-details__category"]}>
-                    <strong>Email:</strong>{" "}
-                    {selectedStudent.contactPerson.email}
+                    <strong>Email: </strong>
+                    <input
+                      name="email"
+                      value={editedStudent.email}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Telefoonnummer: </strong>
+                    <input
+                      name="phoneNumber"
+                      value={editedStudent.phoneNumber}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Geboortedatum: </strong>
+                    <input
+                      name="birthDate"
+                      value={editedStudent.birthDate}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>School: </strong>
+                    <input
+                      name="school"
+                      value={editedStudent.school}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Studiejaar: </strong>
+                    <input
+                      name="studyYear"
+                      value={editedStudent.studyYear}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Studiegebied: </strong>
+                    <input
+                      name="studyField"
+                      value={editedStudent.studyField}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <h3 className={styles["student-details__subheading"]}>
+                    Adres
+                  </h3>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Postcode: </strong>
+                    <input
+                      name="postalCode"
+                      value={editedStudent.postalCode}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Gemeente: </strong>
+                    <input
+                      name="city"
+                      value={editedStudent.city}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Straat: </strong>
+                    <input
+                      name="street"
+                      value={editedStudent.street}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Huisnummer: </strong>
+                    <input
+                      name="houseNumber"
+                      value={editedStudent.houseNumber}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Bus: </strong>
+                    <input
+                      name="bus"
+                      value={editedStudent.bus}
+                      onChange={handleInputChange}
+                    />
+                  </p>
+                  <h3 className={styles["student-details__subheading"]}>
+                    Contactpersoon Gegevens
+                  </h3>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Voornaam: </strong>
+                    <input
+                      name="firstName"
+                      value={editedStudent.contactPerson?.firstName || ""}
+                      onChange={handleContactChange}
+                    />
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Naam: </strong>
+                    <input
+                      name="lastName"
+                      value={editedStudent.contactPerson?.lastName || ""}
+                      onChange={handleContactChange}
+                    />
+                  </p>
+                  <div className={styles["student-details__buttons"]}>
+                    <button
+                      onClick={handleSaveEdit}
+                      className={styles["student-details__close-button"]}
+                    >
+                      Opslaan
+                    </button>
+                    <button
+                      className={styles["student-details__edit-button"]}
+                      onClick={() => {
+                        setIsEditing(false);
+                        setEditedStudent(null);
+                      }}
+                    >
+                      Annuleren
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className={styles["student-details__heading"]}>
+                    Studentgegevens
+                  </h2>
+                  <img src={bijlespunt} alt="" width={"200"} />
+                  <h3 className={styles["student-details__subheading"]}>
+                    Persoonlijke Gegevens
+                  </h3>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Voornaam:</strong> {selectedStudent.firstName}
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Naam:</strong> {selectedStudent.lastName}
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Email:</strong> {selectedStudent.email}
                   </p>
                   <p className={styles["student-details__category"]}>
                     <strong>Telefoonnummer:</strong>{" "}
-                    {selectedStudent.contactPerson.phoneNumber}
+                    {selectedStudent.phoneNumber}
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Geboortedatum:</strong> {selectedStudent.birthDate}
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>School:</strong> {selectedStudent.school}
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Studiejaar:</strong> {selectedStudent.studyYear}
+                  </p>
+                  <p className={styles["student-details__category"]}>
+                    <strong>Studiegebied:</strong> {selectedStudent.studyField}
                   </p>
                   <h3 className={styles["student-details__subheading"]}>
-                    Contactpersoon Adres
+                    Adres
                   </h3>
-                  {selectedStudent.contactPerson.postalCode ||
-                  selectedStudent.contactPerson.street ||
-                  selectedStudent.contactPerson.houseNumber ? (
+
+                  <p className={styles["student-details__category"]}>
+                    <strong>Straat:</strong> {selectedStudent.street}{" "}
+                    {selectedStudent.houseNumber}
+                    {selectedStudent.bus && `, bus ${selectedStudent.bus}`}
+                  </p>
+                  <p className={styles["coach-details__category"]}>
+                    <strong>Postcode:</strong> {selectedStudent.postalCode}
+                  </p>
+                  <p className={styles["coach-details__category"]}>
+                    <strong>Gemeente:</strong> {selectedStudent.city}
+                  </p>
+                  {selectedStudent?.contactPerson ? (
                     <>
+                      <h3 className={styles["student-details__subheading"]}>
+                        Contactpersoon
+                      </h3>
                       <p className={styles["student-details__category"]}>
-                        {selectedStudent.contactPerson.postalCode}{" "}
-                        {selectedStudent.contactPerson.city}
+                        <strong>Voornaam:</strong>{" "}
+                        {selectedStudent.contactPerson.firstName}
                       </p>
                       <p className={styles["student-details__category"]}>
+                        <strong>Naam:</strong>{" "}
+                        {selectedStudent.contactPerson.lastName}
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Email:</strong>{" "}
+                        {selectedStudent.contactPerson.email}
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Telefoonnummer:</strong>{" "}
+                        {selectedStudent.contactPerson.phoneNumber}
+                      </p>
+                      <h3 className={styles["student-details__subheading"]}>
+                        Contactpersoon adres
+                      </h3>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Straat:</strong>{" "}
                         {selectedStudent.contactPerson.street}{" "}
                         {selectedStudent.contactPerson.houseNumber}
+                        {selectedStudent.contactPerson.bus &&
+                          `, bus ${selectedStudent.contactPerson.bus}`}
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Postcode:</strong>{" "}
+                        {selectedStudent.contactPerson.postalCode}
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Gemeente:</strong>{" "}
+                        {selectedStudent.contactPerson.city}
                       </p>
                     </>
                   ) : (
                     <p className={styles["student-details__category"]}>
-                      <i>Same Student address</i>
+                      <i>Geen contactpersoon</i>
                     </p>
                   )}
-                </>
-              ) : (
-                <p className={styles["student-details__category"]}>
-                  <i>Geen contactpersoon</i>
-                </p>
-              )}
 
-              <div className={styles["student-details__buttons"]}>
-                <button
-                  className={styles["student-details__close-button"]}
-                  onClick={handleCloseDetails}
-                >
-                  Sluiten
-                </button>
-                <button className={styles["student-details__edit-button"]}>
-                  Bewerking
-                </button>
-                <button
-                  className={styles["student-details__delete-button"]}
-                  onClick={() => {
-                    setStudentToDelete(selectedStudent);
-                    setShowConfirmModal(true);
-                  }}
-                >
-                  Verwijderen
-                </button>
-              </div>
+                  <div className={styles["student-details__buttons"]}>
+                    <button
+                      className={styles["student-details__close-button"]}
+                      onClick={handleCloseDetails}
+                    >
+                      Sluiten
+                    </button>
+                    <button
+                      className={styles["student-details__edit-button"]}
+                      onClick={() => {
+                        setIsEditing(true);
+                        setEditedStudent(selectedStudent);
+                      }}
+                    >
+                      Bewerking
+                    </button>
+                    <button
+                      className={styles["student-details__delete-button"]}
+                      onClick={() => {
+                        setStudentToDelete(selectedStudent);
+                        setShowConfirmModal(true);
+                      }}
+                    >
+                      Verwijderen
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           )}
           {showConfirmModal && studentToDelete && (

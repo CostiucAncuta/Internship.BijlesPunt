@@ -311,12 +311,12 @@ export default function CoachLijst() {
                   <div className={styles["coach-details__buttons"]}>
                     <button
                       onClick={handleSaveEdit}
-                      className={styles["coach-details__edit-button"]}
+                      className={styles["coach-details__close-button"]}
                     >
                       Opslaan
                     </button>
                     <button
-                      className={styles["coach-details__close-button"]}
+                      className={styles["coach-details__edit-button"]}
                       onClick={() => {
                         setIsEditing(false);
                         setEditedCoach(null);
@@ -359,7 +359,7 @@ export default function CoachLijst() {
                   <p className={styles["coach-details__category"]}>
                     <strong>Straat:</strong> {selectedCoach.street}{" "}
                     {selectedCoach.houseNumber}
-                    {selectedCoach.bus && `, bus: ${selectedCoach.bus}`}
+                    {selectedCoach.bus && `, bus ${selectedCoach.bus}`}
                   </p>
                   <p className={styles["coach-details__category"]}>
                     <strong>Postcode:</strong> {selectedCoach.postalCode}

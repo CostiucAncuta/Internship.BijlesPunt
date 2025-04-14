@@ -73,7 +73,7 @@ export const getCoachById = async (req: Request, res: Response) => {
       },
     });
 
-  assertExists(coach, )
+  assertExists(coach);
 
     const decryptedCoach = {
       ...coach,

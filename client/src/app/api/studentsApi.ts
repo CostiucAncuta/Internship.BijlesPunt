@@ -41,8 +41,6 @@ export const createStudent = async (
   }
 };
 
-//TODO: API get
-
 export const getStudent = async () => {
   try {
     const response = await fetch(`${API_URL}/students`,{
@@ -63,7 +61,47 @@ export const getStudent = async () => {
   }
 };
 
-//TODO: API delete
+export const getStudentById = async (id: number) => {
+  try {
+    const response = await fetch(`${API_URL}/students/${id}`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Failed fetching student data.')
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.log('Error fetching student data: ', error);
+    return null;
+  }
+};
+
+export const editStudent = async (id: number, studentData: any) => {
+  try {
+    const response = await fetch(`${API_URL}/students/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify(studentData),
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Error updating student.')
+    }
+
+    const updatedStudent = await response.json();
+    return updatedStudent;
+  } catch (error) {
+    console.log("Error: ", error)
+  }
+}
 
 export const deleteStudent = async (id: number) => {
   try {
@@ -103,26 +141,3 @@ export const searchStudent = async (firstName: string) => {
     throw error;
   }
 };
-
-
-//TODO: API update
-// export const updateStudent = async (id: any, studentData: any) => {
-//   try {
-//     const response = await fetch(
-//       `${API_URL}/students/${id}`,
-//       {
-//         method: "PUT",
-//         headers: { "Content-Type": "application/json" },
-//         body: JSON.stringify(studentData),
-//       }
-//     );
-
-//     if (!response.ok) {
-//       throw new Error("Error updating student");
-//     }
-//     return await response.json();
-//   } catch (error) {
-//     console.log(error);
-//     throw error;
-//   }
-// };
