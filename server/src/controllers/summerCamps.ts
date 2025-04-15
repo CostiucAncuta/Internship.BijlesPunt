@@ -3,7 +3,7 @@ import { Request, Response } from "express";
 
 const prisma = new PrismaClient();
 
-interface SummerCamps {
+interface SummerCamp {
   firstName: string;
   lastName: string;
   parentFirstName: string;
@@ -21,7 +21,7 @@ interface SummerCamps {
   notes: string;
 }
 
-export const summerCamps = async (req: Request, res: Response) => {
+export const summerCamp = async (req: Request, res: Response) => {
   //gets data from request
   const {
     firstName,
@@ -39,11 +39,11 @@ export const summerCamps = async (req: Request, res: Response) => {
     dropOffBefore9,
     pickUpAfter16,
     notes,
-  }: SummerCamps = req.body;
+  }: SummerCamp = req.body;
 
   try {
     //saves to DB
-    const summerCamps = await prisma.summerCamps.create({
+    const summerCamp = await prisma.summerCamp.create({
       data: {
         firstName,
         lastName,
@@ -62,20 +62,20 @@ export const summerCamps = async (req: Request, res: Response) => {
         notes,
       },
     });
-    res.status(201).json(summerCamps);
+    res.status(201).json(summerCamp);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error sending message" });
   }
 };
 
-export const getSummerCamps = async (req: Request, res: Response) => {
+export const getSummerCamp = async (req: Request, res: Response) => {
   try {
     // Fetching all info from the database
-    const summerCamps = await prisma.summerCamps.findMany();
+    const summerCamp = await prisma.summerCamp.findMany();
 
     // Returning the correct variable in the response
-    res.status(200).json(summerCamps);
+    res.status(200).json(summerCamp);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error getting the SummerCamps info" });
