@@ -313,30 +313,30 @@ export const editStudent = async (req: Request, res: Response) => {
     if (dataToUpdate.bus !== undefined) updatedFields.bus = dataToUpdate.bus;
     if (dataToUpdate.birthDate) updatedFields.birthDate = new Date(dataToUpdate.birthDate);
     
+    const updatedContactFields: any = {};
+    const contact = dataToUpdate.contactPerson;
+
+    if (contact) {
+      const setContactEncryptedField = (field: string) => {
+        const { encrypted, hashed } = encryptAndHash(contact[field]);
+        updatedContactFields[`${field}Encrypted`] = encrypted;
+        updatedContactFields[`${field}Hash`] = hashed;
+      };
+
+      if (contact.firstName) setContactEncryptedField("firstName");
+      if (contact.lastName) setContactEncryptedField("lastName");
+      if (contact.email) setContactEncryptedField("email");
+      if (contact.phoneNumber) setContactEncryptedField("phoneNumber");
+      if (contact.street) setContactEncryptedField("street");
+      if (contact.houseNumber) setContactEncryptedField("houseNumber");
+      if (contact.bus !== undefined) updatedContactFields.bus = contact.bus;
+      if (contact.postalCode) updatedContactFields.postalCode = contact.postalCode;
+      if (contact.city) updatedContactFields.city = contact.city;
+    }
+
     if (dataToUpdate.contactPersonId) {
       updatedFields.contactPersonId = dataToUpdate.contactPersonId;
-    } else {
-      // Si no tiene contactPersonId, entonces solo actualizamos o creamos el contacto
-      const updatedContactFields: any = {};
-      const contact = dataToUpdate.contactPerson;
-    
-      if (contact) {
-        const setContactEncryptedField = (field: string) => {
-          const { encrypted, hashed } = encryptAndHash(contact[field]);
-          updatedContactFields[`${field}Encrypted`] = encrypted;
-          updatedContactFields[`${field}Hash`] = hashed;
-        };
-    
-        if (contact.firstName) setContactEncryptedField("firstName");
-        if (contact.lastName) setContactEncryptedField("lastName");
-        if (contact.email) setContactEncryptedField("email");
-        if (contact.phoneNumber) setContactEncryptedField("phoneNumber");
-        if (contact.street) setContactEncryptedField("street");
-        if (contact.houseNumber) setContactEncryptedField("houseNumber");
-        if (contact.bus !== undefined) updatedContactFields.bus = contact.bus;
-        if (contact.postalCode) updatedContactFields.postalCode = contact.postalCode;
-        if (contact.city) updatedContactFields.city = contact.city;
-      }
+    }
     
     const updatedStudent = await prisma.student.update({
       where: { id: Number(id) },
