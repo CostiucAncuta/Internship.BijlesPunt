@@ -82,6 +82,34 @@ export const getStudentById = async (id: number) => {
 
 export const editStudent = async (id: number, studentData: any) => {
   try {
+
+    console.log("Payload que mando al backend:", studentData);
+
+    // if (studentData.contactPersonId && studentData.contactPerson) {
+    //   delete studentData.contactPerson;
+    // }
+
+    if (studentData.contactPerson && !studentData.contactPersonId) {
+      const contactResponse = await fetch(`${API_URL}/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(studentData.contactPerson),
+      });
+
+      if (!contactResponse.ok) {
+        throw new Error("Failed to create contact person.");
+      }
+
+      const contactPerson = await contactResponse.json();
+      studentData.contactPersonId = contactPerson.id; // Asignar el ID de la persona de contacto
+
+      // Eliminar el campo contactPerson ya que lo hemos procesado
+      delete studentData.contactPerson;
+    }
+
     const response = await fetch(`${API_URL}/students/${id}`, {
       method: "PATCH",
       headers: {

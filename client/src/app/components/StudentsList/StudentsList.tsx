@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./StudentsList.module.scss";
 import { getStudent, deleteStudent, editStudent } from "@/app/api/studentsApi";
+import { createContactPerson } from "@/app/api/contactPersonsApi";
 
 export default function StudentenLijst() {
   const router = useRouter();
@@ -39,7 +40,9 @@ export default function StudentenLijst() {
     street: string;
     houseNumber: string;
     bus?: string;
+    contactPersonId?: number;
     contactPerson?: {
+      id?: number;
       firstName?: string;
       lastName?: string;
       email?: string;
@@ -166,12 +169,29 @@ export default function StudentenLijst() {
     if (!editedStudent) return;
 
     try {
-      await handleEditStudent(editedStudent.id, editedStudent);
+      let updatedStudent = { ...editedStudent };
+
+      // Si no tiene contactPersonId pero sí tiene info de contacto:
+      if (!editedStudent.contactPersonId && editedStudent.contactPerson) {
+        const newContact = await createContactPerson(
+          editedStudent.contactPerson
+        );
+        console.log("Nueva persona de contacto creada:", newContact);
+        updatedStudent.contactPersonId = newContact.id;
+      }
+
+      // if (updatedStudent.contactPersonId) {
+      //   delete updatedStudent.contactPerson;
+      // }
+
+      console.log("➡️ Final payload to send:", updatedStudent);
+
+      await handleEditStudent(updatedStudent.id, updatedStudent);
 
       setStudent((prev) =>
-        prev.map((c) => (c.id === editedStudent.id ? editedStudent : c))
+        prev.map((c) => (c.id === updatedStudent.id ? updatedStudent : c))
       );
-      setSelectedStudent(editedStudent);
+      setSelectedStudent(updatedStudent);
       setIsEditing(false);
       alert("Student succesvol bijgewerkt.");
     } catch (error) {
@@ -437,6 +457,14 @@ export default function StudentenLijst() {
                         <input
                           name="city"
                           value={editedStudent.contactPerson.city || ""}
+                          onChange={handleContactChange}
+                        />
+                      </p>
+                      <p className={styles["student-details__category"]}>
+                        <strong>Bus: </strong>
+                        <input
+                          name="bus"
+                          value={editedStudent.contactPerson.bus || ""}
                           onChange={handleContactChange}
                         />
                       </p>
