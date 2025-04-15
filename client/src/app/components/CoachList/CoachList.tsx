@@ -87,6 +87,37 @@ export default function CoachLijst() {
     }
   };
 
+  // Agregar esto dentro del componente CoachLijst
+
+  const handleSubjectChange = (
+    index: number,
+    field: "subject" | "educationalLevel",
+    value: string
+  ) => {
+    if (!editedCoach) return;
+
+    const updatedSubjectsAndLevels = [...editedCoach.subjectsAndLevels];
+    updatedSubjectsAndLevels[index] = {
+      ...updatedSubjectsAndLevels[index],
+      [field]: value,
+    };
+
+    setEditedCoach({
+      ...editedCoach,
+      subjectsAndLevels: updatedSubjectsAndLevels,
+    });
+  };
+
+  const handleAddSubjectLevel = () => {
+    if (!editedCoach) return;
+
+    const newSubjectLevel = { subject: "", educationalLevel: "" };
+    setEditedCoach({
+      ...editedCoach,
+      subjectsAndLevels: [...editedCoach.subjectsAndLevels, newSubjectLevel],
+    });
+  };
+
   const handleDeleteCoach = (coach: CoachType) => {
     setCoachToDelete(selectedCoach);
     setShowConfirmModal(true);
@@ -307,7 +338,60 @@ export default function CoachLijst() {
                       onChange={handleInputChange}
                     />
                   </p>
-
+                  <h3 className={styles["coach-details__subheading"]}>
+                    Vak & Onderwijsniveau
+                  </h3>
+                  <section className={styles["coach-details__category"]}>
+                    <table className={styles["subjects-table"]}>
+                      <thead>
+                        <tr>
+                          <th>Vak</th>
+                          <th>Onderwijsniveau</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {editedCoach.subjectsAndLevels.map(
+                          (subjectLevel, index) => (
+                            <tr key={index}>
+                              <td>
+                                <input
+                                  type="text"
+                                  value={subjectLevel.subject}
+                                  onChange={(e) =>
+                                    handleSubjectChange(
+                                      index,
+                                      "subject",
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              </td>
+                              <td>
+                                <input
+                                  type="text"
+                                  value={subjectLevel.educationalLevel}
+                                  onChange={(e) =>
+                                    handleSubjectChange(
+                                      index,
+                                      "educationalLevel",
+                                      e.target.value
+                                    )
+                                  }
+                                />
+                              </td>
+                            </tr>
+                          )
+                        )}
+                      </tbody>
+                    </table>
+                    <button
+                      type="button"
+                      className={styles["add-subject-button"]}
+                      onClick={handleAddSubjectLevel}
+                    >
+                      Voeg vak & onderwijsniveau toe
+                    </button>
+                  </section>
                   <div className={styles["coach-details__buttons"]}>
                     <button
                       onClick={handleSaveEdit}
