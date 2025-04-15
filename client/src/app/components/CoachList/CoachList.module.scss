@@ -1,4 +1,4 @@
-@import "@/app/globals.scss";
+@use "@/app/globals.scss" as *;
 
 .page-component {
   .page-heading {
@@ -234,7 +234,6 @@
 .subjects-table i {
   font-style: italic;
 }
-
 
 @media (max-width: 768px) {
   .page-component {

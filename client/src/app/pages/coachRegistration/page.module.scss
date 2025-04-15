@@ -1,4 +1,4 @@
-@import "@/app/globals.scss";
+@use "@/app/globals.scss" as *;
 
 .page {
   display: flex;
@@ -316,7 +316,7 @@
 
 .no-access {
   background-color: #ac1b1b;
-  color:  #ffffff;
+  color: #ffffff;
   border-radius: 8px;
   padding: 2px 8px;
   width: auto;
