@@ -8,6 +8,7 @@ import formRoutes from "./routes/inquireFormsRoutes";
 import summerCampsRoutes from "./routes/summerCampsRoutes";
 import cookieParser from "cookie-parser";
 import lessonRequestRoutes from "./routes/lessonRequestRoutes";
+import dotenv from "dotenv";
 
 const app = express();
 
@@ -29,5 +30,7 @@ app.use("/api/coaches", coachRoutes);
 app.use("/api/contact-form", formRoutes);
 app.use("/api/summer-camps", summerCampsRoutes);
 app.use("/api/lesson-request", lessonRequestRoutes);
+
+dotenv.config();
 
 export default app;
