@@ -55,6 +55,38 @@ export const sendEmailThroughBrevo = async ({
   });
 };
 
+export const sendAdminNotificationEmail = async ({
+  childName,
+  parentName,
+  selectedPeriod,
+  dropOffBefore9,
+  pickUpAfter16,
+  notes,
+}: {
+  childName: string;
+  parentName: string;
+  selectedPeriod: string;
+  dropOffBefore9: boolean;
+  pickUpAfter16: boolean;
+  notes?: string;
+}) => {
+  return await sendEmailThroughBrevo({
+    to: "yannick@3dsoftwarelab.com",
+    subject: "Nieuwe Zomerkamp Registratie",
+    html: `
+    <h2>Nieuwe registratie voor Makers Zomerkamp</h2>
+    <ul>
+    <li>Kind: ${childName} </li>
+    <li>Ouder: ${parentName} </li>
+    <li>Periode: ${selectedPeriod}</li>
+   ${dropOffBefore9 ? "<li><strong>Vooropvang:</strong> vanaf 8h</li>" : ""}
+  ${pickUpAfter16 ? "<li><strong>Naopvang:</strong> tot 18h</li>" : ""}
+      </ul>
+       ${notes ? `<h2>Opmerkingen</h2><p>${notes}</p>` : ""}
+    `,
+  });
+};
+
 export const sendSummerCampRegistrationEmail = async ({
   to,
   childFirstName,

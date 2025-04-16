@@ -1,6 +1,9 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
-import { sendSummerCampRegistrationEmail } from "../lib/brevo";
+import {
+  sendAdminNotificationEmail,
+  sendSummerCampRegistrationEmail,
+} from "../lib/brevo";
 
 const prisma = new PrismaClient();
 
@@ -84,6 +87,14 @@ export const summerCamp = async (req: Request, res: Response) => {
       notes: notes,
     });
 
+    await sendAdminNotificationEmail({
+      childName: `${firstName} ${lastName}`,
+      parentName: `${parentFirstName} ${parentLastName}`,
+      selectedPeriod,
+      dropOffBefore9,
+      pickUpAfter16,
+      notes,
+    });
     res.status(201).json(summerCamp);
   } catch (error) {
     console.error(error);
