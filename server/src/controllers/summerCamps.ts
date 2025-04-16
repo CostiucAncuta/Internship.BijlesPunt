@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
+import { sendSummerCampRegistrationEmail } from "../lib/brevo";
 
 const prisma = new PrismaClient();
 
@@ -62,10 +63,31 @@ export const summerCamp = async (req: Request, res: Response) => {
         notes,
       },
     });
+
+    await sendSummerCampRegistrationEmail({
+      to: email,
+      childFirstName: firstName,
+      childLastName: lastName,
+      parentFirstName: parentFirstName,
+      parentLastName: parentLastName,
+      phoneNumber: phoneNumber,
+      address: {
+        street: street,
+        houseNumber: houseNumber,
+        bus: bus,
+        postalCode: postalCode,
+        city: city,
+      },
+      selectedPeriod: selectedPeriod,
+      dropOffBefore9: dropOffBefore9,
+      pickUpAfter16: pickUpAfter16,
+      notes: notes,
+    });
+
     res.status(201).json(summerCamp);
   } catch (error) {
     console.error(error);
-    res.status(500).json({ error: "Error sending message" });
+    res.status(500).json({ error: "Error processing registration" });
   }
 };
 

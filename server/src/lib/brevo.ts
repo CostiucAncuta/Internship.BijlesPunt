@@ -4,6 +4,8 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
+// console.log("API Key:", process.env.BREVO_API_KEY);
+
 const makeRequestToBrevo = async ({
   path,
   data,
