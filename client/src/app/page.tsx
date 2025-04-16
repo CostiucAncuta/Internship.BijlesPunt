@@ -51,10 +51,15 @@ export default function Home() {
       newErrors.email = "Ongeldig e-mailadres.";
     }
 
-    if (formData.phoneNumber && !/^\+?\d{8,15}$/.test(formData.phoneNumber)) {
+    if (!formData.phoneNumber) {
       newErrors.phoneNumber =
         "Het telefoonnummer moet tussen de 8 en 15 cijfers bevatten";
     }
+
+    if (!formData.subject) {
+      newErrors.subject = "Onderwerp is verplicht.";
+    }
+
     if (!formData.message) {
       newErrors.message = "Bericht is verplicht.";
     }
@@ -67,6 +72,11 @@ export default function Home() {
   ) => {
     const { name, value } = e.target;
     let updatedValue = value;
+
+    if (name === "phoneNumber") {
+      updatedValue = value.replace(/[^0-9+]/g, ""); // Allow only digits and "+"
+      if (updatedValue.length > 15) return;
+    }
 
     setFormData((prevFormData) => ({
       ...prevFormData,
@@ -113,7 +123,7 @@ export default function Home() {
   };
 
   return (
-    <div className={styles["page"]}>
+    <div className={styles.page}>
       <section className={styles["title-page"]}>
         <h1 className={styles["title-page__heading"]}>BijlesPunt</h1>
         <p className={styles["title-page__moto"]}>
@@ -275,7 +285,7 @@ export default function Home() {
               )}
               <input
                 className={styles["contact-page__form--input"]}
-                id="onderwerp"
+                id="subject"
                 type="text"
                 name="subject"
                 value={formData.subject}

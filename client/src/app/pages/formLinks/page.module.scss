@@ -1,4 +1,4 @@
-@import "@/app/globals.scss";
+@use "@/app/globals.scss" as *;
 
 .page {
   display: flex;
@@ -17,8 +17,8 @@
     border-radius: 12px;
     padding: 10px 14px;
     &:hover {
-        background-color: darken($orange-color, 10%);
-        color: darken($blue-color, 20%);
+      background-color: darken($orange-color, 10%);
+      color: darken($blue-color, 20%);
     }
   }
   .page__link--coach {
@@ -32,8 +32,8 @@
     border-radius: 12px;
     padding: 10px 14px;
     &:hover {
-        background-color: darken($blue-color, 10%);
-        color: $orange-color;
+      background-color: darken($blue-color, 10%);
+      color: $orange-color;
     }
   }
 }

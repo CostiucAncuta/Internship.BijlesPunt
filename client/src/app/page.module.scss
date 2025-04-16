@@ -1,4 +1,4 @@
-@import "@/app/globals.scss";
+@use "@/app/globals.scss" as *;
 
 @keyframes fadeInUp {
   from {
@@ -119,7 +119,8 @@
     flex-direction: row;
     justify-content: center;
     gap: 180px;
-    height: 80vh;
+    min-height: 80vh;
+    height: auto;
     overflow: hidden;
     .contact-page__info {
       position: relative;
@@ -155,7 +156,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 80vh;
+      min-height: 100dvh;
       background-color: rgba(0, 0, 0, 0.5);
       z-index: 1;
     }
@@ -165,6 +166,7 @@
       margin-top: 80px;
       width: 400px;
       height: auto;
+      margin-bottom: 30px;
       .contact-page__form--container {
         background-color: #f9f9f9;
         display: flex;
@@ -184,8 +186,8 @@
         .contact-page__form--content {
           display: flex;
           flex-direction: column;
-          justify-content: center;
-          align-items: center;
+          justify-content: flex-start;
+          align-items: flex-start;
           width: 360px;
           gap: 10px;
           margin-bottom: 30px;
@@ -193,21 +195,31 @@
             display: flex;
             flex-direction: row;
             gap: 34px;
-            .contact-page__form--input {
-              font-family: "Cuprum", sans-serif;
-              font-size: 16px;
-              color: $text-color;
-              width: 160px;
-              height: 30px;
-              border: none;
-              border-bottom: 1px solid $text-color;
-              background-color: #f9f9f9;
-              outline: none;
-              &:hover {
-                border-bottom: 2px solid $orange-color;
+            .input-wrapper {
+              display: flex;
+              flex-direction: column;
+              gap: 0; // Apila el input y el mensaje de error
+              .contact-page__form--input {
+                font-family: "Cuprum", sans-serif;
+                font-size: 16px;
+                color: $text-color;
+                width: 160px;
+                height: 30px;
+                border: none;
+                border-bottom: 1px solid $text-color;
+                background-color: #f9f9f9;
+                outline: none;
+                &:hover {
+                  border-bottom: 2px solid $orange-color;
+                }
+              }
+              .no-access {
+                color: #ac1b1b;
+                border-radius: 8px; /* Ajusta el valor para más o menos curvatura */
+                padding: 0;
+                text-align: left;
               }
             }
-           
           }
           .contact-page__form--input {
             font-family: "Cuprum", sans-serif;
@@ -261,17 +273,17 @@
   }
 }
 
-.input-wrapper {
-  display: flex;
-  flex-direction: column; // Apila el input y el mensaje de error
-}
+// .input-wrapper {
+//   display: flex;
+//   flex-direction: column; // Apila el input y el mensaje de error
+// }
 
 .no-access {
   color: #ac1b1b;
   border-radius: 8px; /* Ajusta el valor para más o menos curvatura */
-  padding: 2px 8px;
+  padding: 0;
+  text-align: left;
 }
-
 
 @media (min-width: 768px) and (max-width: 1024px) {
   .page {
