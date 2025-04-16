@@ -172,13 +172,6 @@ export default function StudentenLijst() {
       let updatedStudent = { ...editedStudent };
 
       // Si no tiene contactPersonId pero sí tiene info de contacto:
-      if (!editedStudent.contactPersonId && editedStudent.contactPerson) {
-        const newContact = await createContactPerson(
-          editedStudent.contactPerson
-        );
-        console.log("Nueva persona de contacto creada:", newContact);
-        updatedStudent.contactPersonId = newContact.id;
-      }
 
       // if (updatedStudent.contactPersonId) {
       //   delete updatedStudent.contactPerson;
