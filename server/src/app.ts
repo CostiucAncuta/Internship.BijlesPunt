@@ -13,8 +13,11 @@ import dotenv from "dotenv";
 const app = express();
 
 const corsOptions = {
-  origin: "http://localhost:3000",
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+  origin: [
+    "http://localhost:3000", // For local development
+    "http://dev.bijlespunt.be", // For your production website
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
 };
