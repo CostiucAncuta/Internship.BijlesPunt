@@ -85,7 +85,6 @@ export default function Zomerkampen() {
       </div>
       <div className={styles.container}>
         <div className={styles["container-content"]}>
-          {/* <h1 className={styles["container-content__heading"]}>Zomerkampen</h1> */}
           <div className={styles["camp-description"]}>
             <h4 className={styles["camp-description__main"]}>
               Heeft jouw zoon of dochter een onuitputtelijke experimenteer- en
