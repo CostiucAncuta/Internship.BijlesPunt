@@ -2,6 +2,8 @@ import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
 
+import { assertExists } from "../utils/assert";
+
 const prisma = new PrismaClient();
 
 // Add interfaces for type safety
@@ -58,6 +60,38 @@ export const getCoaches = async (req: Request, res: Response) => {
     res.status(500).json({ error: "Error getting coaches." });
   }
 };
+
+export const getCoachById = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const coach = await prisma.coach.findUnique({
+      where: {
+        id: Number(id)
+      },
+      include: { 
+        subjectsAndLevels: true
+      },
+    });
+
+  assertExists(coach);
+
+    const decryptedCoach = {
+      ...coach,
+      firstName: decryptData(coach.firstNameEncrypted),
+      lastName: decryptData(coach.lastNameEncrypted),
+      socialSecurityNumber: decryptData(coach.socialSecurityNumberEncrypted),
+      email: decryptData(coach.emailEncrypted),
+      phoneNumber: decryptData(coach.phoneNumberEncrypted),
+      street: decryptData(coach.streetEncrypted),
+      houseNumber: decryptData(coach.houseNumberEncrypted),
+    };
+
+    res.status(200).json(decryptedCoach);
+  } catch (error) {
+    console.log("Error finding coach:", error);
+    res.status(500).json({ error: "Error fetching coach." });
+  }
+}
 
 export const createCoach = async (req: Request, res: Response) => {
   try {
@@ -139,6 +173,74 @@ export const createCoach = async (req: Request, res: Response) => {
     res.status(500).json({ error: "Error creating coach." });
   }
 };
+
+export const editCoach = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const dataToUpdate = req.body;
+    const updatedFields: any = {};
+
+    const setEncryptedField = (field: string, fieldName: string) => {
+      const { encrypted, hashed } = encryptAndHash(dataToUpdate[field]);
+      updatedFields[`${fieldName}Encrypted`] = encrypted;
+      updatedFields[`${fieldName}Hash`] = hashed;
+    };
+    
+
+    if (dataToUpdate.firstName) setEncryptedField("firstName", "firstName");
+    if (dataToUpdate.lastName) setEncryptedField("lastName", "lastName");
+    if (dataToUpdate.socialSecurityNumber) setEncryptedField("socialSecurityNumber", "socialSecurityNumber");
+    if (dataToUpdate.email) setEncryptedField("email", "email");
+    if (dataToUpdate.phoneNumber) setEncryptedField("phoneNumber", "phoneNumber");
+    if (dataToUpdate.street) setEncryptedField("street", "street");
+    if (dataToUpdate.houseNumber) setEncryptedField("houseNumber", "houseNumber"); 
+    if (dataToUpdate.postalCode) updatedFields.postalCode = dataToUpdate.postalCode;
+    if (dataToUpdate.city) updatedFields.city = dataToUpdate.city;
+    if (dataToUpdate.bus !== undefined) updatedFields.bus = dataToUpdate.bus;
+    if (dataToUpdate.birthDate) updatedFields.birthDate = new Date(dataToUpdate.birthDate);
+    if (dataToUpdate.notes !== undefined) updatedFields.notes = dataToUpdate.notes;
+
+    const updatedCoach = await prisma.coach.update({
+      where: { id:Number(id) },
+      data: updatedFields,
+    });
+
+    if (dataToUpdate.subjectsAndLevels && Array.isArray(dataToUpdate.subjectsAndLevels)) {
+      await prisma.subjectLevel.deleteMany({
+        where: { coachId: Number(id) },
+      });
+
+      await prisma.subjectLevel.createMany({
+        data: dataToUpdate.subjectsAndLevels.map((sl: any) => ({
+          coachId: Number(id),
+          subject: sl.subject,
+          educationalLevel: sl.educationalLevel,
+        })),
+      });
+    }
+
+    const coachWithSubjects = await prisma.coach.findUnique({
+      where: { id: Number(id) },
+      include: { subjectsAndLevels: true },
+    });
+
+    const decryptedCoach = {
+      ...coachWithSubjects,
+      firstName: decryptData(coachWithSubjects!.firstNameEncrypted),
+      lastName: decryptData(coachWithSubjects!.lastNameEncrypted),
+      socialSecurityNumber: decryptData(coachWithSubjects!.socialSecurityNumberEncrypted),
+      email: decryptData(coachWithSubjects!.emailEncrypted),
+      phoneNumber: decryptData(coachWithSubjects!.phoneNumberEncrypted),
+      street: decryptData(coachWithSubjects!.streetEncrypted),
+      houseNumber: decryptData(coachWithSubjects!.houseNumberEncrypted),
+    };
+
+    res.status(200).json(decryptedCoach);
+  } catch (error) {
+    console.error("Error editing coach:", error);
+    res.status(500).json({ error: "Error editing coach." });
+  }
+}
 
 export const deleteCoach = async (req: Request, res: Response) => {
   try {

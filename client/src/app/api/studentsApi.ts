@@ -7,6 +7,11 @@ export const createStudent = async (
 ) => {
   let accessToken = sessionStorage.getItem("accessToken");
 
+  if (!accessToken) {
+    console.error("No access token found.");
+    return;
+}
+
   try {
     const response = await fetch(`${API_URL}/students`, {
       method: "POST",
@@ -25,7 +30,9 @@ export const createStudent = async (
 
     if (response.ok) {
       const result = await response.json();
+      console.log(result);
       return result;
+      
     } else {
       throw new Error("API fout");
     }
@@ -34,11 +41,15 @@ export const createStudent = async (
   }
 };
 
-//TODO: API get
-
 export const getStudent = async () => {
   try {
-    const response = await fetch(`${API_URL}/students`);
+    const response = await fetch(`${API_URL}/students`,{
+      method: "GET",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
     if (!response.ok) {
       throw new Error("Error fetching students");
@@ -49,6 +60,96 @@ export const getStudent = async () => {
     throw error;
   }
 };
+
+export const getStudentById = async (id: number) => {
+  try {
+    const response = await fetch(`${API_URL}/students/${id}`, {
+      method: "GET",
+      credentials: "include"
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Failed fetching student data.')
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.log('Error fetching student data: ', error);
+    return null;
+  }
+};
+
+export const editStudent = async (id: number, studentData: any) => {
+  try {
+
+    console.log("Payload que mando al backend:", studentData);
+
+    // if (studentData.contactPersonId && studentData.contactPerson) {
+    //   delete studentData.contactPerson;
+    // }
+
+    if (studentData.contactPerson && !studentData.contactPersonId) {
+      const contactResponse = await fetch(`${API_URL}/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(studentData.contactPerson),
+      });
+
+      if (!contactResponse.ok) {
+        throw new Error("Failed to create contact person.");
+      }
+
+      const contactPerson = await contactResponse.json();
+      studentData.contactPersonId = contactPerson.id; // Asignar el ID de la persona de contacto
+
+      // Eliminar el campo contactPerson ya que lo hemos procesado
+      delete studentData.contactPerson;
+    }
+
+    const response = await fetch(`${API_URL}/students/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify(studentData),
+    })
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || 'Error updating student.')
+    }
+
+    const updatedStudent = await response.json();
+    return updatedStudent;
+  } catch (error) {
+    console.log("Error: ", error)
+  }
+}
+
+export const deleteStudent = async (id: number) => {
+  try {
+    const response = await fetch(`${API_URL}/students/${id}`, {
+      method: "DELETE",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+    })
+    if (response.ok) {
+      console.log(response)
+      return;
+    } else {
+      const errorData = await response.json();
+      throw new Error(errorData.error || "Unknown error.");
+    }
+  } catch (error) {
+    console.log(error);
+   
+  }
+}
 
 export const searchStudent = async (firstName: string) => {
   try {
@@ -68,26 +169,3 @@ export const searchStudent = async (firstName: string) => {
     throw error;
   }
 };
-
-//TODO: API update
-// export const updateStudent = async (id: any, studentData: any) => {
-//   try {
-//     const response = await fetch(
-//       `${API_URL}/students/${id}`,
-//       {
-//         method: "PUT",
-//         headers: { "Content-Type": "application/json" },
-//         body: JSON.stringify(studentData),
-//       }
-//     );
-
-//     if (!response.ok) {
-//       throw new Error("Error updating student");
-//     }
-//     return await response.json();
-//   } catch (error) {
-//     console.log(error);
-//     throw error;
-//   }
-// };
-//TODO: API delete

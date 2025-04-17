@@ -200,7 +200,6 @@ export default function UserRegistration() {
       } else {
         response = await createStudent(studentData);
       }
-
       alert("Succesvol geregistreerde student!");
       // router.push("/");
     } catch (error: any) {
@@ -449,8 +448,8 @@ export default function UserRegistration() {
               </div>
               {errors.student && (
                 <p
+                  className={styles["no-access"]}
                   style={{
-                    color: "#FF5A4C",
                     marginLeft: "40px",
                     marginTop: "10px",
                   }}

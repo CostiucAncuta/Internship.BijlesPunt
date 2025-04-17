@@ -1,6 +1,7 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
 import { encryptData, hashData, decryptData } from "../config/encrypt";
+import { assertExists } from "../utils/assert";
 const { validationResult } = require("express-validator");
 
 const prisma = new PrismaClient();
@@ -13,29 +14,45 @@ const encryptAndHash = (field: string) => {
 
 export const getStudents = async (req: Request, res: Response) => {
   try {
-    const students = await prisma.student.findMany();
+    const students = await prisma.student.findMany({
+      include: {
+        contactPerson: true,
+      }
+    });
 
     // Decrypt data before sending response
     const processedStudents = students.map((student) => {
-      const decryptFirstName = decryptData(student.firstNameEncrypted);
-      const decryptLastName = decryptData(student.lastNameEncrypted);
-      const decryptEmail = student.emailEncrypted
-        ? decryptData(student.emailEncrypted)
-        : null;
-      const decryptPhoneNumber = student.phoneNumberEncrypted
-        ? decryptData(student.phoneNumberEncrypted)
-        : null;
-      const decryptStreet = decryptData(student.streetEncrypted);
-      const decryptHouseNumber = decryptData(student.houseNumberEncrypted);
-
       return {
         ...student,
-        firstName: decryptFirstName,
-        lastName: decryptLastName,
-        email: decryptEmail,
-        phoneNumber: decryptPhoneNumber,
-        street: decryptStreet,
-        houseNumber: decryptHouseNumber,
+        firstName: decryptData(student.firstNameEncrypted),
+        lastName: decryptData(student.lastNameEncrypted),
+        email: student.emailEncrypted ? decryptData(student.emailEncrypted) : null,
+        phoneNumber: student.phoneNumberEncrypted ? decryptData(student.phoneNumberEncrypted) : null,
+        street: decryptData(student.streetEncrypted),
+        houseNumber: decryptData(student.houseNumberEncrypted),
+
+        contactPerson: student.contactPerson
+          ? {
+              id: student.contactPerson.id,
+              firstName: decryptData(student.contactPerson.firstNameEncrypted),
+              lastName: decryptData(student.contactPerson.lastNameEncrypted),
+              email: student.contactPerson.emailEncrypted
+                ? decryptData(student.contactPerson.emailEncrypted)
+                : null,
+              phoneNumber: student.contactPerson.phoneNumberEncrypted
+                ? decryptData(student.contactPerson.phoneNumberEncrypted)
+                : null,
+              street: student.contactPerson.streetEncrypted
+                ? decryptData(student.contactPerson.streetEncrypted)
+                : "",
+              houseNumber: student.contactPerson.houseNumberEncrypted
+                ? decryptData(student.contactPerson.houseNumberEncrypted)
+                : "",
+              bus: student.contactPerson.bus,
+              postalCode: student.contactPerson.postalCode,
+              city: student.contactPerson.city,
+            }
+          : null, 
       };
     });
 
@@ -45,6 +62,59 @@ export const getStudents = async (req: Request, res: Response) => {
     res.status(500).json({ error: "Error getting students." });
   }
 };
+
+export const getStudentById = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const student = await prisma.student.findUnique({
+      where: { 
+        id: Number(id) 
+      }, 
+      include: {
+         contactPerson: true 
+        },
+    });
+
+    assertExists(student);
+
+    const decryptedStudent = {
+      ...student,
+      firstName: decryptData(student.firstNameEncrypted),
+      lastName: decryptData(student.lastNameEncrypted),
+      email: student.emailEncrypted ? decryptData(student.emailEncrypted) : null,
+      phoneNumber: student.phoneNumberEncrypted ? decryptData(student.phoneNumberEncrypted) : null,
+      birthDate: student.birthDate, 
+      school: student.school,
+      studyYear: student.studyYear,
+      studyField: student.studyField,
+      street: decryptData(student.streetEncrypted),
+      houseNumber: decryptData(student.houseNumberEncrypted),
+      bus: student.bus,
+      city: student.city,
+      postalCode: student.postalCode,
+      contactPerson: student.contactPerson
+        ? {
+            id: student.contactPerson.id,
+            firstName: decryptData(student.contactPerson.firstNameEncrypted),
+            lastName: decryptData(student.contactPerson.lastNameEncrypted),
+            email: decryptData(student.contactPerson.emailEncrypted),
+            phoneNumber: decryptData(student.contactPerson.phoneNumberEncrypted),
+            street: decryptData(student.contactPerson.streetEncrypted),
+            houseNumber: decryptData(student.contactPerson.houseNumberEncrypted),
+            bus: student.contactPerson.bus,
+            postalCode: student.contactPerson.postalCode,
+            city: student.contactPerson.city,
+          }
+        : null,
+    };
+
+    res.status(200).json(decryptedStudent);
+
+  } catch (error) {
+    console.log("Error finding student: ", error);
+    res.status(500).json({ error: "Error fetching student." });
+  }
+}
 
 export const createStudent = async (req: Request, res: Response) => {
   try {
@@ -148,83 +218,119 @@ export const createStudent = async (req: Request, res: Response) => {
   }
 };
 
-export const updateStudent = async (req: Request, res: Response) => {
+export const editStudent = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const {
-      firstName,
-      lastName,
-      birthDate,
-      email,
-      phoneNumber,
-      school,
-      studyYear,
-      studyField,
-      notes,
-      postalCode,
-      city,
-      street,
-      houseNumber,
-      bus,
-    } = req.body;
+    const dataToUpdate = req.body;
+    // delete dataToUpdate.contactPerson;
+    const updatedFields: any = {};
 
-    // Encrypt and hash the sensitive fields
-    const { encrypted: encryptedFirstName, hashed: firstNameHash } =
-      encryptAndHash(firstName);
-    const { encrypted: encryptedLastName, hashed: lastNameHash } =
-      encryptAndHash(lastName);
-    const { encrypted: encryptedEmail, hashed: emailHash } =
-      encryptAndHash(email);
-    const { encrypted: encryptedPhoneNumber, hashed: phoneNumberHash } =
-      encryptAndHash(phoneNumber);
-    const { encrypted: encryptedStreet, hashed: streetHash } =
-      encryptAndHash(street);
-    const { encrypted: encryptedHouseNumber, hashed: houseNumberHash } =
-      encryptAndHash(houseNumber);
+    const setEncryptedField = (field: string, fieldName: string) => {
+      const { encrypted, hashed } = encryptAndHash(dataToUpdate[field]);
+      updatedFields[`${fieldName}Encrypted`] = encrypted;
+      updatedFields[`${fieldName}Hash`] = hashed;
+    };
 
+    if (dataToUpdate.firstName) setEncryptedField("firstName", "firstName");
+    if (dataToUpdate.lastName) setEncryptedField("lastName", "lastName");
+    if (dataToUpdate.email) setEncryptedField("email", "email");
+    if (dataToUpdate.phoneNumber) setEncryptedField("phoneNumber", "phoneNumber");
+    if (dataToUpdate.studyYear) updatedFields.studyYear = dataToUpdate.studyYear;
+    if (dataToUpdate.fieldOfStudy) updatedFields.fieldOfStudy = dataToUpdate.fieldOfStudy;
+    if (dataToUpdate.school) updatedFields.school = dataToUpdate.school;
+    if (dataToUpdate.street) setEncryptedField("street", "street");
+    if (dataToUpdate.houseNumber) setEncryptedField("houseNumber", "houseNumber"); 
+    if (dataToUpdate.postalCode) updatedFields.postalCode = dataToUpdate.postalCode;
+    if (dataToUpdate.city) updatedFields.city = dataToUpdate.city;
+    if (dataToUpdate.bus !== undefined) updatedFields.bus = dataToUpdate.bus;
+    if (dataToUpdate.birthDate) updatedFields.birthDate = new Date(dataToUpdate.birthDate);
+    
+    const updatedContactFields: any = {};
+    const contact = dataToUpdate.contactPerson;
+
+    if (contact) {
+      const setContactEncryptedField = (field: string) => {
+        const { encrypted, hashed } = encryptAndHash(contact[field]);
+        updatedContactFields[`${field}Encrypted`] = encrypted;
+        updatedContactFields[`${field}Hash`] = hashed;
+      };
+
+      if (contact.firstName) setContactEncryptedField("firstName");
+      if (contact.lastName) setContactEncryptedField("lastName");
+      if (contact.email) setContactEncryptedField("email");
+      if (contact.phoneNumber) setContactEncryptedField("phoneNumber");
+      if (contact.street) setContactEncryptedField("street");
+      if (contact.houseNumber) setContactEncryptedField("houseNumber");
+      if (contact.bus !== undefined) updatedContactFields.bus = contact.bus;
+      if (contact.postalCode) updatedContactFields.postalCode = contact.postalCode;
+      if (contact.city) updatedContactFields.city = contact.city;
+    }
+
+    if (dataToUpdate.contactPersonId) {
+      updatedFields.contactPersonId = dataToUpdate.contactPersonId;
+    }
+    
     const updatedStudent = await prisma.student.update({
       where: { id: Number(id) },
-      data: {
-        firstNameEncrypted: encryptedFirstName,
-        firstNameHash,
-        lastNameEncrypted: encryptedLastName,
-        lastNameHash,
-        birthDate,
-        emailEncrypted: encryptedEmail,
-        emailHash,
-        phoneNumberEncrypted: encryptedPhoneNumber,
-        phoneNumberHash,
-        school,
-        studyYear,
-        studyField,
-        notes,
-        postalCode,
-        city,
-        streetEncrypted: encryptedStreet,
-        streetHash,
-        houseNumberEncrypted: encryptedHouseNumber,
-        houseNumberHash,
-        bus,
-        updatedAt: new Date(),
-      },
+      data: updatedFields,
     });
 
-    res.status(200).json(updatedStudent);
+    if (Object.keys(updatedContactFields).length > 0) {
+      if (updatedStudent.contactPersonId) {
+       
+        await prisma.contactPerson.update({
+          where: { id: updatedStudent.contactPersonId },
+          data: updatedContactFields,
+        });
+      } else {
+
+        const newContact = await prisma.contactPerson.create({
+          data: updatedContactFields,
+        });
+    
+        await prisma.student.update({
+          where: { id: Number(id) },
+          data: {
+            contactPersonId: newContact.id,
+          },
+        });
+      }
+    }
+
+    res.status(200).json({ message: "Student updated successfully." });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Error trying to update the data." });
+    console.error("Error updating student:", error);
+    res.status(500).json({ error: "Failed to update student." });
   }
-};
+}
 
 export const deleteStudent = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    await prisma.student.delete({ where: { id: Number(id) } });
-    res.status(204).send();
+    const studentId = Number(id);
+
+    const student = await prisma.student.findUnique({
+      where: { id: studentId },
+      include: { contactPerson: true },
+    });
+
+    assertExists(student, "Student not found");
+
+    if (student.contactPersonId) {
+      await prisma.contactPerson.delete({
+        where: { id: student.contactPersonId },
+      });
+    }
+
+    await prisma.student.delete({ where: { id: studentId } });
+
+    res.status(204).send(); 
   } catch (error) {
+    console.error("Error deleting student:", error);
     res.status(500).json({ error: "Error deleting student." });
   }
 };
+
 
 export const searchStudentByName = async (req: Request, res: Response) => {
   try {

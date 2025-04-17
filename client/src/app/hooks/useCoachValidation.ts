@@ -43,7 +43,7 @@ export const useCoachValidation = () => {
 
     if (
       formData.socialSecurityNumber &&
-      !/^[\d.-]{15}$/.test(formData.socialSecurityNumber)
+      !/^\d{11}$/.test(formData.socialSecurityNumber)
     ) {
       newErrors.socialSecurityNumber = "Ongeldig rijksregisternummer.";
     }

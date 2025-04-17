@@ -19,7 +19,7 @@ export const adminLog = async (user: { email: string; password: string }) => {
     }
 
     const result = await response.json();
-    console.log("Respuesta de la API:", result);
+    console.log("API response:", result);
 
     if (result.accessToken) {
       sessionStorage.setItem("accessToken", result.accessToken);
