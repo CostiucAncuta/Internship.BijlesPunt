@@ -42,6 +42,10 @@ export const useSummerCampValidation = () => {
   const [formData, setFormData] = useState<SummerCampFormData>(initialFormData);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const isValidEmail = (email: string): boolean => {
+    return /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email);
+  };
+
   // Validation function
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -68,7 +72,9 @@ export const useSummerCampValidation = () => {
 
     if (!formData.email) {
       newErrors.email = "Dit veld is vereist.";
-    } else if (!/^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(formData.email)) {
+    } else if (
+      !/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/.test(formData.email)
+    ) {
       newErrors.email = "Voer een geldig e-mailadres in.";
     }
 
@@ -129,9 +135,24 @@ export const useSummerCampValidation = () => {
 
     setErrors((prevErrors) => {
       const newErrors = { ...prevErrors };
-      if (value.trim() !== "") {
-        delete newErrors[name];
+
+      // If it's the email field
+      if (name === "email") {
+        if (value.trim() === "") {
+          newErrors[name] = "Dit veld is vereist.";
+        } else if (!isValidEmail(value)) {
+          newErrors[name] = "Voer een geldig e-mailadres in.";
+        } else {
+          delete newErrors[name];
+        }
       }
+      // For all other fields
+      else {
+        if (value.trim() !== "") {
+          delete newErrors[name];
+        }
+      }
+
       return newErrors;
     });
   };
