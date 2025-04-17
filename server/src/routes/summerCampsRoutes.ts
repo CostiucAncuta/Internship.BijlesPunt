@@ -1,9 +1,9 @@
 import express from "express";
-import { getSummerCamps, summerCamps } from "../controllers/summerCamps";
+import { getSummerCamp, summerCamp } from "../controllers/summerCamps";
 
 const router = express.Router();
 
-router.post("/", summerCamps);
-router.get("/", getSummerCamps);
+router.post("/", summerCamp);
+router.get("/", getSummerCamp);
 
 export default router;

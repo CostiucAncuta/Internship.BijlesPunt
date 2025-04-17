@@ -86,6 +86,8 @@ export const useSummerCampValidation = () => {
 
     if (!formData.postalCode) {
       newErrors.postalCode = "Dit veld is vereist.";
+    } else if (!/^\d{4}$/.test(formData.postalCode)) {
+      newErrors.postalCode = "Ongeldige postcode. Gebruik 4 cijfers.";
     }
 
     if (!formData.city) {
@@ -118,7 +120,6 @@ export const useSummerCampValidation = () => {
           [name]: formattedValue,
         }));
       }
-      return;
     }
 
     setFormData((prev) => ({

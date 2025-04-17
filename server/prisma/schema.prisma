@@ -134,7 +134,7 @@ model ContactForm {
   updatedAt DateTime @updatedAt
 }
 
-model SummerCamps {
+model SummerCamp {
   id                Int       @id @default(autoincrement())
   // Child information
   firstName         String
