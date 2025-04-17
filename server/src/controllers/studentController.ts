@@ -14,6 +14,9 @@ const encryptAndHash = (field: string) => {
 
 export const getStudents = async (req: Request, res: Response) => {
   try {
+    const user = req.user;
+    console.log("Authenticated admin: ", user);
+
     const students = await prisma.student.findMany({
       include: {
         contactPerson: true,
@@ -220,6 +223,9 @@ export const createStudent = async (req: Request, res: Response) => {
 
 export const editStudent = async (req: Request, res: Response) => {
   try {
+    const user = req.user; 
+    console.log("Authenticated admin:", user)
+    
     const { id } = req.params;
     const dataToUpdate = req.body;
     // delete dataToUpdate.contactPerson;
@@ -306,6 +312,9 @@ export const editStudent = async (req: Request, res: Response) => {
 
 export const deleteStudent = async (req: Request, res: Response) => {
   try {
+    const user = req.user; 
+    console.log("Authenticated admin:", user)
+    
     const { id } = req.params;
     const studentId = Number(id);
 

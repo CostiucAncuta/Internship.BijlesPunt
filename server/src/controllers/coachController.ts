@@ -36,6 +36,8 @@ const encryptAndHash = (field: string) => {
 
 export const getCoaches = async (req: Request, res: Response) => {
   try {
+    const user = req.user; 
+    console.log("Authenticated admin:", user)
     const coaches = await prisma.coach.findMany({
       include: {
         subjectsAndLevels: true, // Include the subjects and levels when fetching coaches
@@ -176,6 +178,10 @@ export const createCoach = async (req: Request, res: Response) => {
 
 export const editCoach = async (req: Request, res: Response) => {
   try {
+
+    const user = req.user; 
+    console.log("Authenticated admin:", user) 
+    
     const { id } = req.params;
     const dataToUpdate = req.body;
     const updatedFields: any = {};
@@ -244,6 +250,9 @@ export const editCoach = async (req: Request, res: Response) => {
 
 export const deleteCoach = async (req: Request, res: Response) => {
   try {
+    const user = req.user; 
+    console.log("Authenticated admin:", user)
+
     const { id } = req.params;
 
     await prisma.subjectLevel.deleteMany({

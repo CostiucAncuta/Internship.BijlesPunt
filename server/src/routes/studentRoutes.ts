@@ -15,7 +15,7 @@ import {
 
 const router = Router();
 
-router.get("/", getStudents);
+router.get("/", verifyAdmin, getStudents);
 router.get("/:id", getStudentById);
 router.post(
   "/", verifyAdmin,
@@ -23,6 +23,6 @@ router.post(
   createStudent
 );
 //TODO: Create a ENDPOINT to get a student by ID.
-router.patch("/:id", editStudent);
-router.delete("/:id", deleteStudent);
+router.patch("/:id", verifyAdmin, editStudent);
+router.delete("/:id", verifyAdmin, deleteStudent);
 export default router;

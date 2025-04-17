@@ -1,6 +1,7 @@
 //API create
 import { API_URL } from "../config";
 import { refreshAccessToken } from "./auth";
+
 export const createStudent = async (
   studentData: any,
   contactPersonId?: number
@@ -42,14 +43,31 @@ export const createStudent = async (
 };
 
 export const getStudent = async () => {
+  let accessToken = sessionStorage.getItem("accessToken");
+
+  if (!accessToken) {
+    console.log("No access token found.");
+    return;
+  }
+
+  console.log("Viewing student list", accessToken);
+
   try {
     const response = await fetch(`${API_URL}/students`,{
       method: "GET",
       credentials: "include",
       headers: {
-        "Content-Type": "application/json",
+        "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}`,
       },
     });
+
+    if (response.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        return getStudent();
+      }
+      return { error: "Sessie verlopen, log opnieuw in." }
+    }
 
     if (!response.ok) {
       throw new Error("Error fetching students");
@@ -81,23 +99,29 @@ export const getStudentById = async (id: number) => {
 };
 
 export const editStudent = async (id: number, studentData: any) => {
+  let accessToken = sessionStorage.getItem("accessToken");
+
+  if (!accessToken) {
+    console.log("No access token found");
+    return;
+  }
+
   try {
 
     console.log("Payload que mando al backend:", studentData);
-
-    // if (studentData.contactPersonId && studentData.contactPerson) {
-    //   delete studentData.contactPerson;
-    // }
 
     if (studentData.contactPerson && !studentData.contactPersonId) {
       const contactResponse = await fetch(`${API_URL}/contact`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json", 
+          "Authorization": `Bearer ${accessToken}`
         },
         credentials: "include",
         body: JSON.stringify(studentData.contactPerson),
       });
+
+    
 
       if (!contactResponse.ok) {
         throw new Error("Failed to create contact person.");
@@ -114,10 +138,19 @@ export const editStudent = async (id: number, studentData: any) => {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
+        "Authorization": `Bearer ${accessToken}`
       },
       credentials: "include",
       body: JSON.stringify(studentData),
     })
+
+    if (response.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        return editStudent(id, studentData);
+      }
+      return { error: "Sessie verlopen, log opnieuw in."}
+    }
 
     if (!response.ok) {
       const errorData = await response.json();
@@ -132,12 +165,30 @@ export const editStudent = async (id: number, studentData: any) => {
 }
 
 export const deleteStudent = async (id: number) => {
+  let accessToken = sessionStorage.getItem("accessToken");
+
+  if (!accessToken) {
+    console.log("No access token found.")
+    return;
+  }
+
+  console.log("Sending DELETE request with token:", accessToken);
+
   try {
     const response = await fetch(`${API_URL}/students/${id}`, {
       method: "DELETE",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}` },
     })
+
+    if (response.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        return deleteStudent(id);
+      }
+      return { error: "Sessie verlopen, log opnieuw in." }
+    }
+
     if (response.ok) {
       console.log(response)
       return;
