@@ -3,6 +3,12 @@ import { API_URL } from "../config";
 
 export const createCoach = async (coachData: any) => {
   let accessToken = sessionStorage.getItem("accessToken");
+
+  if (!accessToken) {
+    console.error("No access token found.");
+    return;
+}
+
   try {
     const response = await fetch(`${API_URL}/coaches`, {
       method: "POST",
@@ -34,12 +40,30 @@ export const createCoach = async (coachData: any) => {
   }
 };
 
-export const getCoaches = async (): Promise<any[] | null> => {
+export const getCoaches = async () => {
+  let accessToken = sessionStorage.getItem("accessToken");
+
+  if (!accessToken) {
+    console.log("No access token found");
+    return;
+  }
+
+  console.log('Viewing coaches list', accessToken);
+
   try {
     const response = await fetch(`${API_URL}/coaches`, {
       method: "GET",
-      credentials: "include"
+      credentials: "include",
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}`},
     })
+
+    if (response.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        return getCoaches();
+      }
+      return { error: "Sessie verlopen, log opnieuw in." }
+    }
 
     if (!response.ok) {
       throw new Error('Failed to fetch coaches data')
@@ -72,15 +96,31 @@ export const getCoachById = async (id: number) => {
 };
 
 export const editCoach = async (id: number, coachData: any) => {
+  let accessToken = sessionStorage.getItem("accessToken");
+
+  if (!accessToken) {
+    console.log("No access token found");
+    return;
+  }
+
   try {
     const response = await fetch(`${API_URL}/coaches/${id}`, {
       method: "PATCH",
       headers: {
         'Content-Type': 'application/json',
+        'Authorization': `Bearer ${accessToken}`
       },
       credentials: "include",
       body: JSON.stringify(coachData),
     })
+
+    if (response.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        return editCoach(id, coachData);
+      }
+      return { error: "Sessie verlopen, log opnieuw in. "}
+    }
 
     if (!response.ok) {
       const errorData = await response.json();
@@ -97,12 +137,26 @@ export const editCoach = async (id: number, coachData: any) => {
 }
 
 export const deleteCoach = async (id: number) => {
+  let accessToken = sessionStorage.getItem("accessToken");
+
+  if (!accessToken) {
+    console.log("No access token found.");
+    return;
+  }
   try {
     const response = await fetch(`${API_URL}/coaches/${id}`, {
       method: "DELETE",
       credentials: "include",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${accessToken}` },
     })
+
+    if (response.status === 401) {
+      const newToken = await refreshAccessToken();
+      if (newToken) {
+        return deleteCoach(id);
+      }
+      return { error: "Sessie verlopen, log opnieuw in." }
+    }
 
     if (response.ok) {
       console.log(response)
