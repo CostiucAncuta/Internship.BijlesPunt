@@ -3,7 +3,8 @@ import {
   getStudents,
   createStudent,
   deleteStudent,
-  updateStudent,
+  editStudent,
+  getStudentById,
 } from "../controllers/studentController";
 
 import { verifyAdmin } from "../middleware/authMiddleware";
@@ -14,14 +15,14 @@ import {
 
 const router = Router();
 
-router.get("/", getStudents);
+router.get("/", verifyAdmin, getStudents);
+router.get("/:id", getStudentById);
 router.post(
   "/", verifyAdmin,
   [...validateStudent, handleValidationErrors],
   createStudent
 );
 //TODO: Create a ENDPOINT to get a student by ID.
-router.put("/:id", updateStudent);
-router.delete("/:id", deleteStudent);
-
+router.patch("/:id", verifyAdmin, editStudent);
+router.delete("/:id", verifyAdmin, deleteStudent);
 export default router;

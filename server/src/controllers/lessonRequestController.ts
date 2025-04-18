@@ -38,7 +38,7 @@ export const createLessonRequest = async (
 
     const sender = {
       name: "BijlesPunt",
-      email: "info@bijlespunt.be",
+      email: "yannick@bijlespunt.be",
     };
 
     const userHtml = `
@@ -94,12 +94,14 @@ export const createLessonRequest = async (
 </div>
 `;
 
+console.log("⏩ Klaar om email te verzenden naar gebruiker:", email);
+
     await axios.post(
       "https://api.brevo.com/v3/smtp/email",
       {
         sender,
         to: [{ email, name: `${firstName} ${lastName}` }],
-        subject: "Uw aanvraag is succesvol ontvangen!",
+        subject: "Uw bijlesaanvraag is succesvol ontvangen!",
         htmlContent: userHtml,
       },
       {
@@ -114,7 +116,7 @@ export const createLessonRequest = async (
       "https://api.brevo.com/v3/smtp/email",
       {
         sender,
-        to: [{ email: "volodymyry94@gmail.com", name: "Admin" }],
+        to: [{ email: "yannick@bijlespunt.be", name: "Admin" }],
         subject: "Nieuwe bijlesaanvraag via formulier",
         htmlContent: adminHtml,
       },

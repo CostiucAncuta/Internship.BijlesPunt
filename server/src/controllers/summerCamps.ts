@@ -43,7 +43,7 @@ export const summerCamp = async (req: Request, res: Response) => {
     dropOffBefore9,
     pickUpAfter16,
     notes,
-  }: SummerCamp = req.body;
+  } = req.body as SummerCamp;
 
   try {
     //saves to DB

@@ -14,7 +14,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@prisma/client": "^6.4.0",
+    "@prisma/client": "^6.5.0",
     "@types/express": "^5.0.0",
     "@types/node": "^22.10.9",
     "axios": "^1.8.4",

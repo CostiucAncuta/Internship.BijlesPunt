@@ -48,7 +48,7 @@ export const adminLogin = async (req: Request, res: Response): Promise<void> => 
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true, //The cookie won't be accesible with JS, avoiding XSS attacks.
             secure: process.env.NODE_ENV === 'production', //In production the cookie can be sent only in HTTPS
-            sameSite: 'strict',
+            sameSite: 'strict', //Other sites can't use your cookies
             maxAge: cookieAge, 
           });
 
@@ -82,7 +82,14 @@ export const refreshAccessToken = async (req: Request, res: Response): Promise<v
             where: { id: decoded.id },
         });
 
-        if (!user || user.refreshToken !== refreshToken) {
+        if (!user || !user.refreshToken) {
+            res.status(403).json({ ok: false, message: "Refresh token is ongeldig of verlopen." });
+            return;
+        }
+        
+
+        const isTokenValid = await verifyHashedRefreshToken(user.refreshToken, refreshToken);
+        if (!isTokenValid) {
             res.status(403).json({ ok: false, message: "Refresh token is ongeldig of verlopen." });
             return;
         }

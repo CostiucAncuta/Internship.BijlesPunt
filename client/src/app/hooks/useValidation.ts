@@ -6,7 +6,7 @@ export const useValidation = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validateForm = (formData: any, showContactPerson: boolean, useStudentAddress: boolean) => {
-    let newErrors: Record<string, string> = {};
+    const newErrors: Record<string, string> = {};
 
     if (!formData.student.firstName) {
       newErrors["firstName"] = "Voornaam is verplicht."
