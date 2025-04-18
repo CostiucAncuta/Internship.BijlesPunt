@@ -32,6 +32,8 @@ export default function Home() {
     message: "",
   });
 
+  const [showModal, setShowModal] = useState(false);
+
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
@@ -117,6 +119,8 @@ export default function Home() {
         subject: "",
         message: "",
       });
+
+      setShowModal(true);
     } catch (error) {
       console.error("Error submitting form:", error);
     }
@@ -318,6 +322,20 @@ export default function Home() {
           </form>
         </div>
       </section>
+      {showModal && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.modalContent}>
+            <h3>Bedankt voor je bericht!</h3>
+            <p>We nemen zo snel mogelijk contact met je op.</p>
+            <button
+              className={styles.modalButton}
+              onClick={() => setShowModal(false)}
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

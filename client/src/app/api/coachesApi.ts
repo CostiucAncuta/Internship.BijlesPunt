@@ -23,20 +23,21 @@ export const createCoach = async (coachData: any) => {
     if (response.status === 401) {
       const newToken = await refreshAccessToken();
       if (newToken) {
-        return createCoach(coachData);
+        return createCoach(coachData); // retry
       }
-      return { error: "Sessie verlopen, log opnieuw in." };
+      // ❗️важливо — не просто повернути об'єкт, а кинути помилку:
+      throw new Error("Sessie verlopen. Log opnieuw in.");
     }
 
     if (response.ok) {
+      return await response.json();
+    } else {
       const result = await response.json();
-      return result;
+      throw new Error(result.message || "Er is een fout opgetreden bij het registreren.");
     }
-    const result = await response.json();
-    return result;
   } catch (error) {
     console.error("Fout bij het aanmaken van coach:", error);
-    throw error; // Re-throw to handle in the component
+    throw error;
   }
 };
 

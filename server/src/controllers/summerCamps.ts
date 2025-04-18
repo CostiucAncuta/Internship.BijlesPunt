@@ -48,6 +48,7 @@ export const summerCamp = async (req: Request, res: Response) => {
   try {
     //saves to DB
     const summerCamp = await prisma.summerCamp.create({
+    const summerCamp = await prisma.summerCamp.create({
       data: {
         firstName,
         lastName,

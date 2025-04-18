@@ -17,6 +17,8 @@ export default function AskLessons() {
     message: "",
   });
 
+  const [showModal, setShowModal] = useState(false);
+
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
@@ -91,7 +93,7 @@ export default function AskLessons() {
     try {
       const result = await submitLessonRequest(formData);
       console.log("Lesaanvraag succesvol verzonden:", result);
-      alert("Uw aanvraag is verzonden!");
+      // alert("Uw aanvraag is verzonden!");
       // Очистити форму, якщо треба:
       setFormData({
         firstName: "",
@@ -102,9 +104,11 @@ export default function AskLessons() {
         phoneNumber: "",
         message: "",
       });
+
+      setShowModal(true);
     } catch (error) {
       console.error("Verzendfout:", error);
-      alert("Er is iets misgegaan bij het verzenden.");
+      // alert("Er is iets misgegaan bij het verzenden.");
     }
   };
 
@@ -276,6 +280,20 @@ export default function AskLessons() {
           </form>
         </div>
       </div>
+      {showModal && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.modalContent}>
+            <h3>Bedankt voor je bericht!</h3>
+            <p>We nemen zo snel mogelijk contact met je op.</p>
+            <button
+              className={styles.modalButton}
+              onClick={() => setShowModal(false)}
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

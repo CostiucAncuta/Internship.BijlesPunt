@@ -26,42 +26,43 @@ export const useCoachValidation = () => {
     let newErrors: ValidationErrors = {};
 
     if (!formData.firstName) {
-      newErrors.firstName = "Voornaam is verplicht."
+      newErrors.firstName = "Voornaam is verplicht.";
     }
 
     if (!formData.lastName) {
-      newErrors.lastName = "Naam is verplicht."
+      newErrors.lastName = "Naam is verplicht.";
     }
 
     if (!formData.birthDate) {
-      newErrors.birthDate = "Geboortedatum is verplicht."
+      newErrors.birthDate = "Geboortedatum is verplicht.";
     }
 
     if (!formData.socialSecurityNumber) {
-      newErrors.socialSecurityNumber = "Rijksregisternummer is verplicht."
+      newErrors.socialSecurityNumber = "Rijksregisternummer is verplicht.";
     }
 
     if (
       formData.socialSecurityNumber &&
       !/^\d{11}$/.test(formData.socialSecurityNumber)
     ) {
-      newErrors.socialSecurityNumber = "Ongeldig rijksregisternummer.";
+      newErrors.socialSecurityNumber =
+        "Rijksregisternummer moet exact 11 cijfers bevatten.";
     }
 
     if (!formData.postalCode) {
-      newErrors.postalCode = "Postcode is verplicht."
+      newErrors.postalCode = "Postcode is verplicht.";
     }
 
     if (!formData.city) {
-      newErrors.city = "Gemeente is verplicht."
+      newErrors.city = "Gemeente is verplicht.";
     }
 
     if (!formData.street) {
-      newErrors.street = "Straat is verplicht."
+      newErrors.street = "Straat is verplicht.";
     }
 
     if (!formData.houseNumber) {
-      newErrors.houseNumber = "Huisnummer is verplicht."
+      newErrors.houseNumber = "Huisnummer is verplicht.";
     }
 
     // Validate email and phone number
