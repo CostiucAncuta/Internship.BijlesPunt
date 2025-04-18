@@ -183,7 +183,7 @@ export default function UserRegistration() {
     // Clear previous backend validation state
     setBackendValidationFailed(false);
 
-    if (!validateForm(formData, showContactPerson)) return;
+    if (!validateForm(formData, showContactPerson, true)) return;
 
     try {
       let response;
@@ -580,9 +580,9 @@ export default function UserRegistration() {
                 student={formData.student}
                 contactPerson={formData.contactPerson}
                 setFormData={setFormData}
-                onSubmit={onSubmit}
+                // onSubmit={onSubmit}
                 errors={errors} // Pass errors
-                setErrors={setErrors} // Pass setErrors
+                setErrorsAction={setErrors} // Pass setErrors
               />
             )}
           </div>

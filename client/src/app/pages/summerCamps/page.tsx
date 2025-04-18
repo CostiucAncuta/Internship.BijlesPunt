@@ -38,7 +38,7 @@ export default function Zomerkampen() {
         `Je boeking is bevestigd! Een bevestigingsmail is verzonden naar ${formData.email}.`,
         {
           duration: 4000,
-          position: "center",
+          position: "bottom-center",
           className: `${styles["toast-notification"]} ${styles["toast-notification--success"]}`,
           icon: "🎉",
         }
@@ -48,7 +48,7 @@ export default function Zomerkampen() {
       console.error("Error submitting form:", error);
       toast.error("Er is iets misgegaan. Probeer het later opnieuw.", {
         duration: 4000,
-        position: "center",
+        position: "bottom-center",
         className: `${styles["toast-notification"]} ${styles["toast-notification--error"]}`,
       });
     }

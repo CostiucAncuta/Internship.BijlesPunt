@@ -28,15 +28,15 @@ const getContactPerson = async (): Promise<any[] | null> => {
   try {
     const response = await fetch(`${API_URL}/contact`, {
       method: "GET",
-      credentials: "include"
-    })
+      credentials: "include",
+    });
 
     if (!response.ok) {
-      throw new Error('Failed to fetch contact person data')
+      throw new Error("Failed to fetch contact person data");
     }
     return await response.json();
   } catch (error) {
-    console.log('Error fetching contact person data:', error);
+    console.log("Error fetching contact person data:", error);
     return null;
   }
-}
+};

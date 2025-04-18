@@ -8,13 +8,13 @@ export default function ContactPerson({
   setFormData,
   student,
   errors,
-  setErrors,
+  setErrorsAction,
 }: {
   contactPerson: any;
   setFormData: any;
   student: any;
   errors: Record<string, string>;
-  setErrors: (
+  setErrorsAction: (
     errors:
       | Record<string, string>
       | ((prev: Record<string, string>) => Record<string, string>)
@@ -75,7 +75,7 @@ export default function ContactPerson({
       return updatedFormData;
     });
 
-    setErrors((prevErrors) => {
+    setErrorsAction((prevErrors) => {
       const updatedErrors = { ...prevErrors };
 
       if (name === "firstName" && updatedValue) {
@@ -117,7 +117,7 @@ export default function ContactPerson({
     if (name === "email") {
       const emailRegex = /^[\w.-]+@[a-zA-Z\d.-]+\.[a-zA-Z\d.-]+$/;
       if (emailRegex.test(updatedValue)) {
-        setErrors((prevErrors: Record<string, string>) => {
+        setErrorsAction((prevErrors: Record<string, string>) => {
           const updatedErrors: Record<string, string> = { ...prevErrors };
           delete updatedErrors["contactPerson.email"];
           return updatedErrors;
@@ -129,7 +129,7 @@ export default function ContactPerson({
     if (name === "postalCode") {
       const postalCodeRegex = /^\d{4}$/;
       if (postalCodeRegex.test(updatedValue)) {
-        setErrors((prevErrors: Record<string, string>) => {
+        setErrorsAction((prevErrors: Record<string, string>) => {
           const updatedErrors: Record<string, string> = { ...prevErrors };
           delete updatedErrors["contactPerson.postalCode"];
           return updatedErrors;
