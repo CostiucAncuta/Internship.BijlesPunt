@@ -43,7 +43,7 @@ export const useSummerCampValidation = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const isValidEmail = (email: string): boolean => {
-    return /^[\w-.]+@([\w-]+\.)+[\w-]{2,4}$/.test(email);
+    return /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/.test(email);
   };
 
   // Validation function
@@ -72,9 +72,7 @@ export const useSummerCampValidation = () => {
 
     if (!formData.email) {
       newErrors.email = "Dit veld is vereist.";
-    } else if (
-      !/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/.test(formData.email)
-    ) {
+    } else if (!isValidEmail(formData.email)) {
       newErrors.email = "Voer een geldig e-mailadres in.";
     }
 
