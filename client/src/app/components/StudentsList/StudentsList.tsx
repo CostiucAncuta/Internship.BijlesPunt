@@ -169,7 +169,7 @@ export default function StudentenLijst() {
     if (!editedStudent) return;
 
     try {
-      let updatedStudent = { ...editedStudent };
+      const updatedStudent = { ...editedStudent };
 
       // Si no tiene contactPersonId pero sí tiene info de contacto:
 

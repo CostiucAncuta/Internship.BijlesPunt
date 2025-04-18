@@ -1,4 +1,5 @@
 @use "@/app/globals.scss" as *;
+@use "sass:color";
 
 .page {
   display: flex;
@@ -229,7 +230,7 @@
           cursor: pointer;
           border-radius: 10px;
           &:hover {
-            background-color: darken($orange-color, 10%);
+            background-color: color.adjust($orange-color, $lightness: -10%)
           }
         }
       }

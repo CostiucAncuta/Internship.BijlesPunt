@@ -2,7 +2,7 @@ import { refreshAccessToken } from "./auth";
 import { API_URL } from "../config";
 
 export const createCoach = async (coachData: any) => {
-  let accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
 
   if (!accessToken) {
     console.error("No access token found.");
@@ -42,7 +42,7 @@ export const createCoach = async (coachData: any) => {
 };
 
 export const getCoaches = async () => {
-  let accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
 
   if (!accessToken) {
     console.log("No access token found");
@@ -97,7 +97,7 @@ export const getCoachById = async (id: number) => {
 };
 
 export const editCoach = async (id: number, coachData: any) => {
-  let accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
 
   if (!accessToken) {
     console.log("No access token found");
@@ -138,7 +138,7 @@ export const editCoach = async (id: number, coachData: any) => {
 }
 
 export const deleteCoach = async (id: number) => {
-  let accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
 
   if (!accessToken) {
     console.log("No access token found.");
