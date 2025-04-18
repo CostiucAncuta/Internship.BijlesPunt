@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import styles from "./page.module.scss";
 import { createStudent } from "../../api/studentsApi";
@@ -11,7 +11,7 @@ import { useValidation } from "@/app/hooks/useValidation";
 
 export default function UserRegistration() {
   const router = useRouter();
-  const birthdateRef = useRef(null);
+  const [maxDate, setMaxDate] = useState("");
   const [showContactPerson, setShowContactPerson] = useState(false);
   const [backendValidationFailed, setBackendValidationFailed] = useState(false);
 
@@ -241,10 +241,8 @@ export default function UserRegistration() {
   }, [showContactPerson]);
 
   useEffect(() => {
-    if (birthdateRef.current) {
-      const today = new Date().toISOString().split("T")[0];
-      birthdateRef.current.max = today;
-    }
+    const today = new Date().toISOString().split("T")[0];
+    setMaxDate(today);
   }, []);
 
   if (isAdmin === null) return <p>Laden...</p>;
@@ -317,7 +315,7 @@ export default function UserRegistration() {
                 name="birthDate"
                 value={formData.student.birthDate}
                 onChange={handleInputChange}
-                ref={birthdateRef}
+                max={maxDate}
               />
               {errors.birthDate && (
                 <p className={styles["no-access"]}>{errors.birthDate}</p>

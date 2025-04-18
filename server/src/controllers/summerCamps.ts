@@ -43,7 +43,7 @@ export const summerCamps = async (req: Request, res: Response) => {
 
   try {
     //saves to DB
-    const summerCamps = await prisma.summerCamps.create({
+    const summerCamp = await prisma.summerCamp.create({
       data: {
         firstName,
         lastName,
@@ -62,7 +62,7 @@ export const summerCamps = async (req: Request, res: Response) => {
         notes,
       },
     });
-    res.status(201).json(summerCamps);
+    res.status(201).json(summerCamp);
   } catch (error) {
     console.error(error);
     res.status(500).json({ error: "Error sending message" });
@@ -72,7 +72,7 @@ export const summerCamps = async (req: Request, res: Response) => {
 export const getSummerCamps = async (req: Request, res: Response) => {
   try {
     // Fetching all info from the database
-    const summerCamps = await prisma.summerCamps.findMany();
+    const summerCamps = await prisma.summerCamp.findMany();
 
     // Returning the correct variable in the response
     res.status(200).json(summerCamps);

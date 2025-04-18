@@ -70,7 +70,7 @@ export const contactForm = async (req: Request, res: Response) => {
       {
         sender,
         to: [{ email, name: `${firstName} ${lastName}` }],
-        subject: "Uw aanvraag is succesvol ontvangen!",
+        subject: "Uw contactaanvraag is succesvol ontvangen!",
         htmlContent: userHtml,
       },
       {
@@ -86,7 +86,7 @@ export const contactForm = async (req: Request, res: Response) => {
       {
         sender,
         to: [{ email: "volodymyry94@gmail.com", name: "Admin" }],
-        subject: "Nieuwe bijlesaanvraag via formulier",
+        subject: "Nieuwe contactaanvraag via formulier",
         htmlContent: adminHtml,
       },
       {
