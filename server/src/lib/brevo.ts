@@ -71,7 +71,7 @@ export const sendAdminNotificationEmail = async ({
   notes?: string;
 }) => {
   return await sendEmailThroughBrevo({
-    to: "yannick@3dsoftwarelab.com",
+    to: "yannick@bijlespunt.be",
     subject: "Nieuwe Zomerkamp Registratie",
     html: `
     <h2>Nieuwe registratie voor Makers Zomerkamp</h2>
