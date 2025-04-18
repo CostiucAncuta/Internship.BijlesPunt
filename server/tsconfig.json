@@ -2,11 +2,11 @@
   "compilerOptions": {
     "module": "commonjs",
     "target": "es2020",
-    "esModuleInterop": true, // Ensures CommonJS modules work with ES module syntax
-    "skipLibCheck": true, // Skip checking declaration files
-    "strict": true, // Enable strict type checking
-    "outDir": "./dist", // Output directory for compiled JS files
-    "baseUrl": "./", // Base directory for resolving non-relative module imports
+    "esModuleInterop": true, 
+    "skipLibCheck": true, 
+    "strict": true, 
+    "outDir": "./dist", 
+    "baseUrl": "./", 
     "paths": {
       "*": ["node_modules/*", "src/*"]
     }

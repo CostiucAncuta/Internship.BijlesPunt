@@ -18,12 +18,12 @@ interface SummerCampRegistration {
   notes?: string;
 }
 
-export const summerCampsForm = async (summerCamps: SummerCampRegistration) => {
+export const summerCampsForm = async (summerCamp: SummerCampRegistration) => {
   try {
     const response = await fetch(`${API_URL}/summer-camps`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(summerCamps),
+      body: JSON.stringify(summerCamp),
     });
 
     if (!response.ok) {
@@ -33,7 +33,7 @@ export const summerCampsForm = async (summerCamps: SummerCampRegistration) => {
     const result = await response.json();
     return result;
   } catch (error) {
-    console.error("Error sending contact us form.");
+    console.error("Error sending summerCamp form.");
     throw error;
   }
 };

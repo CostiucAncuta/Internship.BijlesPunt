@@ -1,4 +1,4 @@
-@import "@/app/globals.scss";
+@use "@/app/globals.scss" as *;
 
 @keyframes fadeInUp {
   from {
@@ -313,7 +313,8 @@
 // }
 
 .no-access {
-  color: #ac1b1b;
+  background-color: #ac1b1b;
+  color: #ffffff;
   border-radius: 8px; /* Ajusta el valor para más o menos curvatura */
   padding: 0;
   text-align: left;

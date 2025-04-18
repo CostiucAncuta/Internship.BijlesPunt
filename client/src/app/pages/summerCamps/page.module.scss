@@ -1,4 +1,4 @@
-@import "@/app/globals.scss";
+@use "@/app/globals.scss" as *;
 
 @keyframes fadeInUp {
   from {
@@ -105,7 +105,7 @@
 
           .description-with-image {
             display: flex;
-            gap: 40px;
+            gap: 0px;
             align-items: flex-start;
 
             .what-we-do {
@@ -113,14 +113,13 @@
 
               &__content {
                 display: flex;
-                gap: 40px;
+                gap: 15px;
                 align-items: flex-start;
               }
 
               &__first-paragraph {
                 flex: 1;
                 p {
-                  margin: 0;
                   line-height: 1.5;
                 }
               }
@@ -576,6 +575,26 @@
         }
       }
     }
+  }
+}
+
+.toast-notification {
+  background: #fff !important;
+  color: $text-color !important;
+  padding: 16px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  font-family: "Cuprum", sans-serif !important;
+  font-size: 16px !important;
+  max-width: 400px !important;
+  text-align: center !important;
+
+  &--success {
+    border: 2px solid $orange-color !important;
+  }
+
+  &--error {
+    border: 2px solid #8b0000 !important;
   }
 }
 

@@ -1,4 +1,4 @@
-@import "@/app/globals.scss";
+@use "@/app/globals.scss" as *;
 
 .header {
   margin: 0;
@@ -55,7 +55,6 @@
     &:hover {
       color: #f5f5f5;
       background-color: $orange-color;
-
     }
   }
 }
@@ -86,33 +85,31 @@
   .dropdown-menu {
     display: none;
     position: absolute;
-    top: 100%; 
+    top: 100%;
     left: 20%;
-   
+
     background: white;
     box-shadow: 0px 10px 10px black;
     border-radius: 5px;
     padding: 10px;
     z-index: 1000;
-    white-space: nowrap; 
+    white-space: nowrap;
 
-
-      a {
-        text-decoration: none;
-        color: $blue-color;
-        cursor: pointer;
-        padding: 20px;
-        display: block;
-        transition: transform 0.5s ease-in-out;
-        &:hover {
-          // background-color: $orange-color;
-          color: $orange-color;
-          border: 5px $blue-color;
-          border-radius: 5px;
-          transform: scale(1.2);
-        }
+    a {
+      text-decoration: none;
+      color: $blue-color;
+      cursor: pointer;
+      padding: 20px;
+      display: block;
+      transition: transform 0.5s ease-in-out;
+      &:hover {
+        // background-color: $orange-color;
+        color: $orange-color;
+        border: 5px $blue-color;
+        border-radius: 5px;
+        transform: scale(1.2);
       }
-    
+    }
   }
 }
 

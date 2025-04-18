@@ -189,6 +189,36 @@ Access the app at: `http://localhost:3000`
 
 2. Use tools like **Postman** or **Thunder Client** to test the API.
 
+## Deployment
+
+### Local
+
+```bash
+docker compose -f docker-compose.dev.yml build
+docker login
+docker tag bijlespunt-server 3dsoftwarelab/bijlespunt-server:latest
+docker push 3dsoftwarelab/bijlespunt-server:latest
+docker tag bijlespunt-client 3dsoftwarelab/bijlespunt-client:latest
+docker push 3dsoftwarelab/bijlespunt-client:latest
+scp .env docker-compose.yml root@dev.bijlespunt.be:/
+```
+
+### On Droplet
+
+```bash
+cd /
+docker login -u 3dsoftwarelab
+docker compose pull
+docker compose down
+docker compose up -d
+```
+
+When a new Droplet is created, run the following command to create the database:
+
+```bash
+docker compose run --rm server npx prisma db push
+```
+
 ## 👥 Contributors
 
 <!-- Add accurate info -->
