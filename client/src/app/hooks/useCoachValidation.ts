@@ -23,7 +23,7 @@ export const useCoachValidation = () => {
   const [errors, setErrors] = useState<ValidationErrors>({});
 
   const validateForm = (formData: any, inputs: Input[]) => {
-    let newErrors: ValidationErrors = {};
+    const newErrors: ValidationErrors = {};
 
     if (!formData.firstName) {
       newErrors.firstName = "Voornaam is verplicht.";

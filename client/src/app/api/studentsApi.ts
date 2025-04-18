@@ -6,7 +6,7 @@ export const createStudent = async (
   studentData: any,
   contactPersonId?: number
 ) => {
-  let accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
 
   if (!accessToken) {
     console.error("No access token found.");
@@ -43,7 +43,7 @@ export const createStudent = async (
 };
 
 export const getStudent = async () => {
-  let accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
 
   if (!accessToken) {
     console.log("No access token found.");
@@ -99,7 +99,7 @@ export const getStudentById = async (id: number) => {
 };
 
 export const editStudent = async (id: number, studentData: any) => {
-  let accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
 
   if (!accessToken) {
     console.log("No access token found");
@@ -165,7 +165,7 @@ export const editStudent = async (id: number, studentData: any) => {
 }
 
 export const deleteStudent = async (id: number) => {
-  let accessToken = sessionStorage.getItem("accessToken");
+  const accessToken = sessionStorage.getItem("accessToken");
 
   if (!accessToken) {
     console.log("No access token found.")
