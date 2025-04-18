@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { createCoach } from "@/app/api/coachesApi";
 import { useRouter } from "next/navigation";
 import Select from "react-select";
@@ -121,7 +121,6 @@ export default function CoachRegistration() {
       subject: null,
     },
   ]);
-  const birthdateRef = useRef(null);
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [filteredLevels, setFilteredLevels] = useState(levels);
 
@@ -163,11 +162,11 @@ export default function CoachRegistration() {
     }
   }, [router]);
 
+  const [maxDate, setMaxDate] = useState("");
+
   useEffect(() => {
-    if (birthdateRef.current) {
-      const today = new Date().toISOString().split("T")[0];
-      birthdateRef.current.max = today;
-    }
+    const today = new Date().toISOString().split("T")[0];
+    setMaxDate(today);
   }, []);
 
   const addInput = () => {
@@ -373,7 +372,12 @@ export default function CoachRegistration() {
         alert("Succesvol geregistreerde coach!");
       }
     } catch (error: any) {
-      console.error("Error submitting the form:", error);
+      console.error("Coach registratie mislukt:", error);
+
+      alert(
+        error.message ||
+          "Er is een fout opgetreden bij het registreren van de coach."
+      );
       // If backend returns validation errors
       if (error.response && error.response.data && error.response.data.errors) {
         const backendErrors: Record<string, string> = {};
@@ -457,9 +461,7 @@ export default function CoachRegistration() {
                 id="geboortedatum"
                 type="date"
                 name="birthDate"
-                value={formData.birthDate}
-                onChange={handleInputChange}
-                ref={birthdateRef}
+                max={maxDate}
                 value={formData.birthDate}
                 onChange={handleInputChange}
               />

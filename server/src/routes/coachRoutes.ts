@@ -1,7 +1,9 @@
 import { Router } from "express";
 import {
   getCoaches,
+  getCoachById,
   createCoach,
+  editCoach,
   deleteCoach,
 } from "../controllers/coachController";
 
@@ -13,16 +15,20 @@ import {
 
 const router = Router();
 
-router.get("/", getCoaches);
+router.get("/", verifyAdmin, getCoaches);
 // router.get("/search", searchCoachByName);
 
+router.get("/:id", getCoachById);
 router.post(
   "/",
   verifyAdmin,
   [...validateCoach, handleValidationErrors],
   createCoach
 );
+
+router.patch('/:id', verifyAdmin, editCoach);
+
 //TODO: Create a ENDPOINT to get a coach by ID.
 //TODO: Create a ENDPOINT to update a coach data.
-router.delete("/:id", deleteCoach);
+router.delete("/:id", verifyAdmin, deleteCoach);
 export default router;

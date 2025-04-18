@@ -1,4 +1,5 @@
 @use "@/app/globals.scss" as *;
+@use "sass:color";
 
 .header {
   margin: 0;
@@ -39,7 +40,7 @@
     padding-top: 7px;
 
     &:hover {
-      color: darken($orange-color, 10%);
+      color: color.adjust($orange-color, $lightness: -10%);
     }
   }
   .header__link-login {
